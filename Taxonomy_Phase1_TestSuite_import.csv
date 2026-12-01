@@ -1,0 +1,5 @@
+﻿name,group,,renderingProviderTaxonomy,primaryNPI,,rowId,defaultOutputData,qualificationSource,primaryNPITaxonomySource,taxonomySystem
+Test 1,,,207Q00000X,1234567893,,1,TRUE,renderingProviderTaxonomy,cmsPrimaryTaxonomy,http://nucc.org/provider-taxonomy
+Test 2,,,207Q00000X,,,1,TRUE,renderingProviderTaxonomy,cmsPrimaryTaxonomy,http://nucc.org/provider-taxonomy
+Test 3,,,,1234567893,,2,TRUE,,cmsPrimaryTaxonomy,http://nucc.org/provider-taxonomy
+Test 4,,,,,,3,TRUE,,,

@@ -1,0 +1,332 @@
+{
+  "entity": "rule",
+  "version": "draft",
+  "rootId": "2876ba5a-f10c-4171-bd25-5deb25287922",
+  "ref": {
+    "2876ba5a-f10c-4171-bd25-5deb25287922": {
+      "entity": "rule",
+      "version": "draft",
+      "category": "decisionTable",
+      "name": "Taxonomy_Phase1_Routing",
+      "dependencies": [],
+      "data": {
+        "name": "Taxonomy_Phase1_Routing",
+        "customInput": {
+          "renderingProviderTaxonomy": {
+            "name": "renderingProviderTaxonomy",
+            "dataType": "string",
+            "executedValue": "207Q00000X",
+            "value": "",
+            "next": "primaryNPI"
+          },
+          "primaryNPI": {
+            "name": "primaryNPI",
+            "dataType": "string",
+            "executedValue": "1234567893",
+            "value": "",
+            "previous": "renderingProviderTaxonomy"
+          }
+        },
+        "decisionTable": {
+          "rows": {
+            "group_1_0": {
+              "firstOutputData": "output_1_4",
+              "isEnabled": true,
+              "nextId": "group_2_0"
+            },
+            "group_2_0": {
+              "firstOutputData": "output_2_4",
+              "isEnabled": true,
+              "nextId": "group_3_0",
+              "prevId": "group_1_0"
+            },
+            "group_3_0": {
+              "firstOutputData": "output_3_4",
+              "isEnabled": true,
+              "prevId": "group_2_0"
+            }
+          },
+          "properties": {
+            "props_0_1": {
+              "type": "simpleCondition",
+              "nextId": "props_0_2"
+            },
+            "props_0_2": {
+              "type": "simpleCondition",
+              "prevId": "props_0_1"
+            }
+          },
+          "results": {
+            "res_0_4": {
+              "dataType": "string",
+              "keyName": "qualificationSource",
+              "nextId": "res_0_5"
+            },
+            "res_0_5": {
+              "dataType": "string",
+              "keyName": "primaryNPITaxonomySource",
+              "nextId": "res_0_6",
+              "prevId": "res_0_4"
+            },
+            "res_0_6": {
+              "dataType": "string",
+              "keyName": "taxonomySystem",
+              "prevId": "res_0_5"
+            }
+          },
+          "firstRow": "group_1_0",
+          "firstProperty": "props_0_1",
+          "firstResult": "res_0_4"
+        },
+        "action": {
+          "then": {
+            "outputData": {
+              "output_1_4": {
+                "name": "qualificationSource",
+                "dataType": "string",
+                "value": "renderingProviderTaxonomy",
+                "executedValue": "renderingProviderTaxonomy",
+                "next": "output_1_5"
+              },
+              "output_1_5": {
+                "name": "primaryNPITaxonomySource",
+                "dataType": "string",
+                "value": "cmsPrimaryTaxonomy",
+                "executedValue": "cmsPrimaryTaxonomy",
+                "next": "output_1_6"
+              },
+              "output_1_6": {
+                "name": "taxonomySystem",
+                "dataType": "string",
+                "value": "http://nucc.org/provider-taxonomy",
+                "executedValue": "http://nucc.org/provider-taxonomy"
+              },
+              "output_2_4": {
+                "name": "qualificationSource",
+                "dataType": "string",
+                "value": "",
+                "executedValue": "",
+                "next": "output_2_5"
+              },
+              "output_2_5": {
+                "name": "primaryNPITaxonomySource",
+                "dataType": "string",
+                "value": "cmsPrimaryTaxonomy",
+                "executedValue": "cmsPrimaryTaxonomy",
+                "next": "output_2_6"
+              },
+              "output_2_6": {
+                "name": "taxonomySystem",
+                "dataType": "string",
+                "value": "http://nucc.org/provider-taxonomy",
+                "executedValue": "http://nucc.org/provider-taxonomy"
+              },
+              "output_3_4": {
+                "name": "qualificationSource",
+                "dataType": "string",
+                "value": "",
+                "executedValue": "",
+                "next": "output_3_5"
+              },
+              "output_3_5": {
+                "name": "primaryNPITaxonomySource",
+                "dataType": "string",
+                "value": "",
+                "executedValue": "",
+                "next": "output_3_6"
+              },
+              "output_3_6": {
+                "name": "taxonomySystem",
+                "dataType": "string",
+                "value": "",
+                "executedValue": ""
+              }
+            }
+          },
+          "else": {}
+        },
+        "conditions": {
+          "nodes": {
+            "props_0_1": {
+              "sourceType": "customInput",
+              "dataType": "string",
+              "nodeType": "params",
+              "attribute": "renderingProviderTaxonomy",
+              "siblingIndex": 1
+            },
+            "props_0_2": {
+              "sourceType": "customInput",
+              "dataType": "string",
+              "nodeType": "params",
+              "attribute": "primaryNPI",
+              "siblingIndex": 1
+            },
+            "group_1_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_1_1",
+                "cond_1_2"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_1_1": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_1_1",
+              "siblingIndex": 1
+            },
+            "cond_1_1": {
+              "operator": "neq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_1_1"
+              ]
+            },
+            "cond_1_2": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1
+            },
+            "group_2_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_2_1",
+                "cond_2_2"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_2_1": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_2_1",
+              "siblingIndex": 1
+            },
+            "cond_2_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_2_1"
+              ]
+            },
+            "rhs_2_2": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_2_2",
+              "siblingIndex": 1
+            },
+            "cond_2_2": {
+              "operator": "neq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_2_2"
+              ]
+            },
+            "group_3_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_3_1",
+                "cond_3_2"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_3_1": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_3_1",
+              "siblingIndex": 1
+            },
+            "cond_3_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_3_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_3_1"
+              ]
+            },
+            "rhs_3_2": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_3_2",
+              "siblingIndex": 1
+            },
+            "cond_3_2": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_3_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_3_2"
+              ]
+            }
+          }
+        },
+        "firstCustomInput": "renderingProviderTaxonomy",
+        "description": "NPI Enrichment 4B Phase 1: taxonomy routing (claim-then-cms only)",
+        "policy": "first",
+        "type": "decisionTable",
+        "dataSetId": "",
+        "settings": {
+          "startAt": "0001-01-01T00:00:00Z",
+          "endAt": "0001-01-01T00:00:00Z",
+          "api": {
+            "isEnabled": true,
+            "isPrivate": true
+          },
+          "isEnabled": true,
+          "cachingInfo": {
+            "Enabled": false,
+            "Duration": {
+              "Value": 0,
+              "Unit": ""
+            },
+            "CacheKeys": ""
+          },
+          "timezone": "America/Chicago",
+          "dateFormat": "us"
+        },
+        "schemaVersion": "0.1.1"
+      }
+    }
+  },
+  "timestamp": "2026-12-01T14:14:16.78054582Z"
+}
