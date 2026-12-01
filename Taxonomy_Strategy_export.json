@@ -1,0 +1,246 @@
+{
+  "entity": "rule",
+  "version": "draft",
+  "rootId": "e1ba5f70-2aed-42af-9bd8-901cb316375c",
+  "ref": {
+    "ea78c113-1c9f-4bb7-93c0-cc4071921e21": {
+      "entity": "module_schema",
+      "version": "CoupeClaims",
+      "category": "string",
+      "name": "partnerName",
+      "dependencies": [
+        "e0d153f3-1ee7-4fc8-a064-b9ca557fa3a1"
+      ],
+      "data": {
+        "WorkspaceID": 1,
+        "Name": "partnerName",
+        "moduleId": "e0d153f3-1ee7-4fc8-a064-b9ca557fa3a1",
+        "dataType": "string",
+        "usageType": "optional",
+        "options": [
+          {
+            "value": "bcbsal"
+          },
+          {
+            "value": "meritain"
+          },
+          {
+            "value": "ameriben"
+          },
+          {
+            "value": "luminare"
+          },
+          {
+            "value": "national alliance"
+          },
+          {
+            "value": "ibx"
+          },
+          {
+            "value": "wgs"
+          }
+        ]
+      }
+    },
+    "e0d153f3-1ee7-4fc8-a064-b9ca557fa3a1": {
+      "entity": "module",
+      "name": "CoupeClaims",
+      "data": {
+        "WorkspaceID": 1,
+        "Name": "CoupeClaims",
+        "description": ""
+      }
+    },
+    "e1ba5f70-2aed-42af-9bd8-901cb316375c": {
+      "entity": "rule",
+      "version": "draft",
+      "category": "decisionTable",
+      "name": "Taxonomy_Strategy",
+      "dependencies": [
+        "ea78c113-1c9f-4bb7-93c0-cc4071921e21"
+      ],
+      "data": {
+        "name": "Taxonomy_Strategy",
+        "customInput": {
+          "partnerName": {
+            "name": "partnerName",
+            "dataType": "string",
+            "executedValue": "bcbsal",
+            "value": "",
+            "schemaId": "ea78c113-1c9f-4bb7-93c0-cc4071921e21"
+          }
+        },
+        "decisionTable": {
+          "rows": {
+            "group_1_0": {
+              "firstOutputData": "output_1_3",
+              "isEnabled": true,
+              "nextId": "group_2_0"
+            },
+            "group_2_0": {
+              "firstOutputData": "output_2_3",
+              "isEnabled": true,
+              "nextId": "group_3_0",
+              "prevId": "group_1_0"
+            },
+            "group_3_0": {
+              "firstOutputData": "output_3_3",
+              "isEnabled": true,
+              "prevId": "group_2_0"
+            }
+          },
+          "properties": {
+            "props_0_1": {
+              "type": "simpleCondition"
+            }
+          },
+          "results": {
+            "res_0_3": {
+              "dataType": "string",
+              "keyName": "taxonomyResolutionStrategy"
+            }
+          },
+          "firstRow": "group_1_0",
+          "firstProperty": "props_0_1",
+          "firstResult": "res_0_3"
+        },
+        "action": {
+          "then": {
+            "outputData": {
+              "output_1_3": {
+                "name": "taxonomyResolutionStrategy",
+                "dataType": "string",
+                "value": "cms-direct",
+                "executedValue": "cms-direct"
+              },
+              "output_2_3": {
+                "name": "taxonomyResolutionStrategy",
+                "dataType": "string",
+                "value": "cms-direct",
+                "executedValue": "cms-direct"
+              },
+              "output_3_3": {
+                "name": "taxonomyResolutionStrategy",
+                "dataType": "string",
+                "value": "claim-then-cms",
+                "executedValue": "claim-then-cms"
+              }
+            }
+          },
+          "else": {}
+        },
+        "conditions": {
+          "nodes": {
+            "props_0_1": {
+              "sourceType": "customInput",
+              "dataType": "string",
+              "nodeType": "params",
+              "attribute": "partnerName",
+              "siblingIndex": 1
+            },
+            "group_1_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_1_1"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_1_1": {
+              "value": "national alliance",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_1_1",
+              "siblingIndex": 1
+            },
+            "cond_1_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_1_1"
+              ]
+            },
+            "group_2_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_2_1"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_2_1": {
+              "value": "meritain",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_2_1",
+              "siblingIndex": 1
+            },
+            "cond_2_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_2_1"
+              ]
+            },
+            "group_3_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_3_1"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_3_1": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_3_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1
+            }
+          }
+        },
+        "firstCustomInput": "partnerName",
+        "description": "NPI Enrichment 4B: Primary Taxonomy resolution strategy per TPA",
+        "policy": "first",
+        "type": "decisionTable",
+        "dataSetId": "",
+        "settings": {
+          "startAt": "0001-01-01T00:00:00Z",
+          "endAt": "0001-01-01T00:00:00Z",
+          "api": {
+            "isEnabled": true,
+            "isPrivate": true
+          },
+          "isEnabled": true,
+          "cachingInfo": {
+            "Enabled": false,
+            "Duration": {
+              "Value": 0,
+              "Unit": ""
+            },
+            "CacheKeys": ""
+          },
+          "timezone": "America/Chicago",
+          "dateFormat": "us"
+        },
+        "schemaVersion": "0.1.1"
+      }
+    }
+  },
+  "timestamp": "2026-12-01T14:14:16.78054582Z"
+}

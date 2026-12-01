@@ -1,0 +1,8 @@
+﻿name,group,,partnerName,,rowId,defaultOutputData,taxonomyResolutionStrategy
+Test 1,,,national alliance,,1,TRUE,cms-direct
+Test 2,,,meritain,,2,TRUE,cms-direct
+Test 3,,,bcbsal,,3,TRUE,claim-then-cms
+Test 4,,,luminare,,3,TRUE,claim-then-cms
+Test 5,,,ameriben,,3,TRUE,claim-then-cms
+Test 6,,,ibx,,3,TRUE,claim-then-cms
+Test 7,,,wgs,,3,TRUE,claim-then-cms
