@@ -1,0 +1,471 @@
+{
+  "entity": "rule",
+  "version": "draft",
+  "rootId": "bf6e9cdb-a6c3-475d-a381-2dfbc61d408d",
+  "ref": {
+    "bf6e9cdb-a6c3-475d-a381-2dfbc61d408d": {
+      "entity": "rule",
+      "version": "draft",
+      "category": "decisionTable",
+      "name": "Tiering_Rule1_Default",
+      "dependencies": [
+        "ea78c113-1c9f-4bb7-93c0-cc4071921e21"
+      ],
+      "data": {
+        "name": "Tiering_Rule1_Default",
+        "customInput": {
+          "partnerName": {
+            "name": "partnerName",
+            "dataType": "string",
+            "executedValue": "bcbsal",
+            "value": "",
+            "schemaId": "ea78c113-1c9f-4bb7-93c0-cc4071921e21"
+          }
+        },
+        "decisionTable": {
+          "rows": {
+            "group_7_0": {
+              "prevId": "group_6_0",
+              "firstOutputData": "output_7_3",
+              "isEnabled": true
+            },
+            "group_1_0": {
+              "nextId": "group_2_0",
+              "firstOutputData": "output_1_3",
+              "isEnabled": true
+            },
+            "group_2_0": {
+              "nextId": "group_3_0",
+              "prevId": "group_1_0",
+              "firstOutputData": "output_2_3",
+              "isEnabled": true
+            },
+            "group_3_0": {
+              "nextId": "group_4_0",
+              "prevId": "group_2_0",
+              "firstOutputData": "output_3_3",
+              "isEnabled": true
+            },
+            "group_4_0": {
+              "nextId": "group_5_0",
+              "prevId": "group_3_0",
+              "firstOutputData": "output_4_3",
+              "isEnabled": true
+            },
+            "group_5_0": {
+              "nextId": "group_6_0",
+              "prevId": "group_4_0",
+              "firstOutputData": "output_5_3",
+              "isEnabled": true
+            },
+            "group_6_0": {
+              "nextId": "group_7_0",
+              "prevId": "group_5_0",
+              "firstOutputData": "output_6_3",
+              "isEnabled": true
+            }
+          },
+          "properties": {
+            "props_0_1": {
+              "type": "simpleCondition"
+            }
+          },
+          "results": {
+            "res_0_3": {
+              "nextId": "res_0_4",
+              "dataType": "boolean",
+              "keyName": "performTiering"
+            },
+            "res_0_4": {
+              "prevId": "res_0_3",
+              "dataType": "string",
+              "keyName": "defaultTier"
+            }
+          },
+          "firstRow": "group_1_0",
+          "firstProperty": "props_0_1",
+          "firstResult": "res_0_3"
+        },
+        "action": {
+          "then": {
+            "outputData": {
+              "output_1_3": {
+                "name": "performTiering",
+                "dataType": "boolean",
+                "value": false,
+                "next": "output_1_4",
+                "executedValue": false
+              },
+              "output_2_4": {
+                "name": "defaultTier",
+                "dataType": "string",
+                "value": "2",
+                "executedValue": "2"
+              },
+              "output_3_3": {
+                "name": "performTiering",
+                "dataType": "boolean",
+                "value": true,
+                "next": "output_3_4",
+                "executedValue": true
+              },
+              "output_3_4": {
+                "name": "defaultTier",
+                "dataType": "string",
+                "value": "1",
+                "executedValue": "1"
+              },
+              "output_4_3": {
+                "name": "performTiering",
+                "dataType": "boolean",
+                "value": true,
+                "next": "output_4_4",
+                "executedValue": true
+              },
+              "output_5_3": {
+                "name": "performTiering",
+                "dataType": "boolean",
+                "value": true,
+                "next": "output_5_4",
+                "executedValue": true
+              },
+              "output_6_3": {
+                "name": "performTiering",
+                "dataType": "boolean",
+                "value": true,
+                "next": "output_6_4",
+                "executedValue": true
+              },
+              "output_6_4": {
+                "name": "defaultTier",
+                "dataType": "string",
+                "value": "1",
+                "executedValue": "1"
+              },
+              "output_1_4": {
+                "name": "defaultTier",
+                "dataType": "string",
+                "value": "",
+                "executedValue": ""
+              },
+              "output_2_3": {
+                "name": "performTiering",
+                "dataType": "boolean",
+                "value": true,
+                "next": "output_2_4",
+                "executedValue": true
+              },
+              "output_4_4": {
+                "name": "defaultTier",
+                "dataType": "string",
+                "value": "1",
+                "executedValue": "1"
+              },
+              "output_5_4": {
+                "name": "defaultTier",
+                "dataType": "string",
+                "value": "1",
+                "executedValue": "1"
+              },
+              "output_7_3": {
+                "name": "performTiering",
+                "dataType": "boolean",
+                "value": true,
+                "next": "output_7_4",
+                "executedValue": true
+              },
+              "output_7_4": {
+                "name": "defaultTier",
+                "dataType": "string",
+                "value": "1",
+                "executedValue": "1"
+              }
+            }
+          },
+          "else": {}
+        },
+        "conditions": {
+          "nodes": {
+            "cond_7_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_7_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "rightNode": [
+                "rhs_7_1"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_3_1": {
+              "value": "bcbsal",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_3_1",
+              "siblingIndex": 1
+            },
+            "group_2_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_2_1"
+              ],
+              "siblingIndex": 1
+            },
+            "group_3_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_3_1"
+              ],
+              "siblingIndex": 1
+            },
+            "group_7_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_7_1"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_2_1": {
+              "value": "luminare",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_2_1",
+              "siblingIndex": 1
+            },
+            "rhs_4_1": {
+              "value": "meritain",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_4_1",
+              "siblingIndex": 1
+            },
+            "rhs_5_1": {
+              "value": "ameriben",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_5_1",
+              "siblingIndex": 1
+            },
+            "rhs_7_1": {
+              "value": "ibx",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_7_1",
+              "siblingIndex": 1
+            },
+            "cond_4_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_4_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "rightNode": [
+                "rhs_4_1"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_5_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_5_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "rightNode": [
+                "rhs_5_1"
+              ],
+              "siblingIndex": 1
+            },
+            "group_5_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_5_1"
+              ],
+              "siblingIndex": 1
+            },
+            "group_6_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_6_1"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_1_1": {
+              "value": "wgs",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_1_1",
+              "siblingIndex": 1
+            },
+            "rhs_6_1": {
+              "value": "national alliance",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_6_1",
+              "siblingIndex": 1
+            },
+            "cond_1_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "rightNode": [
+                "rhs_1_1"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_3_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_3_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "rightNode": [
+                "rhs_3_1"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_6_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_6_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "rightNode": [
+                "rhs_6_1"
+              ],
+              "siblingIndex": 1
+            },
+            "group_1_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_1_1"
+              ],
+              "siblingIndex": 1
+            },
+            "group_4_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_4_1"
+              ],
+              "siblingIndex": 1
+            },
+            "props_0_1": {
+              "sourceType": "customInput",
+              "dataType": "string",
+              "nodeType": "params",
+              "attribute": "partnerName",
+              "siblingIndex": 1
+            },
+            "cond_2_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "rightNode": [
+                "rhs_2_1"
+              ],
+              "siblingIndex": 1
+            }
+          }
+        },
+        "firstCustomInput": "partnerName",
+        "description": "",
+        "policy": "first",
+        "type": "decisionTable",
+        "dataSetId": "",
+        "settings": {
+          "startAt": "0001-01-01T00:00:00Z",
+          "endAt": "0001-01-01T00:00:00Z",
+          "api": {
+            "isEnabled": true,
+            "isPrivate": true
+          },
+          "isEnabled": true,
+          "cachingInfo": {
+            "Enabled": false,
+            "Duration": {
+              "Value": 0,
+              "Unit": ""
+            },
+            "CacheKeys": ""
+          },
+          "timezone": "America/Chicago",
+          "dateFormat": "us"
+        },
+        "schemaVersion": "0.1.1"
+      }
+    },
+    "ea78c113-1c9f-4bb7-93c0-cc4071921e21": {
+      "entity": "module_schema",
+      "version": "CoupeClaims",
+      "category": "string",
+      "name": "partnerName",
+      "dependencies": [
+        "e0d153f3-1ee7-4fc8-a064-b9ca557fa3a1"
+      ],
+      "data": {
+        "WorkspaceID": 1,
+        "Name": "partnerName",
+        "moduleId": "e0d153f3-1ee7-4fc8-a064-b9ca557fa3a1",
+        "dataType": "string",
+        "usageType": "optional",
+        "options": [
+          {
+            "value": "bcbsal"
+          },
+          {
+            "value": "meritain"
+          },
+          {
+            "value": "ameriben"
+          },
+          {
+            "value": "luminare"
+          },
+          {
+            "value": "national alliance"
+          },
+          {
+            "value": "ibx"
+          },
+          {
+            "value": "wgs"
+          }
+        ]
+      }
+    },
+    "e0d153f3-1ee7-4fc8-a064-b9ca557fa3a1": {
+      "entity": "module",
+      "name": "CoupeClaims",
+      "data": {
+        "WorkspaceID": 1,
+        "Name": "CoupeClaims",
+        "description": ""
+      }
+    }
+  },
+  "timestamp": "2026-12-01T14:14:16.78054582Z"
+}
