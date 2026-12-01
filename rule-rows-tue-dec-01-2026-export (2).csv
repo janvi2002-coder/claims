@@ -1,0 +1,2 @@
+status,string({{.customInput.partnerName}}),,boolean(performTiering),string(defaultTier)
+true,-,,false,"""Value"""
