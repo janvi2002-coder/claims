@@ -1,0 +1,8 @@
+status,string({{.customInput.partnerName}}),,boolean(performTiering),string(defaultTier)
+true,"""wgs""",,false,
+true,"""luminare""",,true,"""2"""
+true,"""bcbsal""",,true,"""1"""
+true,"""meritain""",,true,"""1"""
+true,"""ameriben""",,true,"""1"""
+true,"""national alliance""",,true,"""1"""
+true,"""ibx""",,true,"""1"""
