@@ -1,0 +1,11 @@
+﻿name,group,,performTiering,networkProviderFlag,claimType,operatingProviderNPI,attendingProviderNPI,referringProviderNPI,renderingProviderNPI,billingProviderNPI,,rowId,defaultOutputData,providerTieringNPIField,providerTieringNPISource
+Test 1,,,false,Y,p,,,,1234567893,1987654321,,1,TRUE,,NA / TPA Manages Tiering
+Test 2,,,true,Y,p,,,,1234567893,1987654321,,2,TRUE,renderingProviderNPI,Rendering
+Test 3,,,true,Y,p,,,,,1987654321,,3,TRUE,billingProviderNPI,Billing
+Test 4,,,true,Y,p,,,,,,,4,TRUE,defaultTier,Default Tier
+Test 5,,,true,Y,i,1111111111,2222222222,3333333333,1234567893,1987654321,,5,TRUE,operatingProviderNPI,Operating
+Test 6,,,true,Y,i,,2222222222,3333333333,1234567893,1987654321,,6,TRUE,attendingProviderNPI,Attending
+Test 7,,,true,Y,i,,,3333333333,1234567893,1987654321,,7,TRUE,referringProviderNPI,Referring
+Test 8,,,true,Y,i,,,,,1987654321,,8,TRUE,billingProviderNPI,Billing
+Test 9,,,true,Y,i,,,,,,,9,TRUE,defaultTier,Default Tier
+Test 10,,,true,N,p,1111111111,2222222222,3333333333,1234567893,1987654321,,10,TRUE,,NA / Out Of Network
