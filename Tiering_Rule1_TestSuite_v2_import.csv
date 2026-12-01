@@ -1,0 +1,8 @@
+﻿name,group,,partnerName,,rowId,defaultOutputData,performTiering,defaultTier
+Test 1,,,wgs,,1,TRUE,false,
+Test 2,,,luminare,,2,TRUE,true,2
+Test 3,,,bcbsal,,3,TRUE,true,1
+Test 4,,,meritain,,4,TRUE,true,1
+Test 5,,,ameriben,,5,TRUE,true,1
+Test 6,,,national alliance,,6,TRUE,true,1
+Test 7,,,ibx,,7,TRUE,true,1
