@@ -1,0 +1,4562 @@
+{
+  "entity": "workflow",
+  "version": "draft",
+  "rootId": "f9f5b527-3f6c-4520-b76b-6eda8283a531",
+  "ref": {
+    "b5debe87-31da-4b43-980f-122a4f516910": {
+      "entity": "rule",
+      "version": "draft",
+      "category": "decisionTable",
+      "name": "Primary_NPI_Selection",
+      "dependencies": [],
+      "data": {
+        "name": "Primary_NPI_Selection",
+        "customInput": {
+          "claimType": {
+            "name": "claimType",
+            "dataType": "string",
+            "executedValue": "p",
+            "value": "",
+            "next": "renderingProviderNPI"
+          },
+          "renderingProviderNPI": {
+            "name": "renderingProviderNPI",
+            "dataType": "string",
+            "executedValue": "1234567890",
+            "value": "",
+            "next": "billingProviderNPI",
+            "previous": "claimType"
+          },
+          "billingProviderNPI": {
+            "name": "billingProviderNPI",
+            "dataType": "string",
+            "executedValue": "0987654321",
+            "value": "",
+            "previous": "renderingProviderNPI"
+          }
+        },
+        "decisionTable": {
+          "rows": {
+            "group_1_0": {
+              "nextId": "group_2_0",
+              "firstOutputData": "output_1_6",
+              "isEnabled": true
+            },
+            "group_2_0": {
+              "nextId": "group_3_0",
+              "prevId": "group_1_0",
+              "firstOutputData": "output_2_6",
+              "isEnabled": true
+            },
+            "group_3_0": {
+              "nextId": "group_4_0",
+              "prevId": "group_2_0",
+              "firstOutputData": "output_3_6",
+              "isEnabled": true
+            },
+            "group_4_0": {
+              "nextId": "group_5_0",
+              "prevId": "group_3_0",
+              "firstOutputData": "output_4_6",
+              "isEnabled": true
+            },
+            "group_5_0": {
+              "nextId": "group_6_0",
+              "prevId": "group_4_0",
+              "firstOutputData": "output_5_6",
+              "isEnabled": true
+            },
+            "group_6_0": {
+              "nextId": "group_7_0",
+              "prevId": "group_5_0",
+              "firstOutputData": "output_6_6",
+              "isEnabled": true
+            },
+            "group_7_0": {
+              "prevId": "group_6_0",
+              "firstOutputData": "output_7_6",
+              "isEnabled": true
+            }
+          },
+          "properties": {
+            "props_0_1": {
+              "nextId": "props_0_2",
+              "type": "simpleCondition"
+            },
+            "props_0_2": {
+              "nextId": "props_0_3",
+              "prevId": "props_0_1",
+              "type": "simpleCondition"
+            },
+            "props_0_3": {
+              "prevId": "props_0_2",
+              "type": "simpleCondition"
+            }
+          },
+          "results": {
+            "res_0_6": {
+              "dataType": "string",
+              "keyName": "primaryNPIField",
+              "nextId": "res_0_7"
+            },
+            "res_0_7": {
+              "dataType": "string",
+              "keyName": "primaryNPISource",
+              "nextId": "res_0_8",
+              "prevId": "res_0_6"
+            },
+            "res_0_8": {
+              "dataType": "string",
+              "keyName": "primaryNPISystem",
+              "prevId": "res_0_7"
+            }
+          },
+          "firstRow": "group_1_0",
+          "firstProperty": "props_0_1",
+          "firstResult": "res_0_6"
+        },
+        "action": {
+          "then": {
+            "outputData": {
+              "output_1_6": {
+                "name": "primaryNPIField",
+                "dataType": "string",
+                "value": "renderingProviderNPI",
+                "next": "output_1_7"
+              },
+              "output_1_7": {
+                "name": "primaryNPISource",
+                "dataType": "string",
+                "value": "Rendering",
+                "next": "output_1_8"
+              },
+              "output_1_8": {
+                "name": "primaryNPISystem",
+                "dataType": "string",
+                "value": "http://hl7.org/fhir/sid/us-npi"
+              },
+              "output_2_6": {
+                "name": "primaryNPIField",
+                "dataType": "string",
+                "value": "billingProviderNPI",
+                "next": "output_2_7"
+              },
+              "output_2_7": {
+                "name": "primaryNPISource",
+                "dataType": "string",
+                "value": "Billing",
+                "next": "output_2_8"
+              },
+              "output_2_8": {
+                "name": "primaryNPISystem",
+                "dataType": "string",
+                "value": "http://hl7.org/fhir/sid/us-npi"
+              },
+              "output_3_6": {
+                "name": "primaryNPIField",
+                "dataType": "string",
+                "value": "",
+                "next": "output_3_7"
+              },
+              "output_3_7": {
+                "name": "primaryNPISource",
+                "dataType": "string",
+                "value": "",
+                "next": "output_3_8"
+              },
+              "output_3_8": {
+                "name": "primaryNPISystem",
+                "dataType": "string",
+                "value": ""
+              },
+              "output_4_6": {
+                "name": "primaryNPIField",
+                "dataType": "string",
+                "value": "renderingProviderNPI",
+                "next": "output_4_7"
+              },
+              "output_4_7": {
+                "name": "primaryNPISource",
+                "dataType": "string",
+                "value": "Rendering",
+                "next": "output_4_8"
+              },
+              "output_4_8": {
+                "name": "primaryNPISystem",
+                "dataType": "string",
+                "value": "http://hl7.org/fhir/sid/us-npi"
+              },
+              "output_5_6": {
+                "name": "primaryNPIField",
+                "dataType": "string",
+                "value": "billingProviderNPI",
+                "next": "output_5_7"
+              },
+              "output_5_7": {
+                "name": "primaryNPISource",
+                "dataType": "string",
+                "value": "Billing",
+                "next": "output_5_8"
+              },
+              "output_5_8": {
+                "name": "primaryNPISystem",
+                "dataType": "string",
+                "value": "http://hl7.org/fhir/sid/us-npi"
+              },
+              "output_6_6": {
+                "name": "primaryNPIField",
+                "dataType": "string",
+                "value": "",
+                "next": "output_6_7"
+              },
+              "output_6_7": {
+                "name": "primaryNPISource",
+                "dataType": "string",
+                "value": "",
+                "next": "output_6_8"
+              },
+              "output_6_8": {
+                "name": "primaryNPISystem",
+                "dataType": "string",
+                "value": ""
+              },
+              "output_7_6": {
+                "name": "primaryNPIField",
+                "dataType": "string",
+                "value": "renderingProviderNPI",
+                "next": "output_7_7"
+              },
+              "output_7_7": {
+                "name": "primaryNPISource",
+                "dataType": "string",
+                "value": "",
+                "next": "output_7_8"
+              },
+              "output_7_8": {
+                "name": "primaryNPISystem",
+                "dataType": "string",
+                "value": "http://hl7.org/fhir/sid/us-npi"
+              }
+            }
+          },
+          "else": {}
+        },
+        "conditions": {
+          "nodes": {
+            "group_1_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_1_1",
+                "cond_1_2",
+                "cond_1_3"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_1_1": {
+              "value": "p",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_1_1",
+              "siblingIndex": 1
+            },
+            "cond_1_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_1_1"
+              ]
+            },
+            "rhs_1_2": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_1_2",
+              "siblingIndex": 1
+            },
+            "cond_1_2": {
+              "operator": "neq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_1_2"
+              ]
+            },
+            "cond_1_3": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_3"
+              ],
+              "siblingIndex": 1
+            },
+            "group_2_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_2_1",
+                "cond_2_2",
+                "cond_2_3"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_2_1": {
+              "value": "p",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_2_1",
+              "siblingIndex": 1
+            },
+            "cond_2_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_2_1"
+              ]
+            },
+            "rhs_2_2": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_2_2",
+              "siblingIndex": 1
+            },
+            "cond_2_2": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_2_2"
+              ]
+            },
+            "rhs_2_3": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_2_3",
+              "siblingIndex": 1
+            },
+            "cond_2_3": {
+              "operator": "neq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_3"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_2_3"
+              ]
+            },
+            "group_3_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_3_1",
+                "cond_3_2",
+                "cond_3_3"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_3_1": {
+              "value": "p",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_3_1",
+              "siblingIndex": 1
+            },
+            "cond_3_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_3_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_3_1"
+              ]
+            },
+            "rhs_3_2": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_3_2",
+              "siblingIndex": 1
+            },
+            "cond_3_2": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_3_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_3_2"
+              ]
+            },
+            "rhs_3_3": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_3_3",
+              "siblingIndex": 1
+            },
+            "cond_3_3": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_3_0",
+              "leftNode": [
+                "props_0_3"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_3_3"
+              ]
+            },
+            "group_4_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_4_1",
+                "cond_4_2",
+                "cond_4_3"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_4_1": {
+              "value": "i",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_4_1",
+              "siblingIndex": 1
+            },
+            "cond_4_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_4_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_4_1"
+              ]
+            },
+            "rhs_4_2": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_4_2",
+              "siblingIndex": 1
+            },
+            "cond_4_2": {
+              "operator": "neq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_4_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_4_2"
+              ]
+            },
+            "cond_4_3": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_4_0",
+              "leftNode": [
+                "props_0_3"
+              ],
+              "siblingIndex": 1
+            },
+            "group_5_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_5_1",
+                "cond_5_2",
+                "cond_5_3"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_5_1": {
+              "value": "i",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_5_1",
+              "siblingIndex": 1
+            },
+            "cond_5_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_5_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_5_1"
+              ]
+            },
+            "rhs_5_2": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_5_2",
+              "siblingIndex": 1
+            },
+            "cond_5_2": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_5_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_5_2"
+              ]
+            },
+            "rhs_5_3": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_5_3",
+              "siblingIndex": 1
+            },
+            "cond_5_3": {
+              "operator": "neq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_5_0",
+              "leftNode": [
+                "props_0_3"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_5_3"
+              ]
+            },
+            "group_6_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_6_1",
+                "cond_6_2",
+                "cond_6_3"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_6_1": {
+              "value": "i",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_6_1",
+              "siblingIndex": 1
+            },
+            "cond_6_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_6_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_6_1"
+              ]
+            },
+            "rhs_6_2": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_6_2",
+              "siblingIndex": 1
+            },
+            "cond_6_2": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_6_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_6_2"
+              ]
+            },
+            "rhs_6_3": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_6_3",
+              "siblingIndex": 1
+            },
+            "cond_6_3": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_6_0",
+              "leftNode": [
+                "props_0_3"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_6_3"
+              ]
+            },
+            "group_7_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_7_1",
+                "cond_7_2",
+                "cond_7_3"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_7_1": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_7_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_7_2": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_7_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_7_3": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_7_0",
+              "leftNode": [
+                "props_0_3"
+              ],
+              "siblingIndex": 1
+            },
+            "props_0_1": {
+              "sourceType": "customInput",
+              "dataType": "string",
+              "nodeType": "params",
+              "attribute": "claimType",
+              "siblingIndex": 1
+            },
+            "props_0_2": {
+              "sourceType": "customInput",
+              "dataType": "string",
+              "nodeType": "params",
+              "attribute": "renderingProviderNPI",
+              "siblingIndex": 1
+            },
+            "props_0_3": {
+              "sourceType": "customInput",
+              "dataType": "string",
+              "nodeType": "params",
+              "attribute": "billingProviderNPI",
+              "siblingIndex": 1
+            }
+          }
+        },
+        "firstCustomInput": "claimType",
+        "description": "NPI Enrichment 4A: Primary NPI selection (Confluence: Nected - Decision Table & Business Rule Configurations #4 A)",
+        "policy": "first",
+        "type": "decisionTable",
+        "dataSetId": "",
+        "settings": {
+          "startAt": "0001-01-01T00:00:00Z",
+          "endAt": "0001-01-01T00:00:00Z",
+          "api": {
+            "isEnabled": true,
+            "isPrivate": true
+          },
+          "isEnabled": true,
+          "cachingInfo": {
+            "Enabled": false,
+            "Duration": {
+              "Value": 0,
+              "Unit": "d"
+            },
+            "CacheKeys": ""
+          },
+          "timezone": "Asia/Calcutta",
+          "dateFormat": "in"
+        },
+        "schemaVersion": "0.1.1"
+      }
+    },
+    "bf6e9cdb-a6c3-475d-a381-2dfbc61d408d": {
+      "entity": "rule",
+      "version": "draft",
+      "category": "decisionTable",
+      "name": "Tiering_Rule1_Default",
+      "dependencies": [
+        "ea78c113-1c9f-4bb7-93c0-cc4071921e21"
+      ],
+      "data": {
+        "name": "Tiering_Rule1_Default",
+        "customInput": {
+          "partnerName": {
+            "name": "partnerName",
+            "dataType": "string",
+            "executedValue": "bcbsal",
+            "value": "",
+            "schemaId": "ea78c113-1c9f-4bb7-93c0-cc4071921e21"
+          }
+        },
+        "decisionTable": {
+          "rows": {
+            "group_7_0": {
+              "prevId": "group_6_0",
+              "firstOutputData": "output_7_3",
+              "isEnabled": true
+            },
+            "group_1_0": {
+              "nextId": "group_2_0",
+              "firstOutputData": "output_1_3",
+              "isEnabled": true
+            },
+            "group_2_0": {
+              "nextId": "group_3_0",
+              "prevId": "group_1_0",
+              "firstOutputData": "output_2_3",
+              "isEnabled": true
+            },
+            "group_3_0": {
+              "nextId": "group_4_0",
+              "prevId": "group_2_0",
+              "firstOutputData": "output_3_3",
+              "isEnabled": true
+            },
+            "group_4_0": {
+              "nextId": "group_5_0",
+              "prevId": "group_3_0",
+              "firstOutputData": "output_4_3",
+              "isEnabled": true
+            },
+            "group_5_0": {
+              "nextId": "group_6_0",
+              "prevId": "group_4_0",
+              "firstOutputData": "output_5_3",
+              "isEnabled": true
+            },
+            "group_6_0": {
+              "nextId": "group_7_0",
+              "prevId": "group_5_0",
+              "firstOutputData": "output_6_3",
+              "isEnabled": true
+            }
+          },
+          "properties": {
+            "props_0_1": {
+              "type": "simpleCondition"
+            }
+          },
+          "results": {
+            "res_0_3": {
+              "nextId": "res_0_4",
+              "dataType": "boolean",
+              "keyName": "performTiering"
+            },
+            "res_0_4": {
+              "prevId": "res_0_3",
+              "dataType": "string",
+              "keyName": "defaultTier"
+            }
+          },
+          "firstRow": "group_1_0",
+          "firstProperty": "props_0_1",
+          "firstResult": "res_0_3"
+        },
+        "action": {
+          "then": {
+            "outputData": {
+              "output_1_3": {
+                "name": "performTiering",
+                "dataType": "boolean",
+                "value": false,
+                "next": "output_1_4",
+                "executedValue": false
+              },
+              "output_2_4": {
+                "name": "defaultTier",
+                "dataType": "string",
+                "value": "2",
+                "executedValue": "2"
+              },
+              "output_3_3": {
+                "name": "performTiering",
+                "dataType": "boolean",
+                "value": true,
+                "next": "output_3_4",
+                "executedValue": true
+              },
+              "output_3_4": {
+                "name": "defaultTier",
+                "dataType": "string",
+                "value": "1",
+                "executedValue": "1"
+              },
+              "output_4_3": {
+                "name": "performTiering",
+                "dataType": "boolean",
+                "value": true,
+                "next": "output_4_4",
+                "executedValue": true
+              },
+              "output_5_3": {
+                "name": "performTiering",
+                "dataType": "boolean",
+                "value": true,
+                "next": "output_5_4",
+                "executedValue": true
+              },
+              "output_6_3": {
+                "name": "performTiering",
+                "dataType": "boolean",
+                "value": true,
+                "next": "output_6_4",
+                "executedValue": true
+              },
+              "output_6_4": {
+                "name": "defaultTier",
+                "dataType": "string",
+                "value": "1",
+                "executedValue": "1"
+              },
+              "output_1_4": {
+                "name": "defaultTier",
+                "dataType": "string",
+                "value": "",
+                "executedValue": ""
+              },
+              "output_2_3": {
+                "name": "performTiering",
+                "dataType": "boolean",
+                "value": true,
+                "next": "output_2_4",
+                "executedValue": true
+              },
+              "output_4_4": {
+                "name": "defaultTier",
+                "dataType": "string",
+                "value": "1",
+                "executedValue": "1"
+              },
+              "output_5_4": {
+                "name": "defaultTier",
+                "dataType": "string",
+                "value": "1",
+                "executedValue": "1"
+              },
+              "output_7_3": {
+                "name": "performTiering",
+                "dataType": "boolean",
+                "value": true,
+                "next": "output_7_4",
+                "executedValue": true
+              },
+              "output_7_4": {
+                "name": "defaultTier",
+                "dataType": "string",
+                "value": "1",
+                "executedValue": "1"
+              }
+            }
+          },
+          "else": {}
+        },
+        "conditions": {
+          "nodes": {
+            "cond_7_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_7_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "rightNode": [
+                "rhs_7_1"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_3_1": {
+              "value": "bcbsal",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_3_1",
+              "siblingIndex": 1
+            },
+            "group_2_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_2_1"
+              ],
+              "siblingIndex": 1
+            },
+            "group_3_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_3_1"
+              ],
+              "siblingIndex": 1
+            },
+            "group_7_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_7_1"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_2_1": {
+              "value": "luminare",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_2_1",
+              "siblingIndex": 1
+            },
+            "rhs_4_1": {
+              "value": "meritain",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_4_1",
+              "siblingIndex": 1
+            },
+            "rhs_5_1": {
+              "value": "ameriben",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_5_1",
+              "siblingIndex": 1
+            },
+            "rhs_7_1": {
+              "value": "ibx",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_7_1",
+              "siblingIndex": 1
+            },
+            "cond_4_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_4_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "rightNode": [
+                "rhs_4_1"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_5_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_5_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "rightNode": [
+                "rhs_5_1"
+              ],
+              "siblingIndex": 1
+            },
+            "group_5_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_5_1"
+              ],
+              "siblingIndex": 1
+            },
+            "group_6_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_6_1"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_1_1": {
+              "value": "wgs",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_1_1",
+              "siblingIndex": 1
+            },
+            "rhs_6_1": {
+              "value": "national alliance",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_6_1",
+              "siblingIndex": 1
+            },
+            "cond_1_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "rightNode": [
+                "rhs_1_1"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_3_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_3_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "rightNode": [
+                "rhs_3_1"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_6_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_6_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "rightNode": [
+                "rhs_6_1"
+              ],
+              "siblingIndex": 1
+            },
+            "group_1_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_1_1"
+              ],
+              "siblingIndex": 1
+            },
+            "group_4_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_4_1"
+              ],
+              "siblingIndex": 1
+            },
+            "props_0_1": {
+              "sourceType": "customInput",
+              "dataType": "string",
+              "nodeType": "params",
+              "attribute": "partnerName",
+              "siblingIndex": 1
+            },
+            "cond_2_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "rightNode": [
+                "rhs_2_1"
+              ],
+              "siblingIndex": 1
+            }
+          }
+        },
+        "firstCustomInput": "partnerName",
+        "description": "",
+        "policy": "first",
+        "type": "decisionTable",
+        "dataSetId": "",
+        "settings": {
+          "startAt": "0001-01-01T00:00:00Z",
+          "endAt": "0001-01-01T00:00:00Z",
+          "api": {
+            "isEnabled": true,
+            "isPrivate": true
+          },
+          "isEnabled": true,
+          "cachingInfo": {
+            "Enabled": false,
+            "Duration": {
+              "Value": 0,
+              "Unit": ""
+            },
+            "CacheKeys": ""
+          },
+          "timezone": "America/Chicago",
+          "dateFormat": "us"
+        },
+        "schemaVersion": "0.1.1"
+      }
+    },
+    "ea78c113-1c9f-4bb7-93c0-cc4071921e21": {
+      "entity": "module_schema",
+      "version": "CoupeClaims",
+      "category": "string",
+      "name": "partnerName",
+      "dependencies": [
+        "e0d153f3-1ee7-4fc8-a064-b9ca557fa3a1"
+      ],
+      "data": {
+        "WorkspaceID": 1,
+        "Name": "partnerName",
+        "moduleId": "e0d153f3-1ee7-4fc8-a064-b9ca557fa3a1",
+        "dataType": "string",
+        "usageType": "optional",
+        "options": [
+          {
+            "value": "bcbsal"
+          },
+          {
+            "value": "meritain"
+          },
+          {
+            "value": "ameriben"
+          },
+          {
+            "value": "luminare"
+          },
+          {
+            "value": "national alliance"
+          },
+          {
+            "value": "ibx"
+          },
+          {
+            "value": "wgs"
+          }
+        ]
+      }
+    },
+    "e0d153f3-1ee7-4fc8-a064-b9ca557fa3a1": {
+      "entity": "module",
+      "name": "CoupeClaims",
+      "data": {
+        "WorkspaceID": 1,
+        "Name": "CoupeClaims",
+        "description": ""
+      }
+    },
+    "52a72c33-f6ef-481c-b964-b5ca63b49e78": {
+      "entity": "rule",
+      "version": "draft",
+      "category": "decisionTable",
+      "name": "Tiering_Rule2_Provider_Tiering_NPI",
+      "dependencies": [],
+      "data": {
+        "name": "Tiering_Rule2_Provider_Tiering_NPI",
+        "customInput": {
+          "performTiering": {
+            "name": "performTiering",
+            "dataType": "boolean",
+            "executedValue": true,
+            "value": "",
+            "next": "networkProviderFlag"
+          },
+          "networkProviderFlag": {
+            "name": "networkProviderFlag",
+            "dataType": "string",
+            "executedValue": "Y",
+            "value": "",
+            "next": "claimType",
+            "previous": "performTiering"
+          },
+          "claimType": {
+            "name": "claimType",
+            "dataType": "string",
+            "executedValue": "p",
+            "value": "",
+            "next": "operatingProviderNPI",
+            "previous": "networkProviderFlag"
+          },
+          "operatingProviderNPI": {
+            "name": "operatingProviderNPI",
+            "dataType": "string",
+            "executedValue": "1111111111",
+            "value": "",
+            "next": "attendingProviderNPI",
+            "previous": "claimType"
+          },
+          "attendingProviderNPI": {
+            "name": "attendingProviderNPI",
+            "dataType": "string",
+            "executedValue": "2222222222",
+            "value": "",
+            "next": "referringProviderNPI",
+            "previous": "operatingProviderNPI"
+          },
+          "referringProviderNPI": {
+            "name": "referringProviderNPI",
+            "dataType": "string",
+            "executedValue": "3333333333",
+            "value": "",
+            "next": "renderingProviderNPI",
+            "previous": "attendingProviderNPI"
+          },
+          "renderingProviderNPI": {
+            "name": "renderingProviderNPI",
+            "dataType": "string",
+            "executedValue": "1234567893",
+            "value": "",
+            "next": "billingProviderNPI",
+            "previous": "referringProviderNPI"
+          },
+          "billingProviderNPI": {
+            "name": "billingProviderNPI",
+            "dataType": "string",
+            "executedValue": "1987654321",
+            "value": "",
+            "previous": "renderingProviderNPI"
+          }
+        },
+        "decisionTable": {
+          "rows": {
+            "group_1_0": {
+              "firstOutputData": "output_1_10",
+              "isEnabled": true,
+              "nextId": "group_2_0"
+            },
+            "group_2_0": {
+              "firstOutputData": "output_2_10",
+              "isEnabled": true,
+              "nextId": "group_3_0",
+              "prevId": "group_1_0"
+            },
+            "group_3_0": {
+              "firstOutputData": "output_3_10",
+              "isEnabled": true,
+              "nextId": "group_4_0",
+              "prevId": "group_2_0"
+            },
+            "group_4_0": {
+              "firstOutputData": "output_4_10",
+              "isEnabled": true,
+              "nextId": "group_5_0",
+              "prevId": "group_3_0"
+            },
+            "group_5_0": {
+              "firstOutputData": "output_5_10",
+              "isEnabled": true,
+              "nextId": "group_6_0",
+              "prevId": "group_4_0"
+            },
+            "group_6_0": {
+              "firstOutputData": "output_6_10",
+              "isEnabled": true,
+              "nextId": "group_7_0",
+              "prevId": "group_5_0"
+            },
+            "group_7_0": {
+              "firstOutputData": "output_7_10",
+              "isEnabled": true,
+              "nextId": "group_8_0",
+              "prevId": "group_6_0"
+            },
+            "group_8_0": {
+              "firstOutputData": "output_8_10",
+              "isEnabled": true,
+              "nextId": "group_9_0",
+              "prevId": "group_7_0"
+            },
+            "group_9_0": {
+              "firstOutputData": "output_9_10",
+              "isEnabled": true,
+              "nextId": "group_10_0",
+              "prevId": "group_8_0"
+            },
+            "group_10_0": {
+              "firstOutputData": "output_10_10",
+              "isEnabled": true,
+              "prevId": "group_9_0"
+            }
+          },
+          "properties": {
+            "props_0_1": {
+              "type": "simpleCondition",
+              "nextId": "props_0_2"
+            },
+            "props_0_2": {
+              "type": "simpleCondition",
+              "nextId": "props_0_3",
+              "prevId": "props_0_1"
+            },
+            "props_0_3": {
+              "type": "simpleCondition",
+              "nextId": "props_0_4",
+              "prevId": "props_0_2"
+            },
+            "props_0_4": {
+              "type": "simpleCondition",
+              "nextId": "props_0_5",
+              "prevId": "props_0_3"
+            },
+            "props_0_5": {
+              "type": "simpleCondition",
+              "nextId": "props_0_6",
+              "prevId": "props_0_4"
+            },
+            "props_0_6": {
+              "type": "simpleCondition",
+              "nextId": "props_0_7",
+              "prevId": "props_0_5"
+            },
+            "props_0_7": {
+              "type": "simpleCondition",
+              "nextId": "props_0_8",
+              "prevId": "props_0_6"
+            },
+            "props_0_8": {
+              "type": "simpleCondition",
+              "prevId": "props_0_7"
+            }
+          },
+          "results": {
+            "res_0_10": {
+              "nextId": "res_0_11",
+              "dataType": "string",
+              "keyName": "providerTieringNPIField"
+            },
+            "res_0_11": {
+              "prevId": "res_0_10",
+              "dataType": "string",
+              "keyName": "providerTieringNPISource"
+            }
+          },
+          "firstRow": "group_1_0",
+          "firstProperty": "props_0_1",
+          "firstResult": "res_0_10"
+        },
+        "action": {
+          "then": {
+            "outputData": {
+              "output_1_10": {
+                "name": "providerTieringNPIField",
+                "dataType": "string",
+                "value": "",
+                "next": "output_1_11",
+                "executedValue": ""
+              },
+              "output_1_11": {
+                "name": "providerTieringNPISource",
+                "dataType": "string",
+                "value": "NA / TPA Manages Tiering",
+                "executedValue": "NA / TPA Manages Tiering"
+              },
+              "output_2_10": {
+                "name": "providerTieringNPIField",
+                "dataType": "string",
+                "value": "renderingProviderNPI",
+                "next": "output_2_11",
+                "executedValue": "renderingProviderNPI"
+              },
+              "output_2_11": {
+                "name": "providerTieringNPISource",
+                "dataType": "string",
+                "value": "Rendering",
+                "executedValue": "Rendering"
+              },
+              "output_3_10": {
+                "name": "providerTieringNPIField",
+                "dataType": "string",
+                "value": "billingProviderNPI",
+                "next": "output_3_11",
+                "executedValue": "billingProviderNPI"
+              },
+              "output_3_11": {
+                "name": "providerTieringNPISource",
+                "dataType": "string",
+                "value": "Billing",
+                "executedValue": "Billing"
+              },
+              "output_4_10": {
+                "name": "providerTieringNPIField",
+                "dataType": "string",
+                "value": "defaultTier",
+                "next": "output_4_11",
+                "executedValue": "defaultTier"
+              },
+              "output_4_11": {
+                "name": "providerTieringNPISource",
+                "dataType": "string",
+                "value": "Default Tier",
+                "executedValue": "Default Tier"
+              },
+              "output_5_10": {
+                "name": "providerTieringNPIField",
+                "dataType": "string",
+                "value": "operatingProviderNPI",
+                "next": "output_5_11",
+                "executedValue": "operatingProviderNPI"
+              },
+              "output_5_11": {
+                "name": "providerTieringNPISource",
+                "dataType": "string",
+                "value": "Operating",
+                "executedValue": "Operating"
+              },
+              "output_6_10": {
+                "name": "providerTieringNPIField",
+                "dataType": "string",
+                "value": "attendingProviderNPI",
+                "next": "output_6_11",
+                "executedValue": "attendingProviderNPI"
+              },
+              "output_6_11": {
+                "name": "providerTieringNPISource",
+                "dataType": "string",
+                "value": "Attending",
+                "executedValue": "Attending"
+              },
+              "output_7_10": {
+                "name": "providerTieringNPIField",
+                "dataType": "string",
+                "value": "referringProviderNPI",
+                "next": "output_7_11",
+                "executedValue": "referringProviderNPI"
+              },
+              "output_7_11": {
+                "name": "providerTieringNPISource",
+                "dataType": "string",
+                "value": "Referring",
+                "executedValue": "Referring"
+              },
+              "output_8_10": {
+                "name": "providerTieringNPIField",
+                "dataType": "string",
+                "value": "billingProviderNPI",
+                "next": "output_8_11",
+                "executedValue": "billingProviderNPI"
+              },
+              "output_8_11": {
+                "name": "providerTieringNPISource",
+                "dataType": "string",
+                "value": "Billing",
+                "executedValue": "Billing"
+              },
+              "output_9_10": {
+                "name": "providerTieringNPIField",
+                "dataType": "string",
+                "value": "defaultTier",
+                "next": "output_9_11",
+                "executedValue": "defaultTier"
+              },
+              "output_9_11": {
+                "name": "providerTieringNPISource",
+                "dataType": "string",
+                "value": "Default Tier",
+                "executedValue": "Default Tier"
+              },
+              "output_10_10": {
+                "name": "providerTieringNPIField",
+                "dataType": "string",
+                "value": "",
+                "next": "output_10_11",
+                "executedValue": ""
+              },
+              "output_10_11": {
+                "name": "providerTieringNPISource",
+                "dataType": "string",
+                "value": "NA / Out Of Network",
+                "executedValue": "NA / Out Of Network"
+              }
+            }
+          },
+          "else": {}
+        },
+        "conditions": {
+          "nodes": {
+            "props_0_1": {
+              "sourceType": "customInput",
+              "dataType": "boolean",
+              "nodeType": "params",
+              "attribute": "performTiering",
+              "siblingIndex": 1
+            },
+            "props_0_2": {
+              "sourceType": "customInput",
+              "dataType": "string",
+              "nodeType": "params",
+              "attribute": "networkProviderFlag",
+              "siblingIndex": 1
+            },
+            "props_0_3": {
+              "sourceType": "customInput",
+              "dataType": "string",
+              "nodeType": "params",
+              "attribute": "claimType",
+              "siblingIndex": 1
+            },
+            "props_0_4": {
+              "sourceType": "customInput",
+              "dataType": "string",
+              "nodeType": "params",
+              "attribute": "operatingProviderNPI",
+              "siblingIndex": 1
+            },
+            "props_0_5": {
+              "sourceType": "customInput",
+              "dataType": "string",
+              "nodeType": "params",
+              "attribute": "attendingProviderNPI",
+              "siblingIndex": 1
+            },
+            "props_0_6": {
+              "sourceType": "customInput",
+              "dataType": "string",
+              "nodeType": "params",
+              "attribute": "referringProviderNPI",
+              "siblingIndex": 1
+            },
+            "props_0_7": {
+              "sourceType": "customInput",
+              "dataType": "string",
+              "nodeType": "params",
+              "attribute": "renderingProviderNPI",
+              "siblingIndex": 1
+            },
+            "props_0_8": {
+              "sourceType": "customInput",
+              "dataType": "string",
+              "nodeType": "params",
+              "attribute": "billingProviderNPI",
+              "siblingIndex": 1
+            },
+            "group_1_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_1_1",
+                "cond_1_2",
+                "cond_1_3",
+                "cond_1_4",
+                "cond_1_5",
+                "cond_1_6",
+                "cond_1_7",
+                "cond_1_8"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_1_1": {
+              "operator": "f",
+              "dataType": "boolean",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": []
+            },
+            "cond_1_2": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_1_3": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_3"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_1_4": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_4"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_1_5": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_5"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_1_6": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_6"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_1_7": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_7"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_1_8": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_8"
+              ],
+              "siblingIndex": 1
+            },
+            "group_2_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_2_1",
+                "cond_2_2",
+                "cond_2_3",
+                "cond_2_4",
+                "cond_2_5",
+                "cond_2_6",
+                "cond_2_7",
+                "cond_2_8"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_2_1": {
+              "operator": "t",
+              "dataType": "boolean",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": []
+            },
+            "rhs_2_2": {
+              "value": "Y",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_2_2",
+              "siblingIndex": 1
+            },
+            "cond_2_2": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_2_2"
+              ]
+            },
+            "rhs_2_3": {
+              "value": "p",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_2_3",
+              "siblingIndex": 1
+            },
+            "cond_2_3": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_3"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_2_3"
+              ]
+            },
+            "cond_2_4": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_4"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_2_5": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_5"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_2_6": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_6"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_2_7": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_2_7",
+              "siblingIndex": 1
+            },
+            "cond_2_7": {
+              "operator": "neq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_7"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_2_7"
+              ]
+            },
+            "cond_2_8": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_8"
+              ],
+              "siblingIndex": 1
+            },
+            "group_3_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_3_1",
+                "cond_3_2",
+                "cond_3_3",
+                "cond_3_4",
+                "cond_3_5",
+                "cond_3_6",
+                "cond_3_7",
+                "cond_3_8"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_3_1": {
+              "operator": "t",
+              "dataType": "boolean",
+              "nodeType": "condition",
+              "parent": "group_3_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": []
+            },
+            "rhs_3_2": {
+              "value": "Y",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_3_2",
+              "siblingIndex": 1
+            },
+            "cond_3_2": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_3_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_3_2"
+              ]
+            },
+            "rhs_3_3": {
+              "value": "p",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_3_3",
+              "siblingIndex": 1
+            },
+            "cond_3_3": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_3_0",
+              "leftNode": [
+                "props_0_3"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_3_3"
+              ]
+            },
+            "cond_3_4": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_3_0",
+              "leftNode": [
+                "props_0_4"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_3_5": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_3_0",
+              "leftNode": [
+                "props_0_5"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_3_6": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_3_0",
+              "leftNode": [
+                "props_0_6"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_3_7": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_3_7",
+              "siblingIndex": 1
+            },
+            "cond_3_7": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_3_0",
+              "leftNode": [
+                "props_0_7"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_3_7"
+              ]
+            },
+            "rhs_3_8": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_3_8",
+              "siblingIndex": 1
+            },
+            "cond_3_8": {
+              "operator": "neq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_3_0",
+              "leftNode": [
+                "props_0_8"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_3_8"
+              ]
+            },
+            "group_4_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_4_1",
+                "cond_4_2",
+                "cond_4_3",
+                "cond_4_4",
+                "cond_4_5",
+                "cond_4_6",
+                "cond_4_7",
+                "cond_4_8"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_4_1": {
+              "operator": "t",
+              "dataType": "boolean",
+              "nodeType": "condition",
+              "parent": "group_4_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": []
+            },
+            "rhs_4_2": {
+              "value": "Y",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_4_2",
+              "siblingIndex": 1
+            },
+            "cond_4_2": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_4_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_4_2"
+              ]
+            },
+            "rhs_4_3": {
+              "value": "p",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_4_3",
+              "siblingIndex": 1
+            },
+            "cond_4_3": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_4_0",
+              "leftNode": [
+                "props_0_3"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_4_3"
+              ]
+            },
+            "cond_4_4": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_4_0",
+              "leftNode": [
+                "props_0_4"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_4_5": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_4_0",
+              "leftNode": [
+                "props_0_5"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_4_6": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_4_0",
+              "leftNode": [
+                "props_0_6"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_4_7": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_4_7",
+              "siblingIndex": 1
+            },
+            "cond_4_7": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_4_0",
+              "leftNode": [
+                "props_0_7"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_4_7"
+              ]
+            },
+            "rhs_4_8": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_4_8",
+              "siblingIndex": 1
+            },
+            "cond_4_8": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_4_0",
+              "leftNode": [
+                "props_0_8"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_4_8"
+              ]
+            },
+            "group_5_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_5_1",
+                "cond_5_2",
+                "cond_5_3",
+                "cond_5_4",
+                "cond_5_5",
+                "cond_5_6",
+                "cond_5_7",
+                "cond_5_8"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_5_1": {
+              "operator": "t",
+              "dataType": "boolean",
+              "nodeType": "condition",
+              "parent": "group_5_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": []
+            },
+            "rhs_5_2": {
+              "value": "Y",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_5_2",
+              "siblingIndex": 1
+            },
+            "cond_5_2": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_5_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_5_2"
+              ]
+            },
+            "rhs_5_3": {
+              "value": "i",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_5_3",
+              "siblingIndex": 1
+            },
+            "cond_5_3": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_5_0",
+              "leftNode": [
+                "props_0_3"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_5_3"
+              ]
+            },
+            "rhs_5_4": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_5_4",
+              "siblingIndex": 1
+            },
+            "cond_5_4": {
+              "operator": "neq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_5_0",
+              "leftNode": [
+                "props_0_4"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_5_4"
+              ]
+            },
+            "cond_5_5": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_5_0",
+              "leftNode": [
+                "props_0_5"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_5_6": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_5_0",
+              "leftNode": [
+                "props_0_6"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_5_7": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_5_0",
+              "leftNode": [
+                "props_0_7"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_5_8": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_5_0",
+              "leftNode": [
+                "props_0_8"
+              ],
+              "siblingIndex": 1
+            },
+            "group_6_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_6_1",
+                "cond_6_2",
+                "cond_6_3",
+                "cond_6_4",
+                "cond_6_5",
+                "cond_6_6",
+                "cond_6_7",
+                "cond_6_8"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_6_1": {
+              "operator": "t",
+              "dataType": "boolean",
+              "nodeType": "condition",
+              "parent": "group_6_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": []
+            },
+            "rhs_6_2": {
+              "value": "Y",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_6_2",
+              "siblingIndex": 1
+            },
+            "cond_6_2": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_6_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_6_2"
+              ]
+            },
+            "rhs_6_3": {
+              "value": "i",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_6_3",
+              "siblingIndex": 1
+            },
+            "cond_6_3": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_6_0",
+              "leftNode": [
+                "props_0_3"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_6_3"
+              ]
+            },
+            "rhs_6_4": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_6_4",
+              "siblingIndex": 1
+            },
+            "cond_6_4": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_6_0",
+              "leftNode": [
+                "props_0_4"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_6_4"
+              ]
+            },
+            "rhs_6_5": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_6_5",
+              "siblingIndex": 1
+            },
+            "cond_6_5": {
+              "operator": "neq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_6_0",
+              "leftNode": [
+                "props_0_5"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_6_5"
+              ]
+            },
+            "cond_6_6": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_6_0",
+              "leftNode": [
+                "props_0_6"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_6_7": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_6_0",
+              "leftNode": [
+                "props_0_7"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_6_8": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_6_0",
+              "leftNode": [
+                "props_0_8"
+              ],
+              "siblingIndex": 1
+            },
+            "group_7_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_7_1",
+                "cond_7_2",
+                "cond_7_3",
+                "cond_7_4",
+                "cond_7_5",
+                "cond_7_6",
+                "cond_7_7",
+                "cond_7_8"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_7_1": {
+              "operator": "t",
+              "dataType": "boolean",
+              "nodeType": "condition",
+              "parent": "group_7_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": []
+            },
+            "rhs_7_2": {
+              "value": "Y",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_7_2",
+              "siblingIndex": 1
+            },
+            "cond_7_2": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_7_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_7_2"
+              ]
+            },
+            "rhs_7_3": {
+              "value": "i",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_7_3",
+              "siblingIndex": 1
+            },
+            "cond_7_3": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_7_0",
+              "leftNode": [
+                "props_0_3"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_7_3"
+              ]
+            },
+            "rhs_7_4": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_7_4",
+              "siblingIndex": 1
+            },
+            "cond_7_4": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_7_0",
+              "leftNode": [
+                "props_0_4"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_7_4"
+              ]
+            },
+            "rhs_7_5": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_7_5",
+              "siblingIndex": 1
+            },
+            "cond_7_5": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_7_0",
+              "leftNode": [
+                "props_0_5"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_7_5"
+              ]
+            },
+            "rhs_7_6": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_7_6",
+              "siblingIndex": 1
+            },
+            "cond_7_6": {
+              "operator": "neq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_7_0",
+              "leftNode": [
+                "props_0_6"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_7_6"
+              ]
+            },
+            "cond_7_7": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_7_0",
+              "leftNode": [
+                "props_0_7"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_7_8": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_7_0",
+              "leftNode": [
+                "props_0_8"
+              ],
+              "siblingIndex": 1
+            },
+            "group_8_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_8_1",
+                "cond_8_2",
+                "cond_8_3",
+                "cond_8_4",
+                "cond_8_5",
+                "cond_8_6",
+                "cond_8_7",
+                "cond_8_8"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_8_1": {
+              "operator": "t",
+              "dataType": "boolean",
+              "nodeType": "condition",
+              "parent": "group_8_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": []
+            },
+            "rhs_8_2": {
+              "value": "Y",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_8_2",
+              "siblingIndex": 1
+            },
+            "cond_8_2": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_8_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_8_2"
+              ]
+            },
+            "rhs_8_3": {
+              "value": "i",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_8_3",
+              "siblingIndex": 1
+            },
+            "cond_8_3": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_8_0",
+              "leftNode": [
+                "props_0_3"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_8_3"
+              ]
+            },
+            "rhs_8_4": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_8_4",
+              "siblingIndex": 1
+            },
+            "cond_8_4": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_8_0",
+              "leftNode": [
+                "props_0_4"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_8_4"
+              ]
+            },
+            "rhs_8_5": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_8_5",
+              "siblingIndex": 1
+            },
+            "cond_8_5": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_8_0",
+              "leftNode": [
+                "props_0_5"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_8_5"
+              ]
+            },
+            "rhs_8_6": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_8_6",
+              "siblingIndex": 1
+            },
+            "cond_8_6": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_8_0",
+              "leftNode": [
+                "props_0_6"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_8_6"
+              ]
+            },
+            "cond_8_7": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_8_0",
+              "leftNode": [
+                "props_0_7"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_8_8": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_8_8",
+              "siblingIndex": 1
+            },
+            "cond_8_8": {
+              "operator": "neq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_8_0",
+              "leftNode": [
+                "props_0_8"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_8_8"
+              ]
+            },
+            "group_9_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_9_1",
+                "cond_9_2",
+                "cond_9_3",
+                "cond_9_4",
+                "cond_9_5",
+                "cond_9_6",
+                "cond_9_7",
+                "cond_9_8"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_9_1": {
+              "operator": "t",
+              "dataType": "boolean",
+              "nodeType": "condition",
+              "parent": "group_9_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": []
+            },
+            "rhs_9_2": {
+              "value": "Y",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_9_2",
+              "siblingIndex": 1
+            },
+            "cond_9_2": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_9_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_9_2"
+              ]
+            },
+            "rhs_9_3": {
+              "value": "i",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_9_3",
+              "siblingIndex": 1
+            },
+            "cond_9_3": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_9_0",
+              "leftNode": [
+                "props_0_3"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_9_3"
+              ]
+            },
+            "rhs_9_4": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_9_4",
+              "siblingIndex": 1
+            },
+            "cond_9_4": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_9_0",
+              "leftNode": [
+                "props_0_4"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_9_4"
+              ]
+            },
+            "rhs_9_5": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_9_5",
+              "siblingIndex": 1
+            },
+            "cond_9_5": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_9_0",
+              "leftNode": [
+                "props_0_5"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_9_5"
+              ]
+            },
+            "rhs_9_6": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_9_6",
+              "siblingIndex": 1
+            },
+            "cond_9_6": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_9_0",
+              "leftNode": [
+                "props_0_6"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_9_6"
+              ]
+            },
+            "cond_9_7": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_9_0",
+              "leftNode": [
+                "props_0_7"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_9_8": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_9_8",
+              "siblingIndex": 1
+            },
+            "cond_9_8": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_9_0",
+              "leftNode": [
+                "props_0_8"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_9_8"
+              ]
+            },
+            "group_10_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_10_1",
+                "cond_10_2",
+                "cond_10_3",
+                "cond_10_4",
+                "cond_10_5",
+                "cond_10_6",
+                "cond_10_7",
+                "cond_10_8"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_10_1": {
+              "operator": "t",
+              "dataType": "boolean",
+              "nodeType": "condition",
+              "parent": "group_10_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": []
+            },
+            "rhs_10_2": {
+              "value": "Y",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_10_2",
+              "siblingIndex": 1
+            },
+            "cond_10_2": {
+              "operator": "neq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_10_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_10_2"
+              ]
+            },
+            "cond_10_3": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_10_0",
+              "leftNode": [
+                "props_0_3"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_10_4": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_10_0",
+              "leftNode": [
+                "props_0_4"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_10_5": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_10_0",
+              "leftNode": [
+                "props_0_5"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_10_6": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_10_0",
+              "leftNode": [
+                "props_0_6"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_10_7": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_10_0",
+              "leftNode": [
+                "props_0_7"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_10_8": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_10_0",
+              "leftNode": [
+                "props_0_8"
+              ],
+              "siblingIndex": 1
+            }
+          }
+        },
+        "firstCustomInput": "performTiering",
+        "description": "Tiering Rule 2: provider tiering NPI field + source (Confluence #5, rules 1-10)",
+        "policy": "first",
+        "type": "decisionTable",
+        "dataSetId": "",
+        "settings": {
+          "startAt": "0001-01-01T00:00:00Z",
+          "endAt": "0001-01-01T00:00:00Z",
+          "api": {
+            "isEnabled": true,
+            "isPrivate": true
+          },
+          "isEnabled": true,
+          "cachingInfo": {
+            "Enabled": false,
+            "Duration": {
+              "Value": 0,
+              "Unit": ""
+            },
+            "CacheKeys": ""
+          },
+          "timezone": "America/Chicago",
+          "dateFormat": "us"
+        },
+        "schemaVersion": "0.1.1"
+      }
+    },
+    "e1ba5f70-2aed-42af-9bd8-901cb316375c": {
+      "entity": "rule",
+      "version": "draft",
+      "category": "decisionTable",
+      "name": "Taxonomy_Strategy",
+      "dependencies": [
+        "ea78c113-1c9f-4bb7-93c0-cc4071921e21"
+      ],
+      "data": {
+        "name": "Taxonomy_Strategy",
+        "customInput": {
+          "partnerName": {
+            "name": "partnerName",
+            "dataType": "string",
+            "executedValue": "bcbsal",
+            "value": "",
+            "schemaId": "ea78c113-1c9f-4bb7-93c0-cc4071921e21"
+          }
+        },
+        "decisionTable": {
+          "rows": {
+            "group_1_0": {
+              "firstOutputData": "output_1_3",
+              "isEnabled": true,
+              "nextId": "group_2_0"
+            },
+            "group_2_0": {
+              "firstOutputData": "output_2_3",
+              "isEnabled": true,
+              "nextId": "group_3_0",
+              "prevId": "group_1_0"
+            },
+            "group_3_0": {
+              "firstOutputData": "output_3_3",
+              "isEnabled": true,
+              "prevId": "group_2_0"
+            }
+          },
+          "properties": {
+            "props_0_1": {
+              "type": "simpleCondition"
+            }
+          },
+          "results": {
+            "res_0_3": {
+              "dataType": "string",
+              "keyName": "taxonomyResolutionStrategy"
+            }
+          },
+          "firstRow": "group_1_0",
+          "firstProperty": "props_0_1",
+          "firstResult": "res_0_3"
+        },
+        "action": {
+          "then": {
+            "outputData": {
+              "output_1_3": {
+                "name": "taxonomyResolutionStrategy",
+                "dataType": "string",
+                "value": "cms-direct",
+                "executedValue": "cms-direct"
+              },
+              "output_2_3": {
+                "name": "taxonomyResolutionStrategy",
+                "dataType": "string",
+                "value": "cms-direct",
+                "executedValue": "cms-direct"
+              },
+              "output_3_3": {
+                "name": "taxonomyResolutionStrategy",
+                "dataType": "string",
+                "value": "claim-then-cms",
+                "executedValue": "claim-then-cms"
+              }
+            }
+          },
+          "else": {}
+        },
+        "conditions": {
+          "nodes": {
+            "props_0_1": {
+              "sourceType": "customInput",
+              "dataType": "string",
+              "nodeType": "params",
+              "attribute": "partnerName",
+              "siblingIndex": 1
+            },
+            "group_1_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_1_1"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_1_1": {
+              "value": "national alliance",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_1_1",
+              "siblingIndex": 1
+            },
+            "cond_1_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_1_1"
+              ]
+            },
+            "group_2_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_2_1"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_2_1": {
+              "value": "meritain",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_2_1",
+              "siblingIndex": 1
+            },
+            "cond_2_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_2_1"
+              ]
+            },
+            "group_3_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_3_1"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_3_1": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_3_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1
+            }
+          }
+        },
+        "firstCustomInput": "partnerName",
+        "description": "NPI Enrichment 4B: Primary Taxonomy resolution strategy per TPA",
+        "policy": "first",
+        "type": "decisionTable",
+        "dataSetId": "",
+        "settings": {
+          "startAt": "0001-01-01T00:00:00Z",
+          "endAt": "0001-01-01T00:00:00Z",
+          "api": {
+            "isEnabled": true,
+            "isPrivate": true
+          },
+          "isEnabled": true,
+          "cachingInfo": {
+            "Enabled": false,
+            "Duration": {
+              "Value": 0,
+              "Unit": ""
+            },
+            "CacheKeys": ""
+          },
+          "timezone": "America/Chicago",
+          "dateFormat": "us"
+        },
+        "schemaVersion": "0.1.1"
+      }
+    },
+    "2876ba5a-f10c-4171-bd25-5deb25287922": {
+      "entity": "rule",
+      "version": "draft",
+      "category": "decisionTable",
+      "name": "Taxonomy_Phase1_Routing",
+      "dependencies": [],
+      "data": {
+        "name": "Taxonomy_Phase1_Routing",
+        "customInput": {
+          "renderingProviderTaxonomy": {
+            "name": "renderingProviderTaxonomy",
+            "dataType": "string",
+            "executedValue": "207Q00000X",
+            "value": "",
+            "next": "primaryNPI"
+          },
+          "primaryNPI": {
+            "name": "primaryNPI",
+            "dataType": "string",
+            "executedValue": "1234567893",
+            "value": "",
+            "previous": "renderingProviderTaxonomy"
+          }
+        },
+        "decisionTable": {
+          "rows": {
+            "group_1_0": {
+              "firstOutputData": "output_1_4",
+              "isEnabled": true,
+              "nextId": "group_2_0"
+            },
+            "group_2_0": {
+              "firstOutputData": "output_2_4",
+              "isEnabled": true,
+              "nextId": "group_3_0",
+              "prevId": "group_1_0"
+            },
+            "group_3_0": {
+              "firstOutputData": "output_3_4",
+              "isEnabled": true,
+              "prevId": "group_2_0"
+            }
+          },
+          "properties": {
+            "props_0_1": {
+              "type": "simpleCondition",
+              "nextId": "props_0_2"
+            },
+            "props_0_2": {
+              "type": "simpleCondition",
+              "prevId": "props_0_1"
+            }
+          },
+          "results": {
+            "res_0_4": {
+              "dataType": "string",
+              "keyName": "qualificationSource",
+              "nextId": "res_0_5"
+            },
+            "res_0_5": {
+              "dataType": "string",
+              "keyName": "primaryNPITaxonomySource",
+              "nextId": "res_0_6",
+              "prevId": "res_0_4"
+            },
+            "res_0_6": {
+              "dataType": "string",
+              "keyName": "taxonomySystem",
+              "prevId": "res_0_5"
+            }
+          },
+          "firstRow": "group_1_0",
+          "firstProperty": "props_0_1",
+          "firstResult": "res_0_4"
+        },
+        "action": {
+          "then": {
+            "outputData": {
+              "output_1_4": {
+                "name": "qualificationSource",
+                "dataType": "string",
+                "value": "renderingProviderTaxonomy",
+                "executedValue": "renderingProviderTaxonomy",
+                "next": "output_1_5"
+              },
+              "output_1_5": {
+                "name": "primaryNPITaxonomySource",
+                "dataType": "string",
+                "value": "cmsPrimaryTaxonomy",
+                "executedValue": "cmsPrimaryTaxonomy",
+                "next": "output_1_6"
+              },
+              "output_1_6": {
+                "name": "taxonomySystem",
+                "dataType": "string",
+                "value": "http://nucc.org/provider-taxonomy",
+                "executedValue": "http://nucc.org/provider-taxonomy"
+              },
+              "output_2_4": {
+                "name": "qualificationSource",
+                "dataType": "string",
+                "value": "",
+                "executedValue": "",
+                "next": "output_2_5"
+              },
+              "output_2_5": {
+                "name": "primaryNPITaxonomySource",
+                "dataType": "string",
+                "value": "cmsPrimaryTaxonomy",
+                "executedValue": "cmsPrimaryTaxonomy",
+                "next": "output_2_6"
+              },
+              "output_2_6": {
+                "name": "taxonomySystem",
+                "dataType": "string",
+                "value": "http://nucc.org/provider-taxonomy",
+                "executedValue": "http://nucc.org/provider-taxonomy"
+              },
+              "output_3_4": {
+                "name": "qualificationSource",
+                "dataType": "string",
+                "value": "",
+                "executedValue": "",
+                "next": "output_3_5"
+              },
+              "output_3_5": {
+                "name": "primaryNPITaxonomySource",
+                "dataType": "string",
+                "value": "",
+                "executedValue": "",
+                "next": "output_3_6"
+              },
+              "output_3_6": {
+                "name": "taxonomySystem",
+                "dataType": "string",
+                "value": "",
+                "executedValue": ""
+              }
+            }
+          },
+          "else": {}
+        },
+        "conditions": {
+          "nodes": {
+            "props_0_1": {
+              "sourceType": "customInput",
+              "dataType": "string",
+              "nodeType": "params",
+              "attribute": "renderingProviderTaxonomy",
+              "siblingIndex": 1
+            },
+            "props_0_2": {
+              "sourceType": "customInput",
+              "dataType": "string",
+              "nodeType": "params",
+              "attribute": "primaryNPI",
+              "siblingIndex": 1
+            },
+            "group_1_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_1_1",
+                "cond_1_2"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_1_1": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_1_1",
+              "siblingIndex": 1
+            },
+            "cond_1_1": {
+              "operator": "neq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_1_1"
+              ]
+            },
+            "cond_1_2": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1
+            },
+            "group_2_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_2_1",
+                "cond_2_2"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_2_1": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_2_1",
+              "siblingIndex": 1
+            },
+            "cond_2_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_2_1"
+              ]
+            },
+            "rhs_2_2": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_2_2",
+              "siblingIndex": 1
+            },
+            "cond_2_2": {
+              "operator": "neq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_2_2"
+              ]
+            },
+            "group_3_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_3_1",
+                "cond_3_2"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_3_1": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_3_1",
+              "siblingIndex": 1
+            },
+            "cond_3_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_3_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_3_1"
+              ]
+            },
+            "rhs_3_2": {
+              "value": "",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_3_2",
+              "siblingIndex": 1
+            },
+            "cond_3_2": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_3_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_3_2"
+              ]
+            }
+          }
+        },
+        "firstCustomInput": "renderingProviderTaxonomy",
+        "description": "NPI Enrichment 4B Phase 1: taxonomy routing (claim-then-cms only)",
+        "policy": "first",
+        "type": "decisionTable",
+        "dataSetId": "",
+        "settings": {
+          "startAt": "0001-01-01T00:00:00Z",
+          "endAt": "0001-01-01T00:00:00Z",
+          "api": {
+            "isEnabled": true,
+            "isPrivate": true
+          },
+          "isEnabled": true,
+          "cachingInfo": {
+            "Enabled": false,
+            "Duration": {
+              "Value": 0,
+              "Unit": ""
+            },
+            "CacheKeys": ""
+          },
+          "timezone": "America/Chicago",
+          "dateFormat": "us"
+        },
+        "schemaVersion": "0.1.1"
+      }
+    },
+    "f9f5b527-3f6c-4520-b76b-6eda8283a531": {
+      "entity": "workflow",
+      "version": "draft",
+      "name": "NPI_Enrichment_Workflow",
+      "dependencies": [
+        "b5debe87-31da-4b43-980f-122a4f516910",
+        "bf6e9cdb-a6c3-475d-a381-2dfbc61d408d",
+        "52a72c33-f6ef-481c-b964-b5ca63b49e78",
+        "e1ba5f70-2aed-42af-9bd8-901cb316375c",
+        "2876ba5a-f10c-4171-bd25-5deb25287922",
+        "ea78c113-1c9f-4bb7-93c0-cc4071921e21"
+      ],
+      "data": {
+        "name": "NPI_Enrichment_Workflow",
+        "startNode": "n_aa3f1a",
+        "description": "NPI-7 per Flow Preview v10 page 5. Phase 2 CMS lookup, Map Taxonomy, Tiering API, Map tier and Return are placeholders.",
+        "trigger": {
+          "apiNode": "1"
+        },
+        "nodes": [
+          {
+            "position": {
+              "x": 400,
+              "y": 0
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "1",
+            "type": "trigger",
+            "data": {
+              "input": {
+                "partnerName": {
+                  "executedValue": "ibx",
+                  "name": "partnerName",
+                  "dataType": "string",
+                  "schemaId": "ea78c113-1c9f-4bb7-93c0-cc4071921e21"
+                },
+                "claimType": {
+                  "executedValue": "i",
+                  "name": "claimType",
+                  "dataType": "string"
+                },
+                "renderingProviderNPI": {
+                  "executedValue": "",
+                  "name": "renderingProviderNPI",
+                  "dataType": "string"
+                },
+                "billingProviderNPI": {
+                  "executedValue": "",
+                  "name": "billingProviderNPI",
+                  "dataType": "string"
+                },
+                "renderingProviderTaxonomy": {
+                  "executedValue": "",
+                  "name": "renderingProviderTaxonomy",
+                  "dataType": "string"
+                },
+                "networkProviderFlag": {
+                  "executedValue": "",
+                  "name": "networkProviderFlag",
+                  "dataType": "string"
+                },
+                "operatingProviderNPI": {
+                  "executedValue": "",
+                  "name": "operatingProviderNPI",
+                  "dataType": "string"
+                },
+                "attendingProviderNPI": {
+                  "executedValue": "",
+                  "name": "attendingProviderNPI",
+                  "dataType": "string"
+                },
+                "referringProviderNPI": {
+                  "executedValue": "",
+                  "name": "referringProviderNPI",
+                  "dataType": "string"
+                }
+              },
+              "executedValue": {
+                "partnerName": "ibx",
+                "claimType": "i",
+                "renderingProviderNPI": "",
+                "billingProviderNPI": "",
+                "renderingProviderTaxonomy": "",
+                "networkProviderFlag": "",
+                "operatingProviderNPI": "",
+                "attendingProviderNPI": "",
+                "referringProviderNPI": ""
+              },
+              "settings": {
+                "cacheEnabled": false,
+                "durationUnit": "d",
+                "durationValue": 0,
+                "authType": "private",
+                "cacheKeys": "",
+                "isEnabled": true
+              },
+              "nodeType": "apiTrigger",
+              "name": "Trigger",
+              "runInLoop": {},
+              "blockName": "trigger"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 130
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_f20408",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 205
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_aa3f1a",
+            "type": "rule",
+            "data": {
+              "input": {
+                "claimType": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "claimType",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "claimType"
+                },
+                "renderingProviderNPI": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "renderingProviderNPI",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "renderingProviderNPI"
+                },
+                "billingProviderNPI": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "billingProviderNPI",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "billingProviderNPI"
+                }
+              },
+              "executedValue": {},
+              "settings": {
+                "timeout": 10,
+                "runAction": false,
+                "actionInSync": false,
+                "timeoutAsync": 20,
+                "errorContinue": false
+              },
+              "nodeType": "dtNode",
+              "entity": "rule",
+              "entityId": "b5debe87-31da-4b43-980f-122a4f516910",
+              "name": "Primary_NPI_Selection",
+              "runInLoop": {},
+              "blockName": "decisionTable"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 335
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_6d99d8",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 410
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_20e6b1",
+            "type": "rule",
+            "data": {
+              "input": {
+                "partnerName": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "partnerName",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "partnerName",
+                  "schemaId": "ea78c113-1c9f-4bb7-93c0-cc4071921e21"
+                }
+              },
+              "executedValue": {},
+              "settings": {
+                "timeout": 10,
+                "runAction": false,
+                "actionInSync": false,
+                "timeoutAsync": 20,
+                "errorContinue": false
+              },
+              "nodeType": "dtNode",
+              "entity": "rule",
+              "entityId": "e1ba5f70-2aed-42af-9bd8-901cb316375c",
+              "name": "Taxonomy_Strategy",
+              "runInLoop": {},
+              "blockName": "decisionTable"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 540
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_cf0402",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 615
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_8abd50",
+            "type": "switchNode",
+            "data": {
+              "input": {
+                "defaultPath": {
+                  "value": true,
+                  "executedValue": null
+                }
+              },
+              "executedValue": {},
+              "nodeType": "switchNode",
+              "entity": "switch",
+              "entityId": "n_8abd50",
+              "name": "TaxonomyStrategyRouting",
+              "runInLoop": {},
+              "switcher": [
+                {
+                  "name": "CmsDirect",
+                  "pathId": "g_711828"
+                },
+                {
+                  "name": "ClaimThenCms",
+                  "pathId": "g_156ef6"
+                }
+              ],
+              "conditions": {
+                "nodes": {
+                  "g_711828": {
+                    "name": "CmsDirect",
+                    "children": [
+                      "c_0ba804"
+                    ],
+                    "nodeType": "group",
+                    "operator": ""
+                  },
+                  "lhs_82eca1": {
+                    "parent": "c_0ba804",
+                    "dataType": "string",
+                    "nodeType": "params",
+                    "attribute": "output[0].taxonomyResolutionStrategy",
+                    "sourceType": "Taxonomy_Strategy",
+                    "value": null
+                  },
+                  "rhs_23eaf7": {
+                    "otherFields": {},
+                    "executedValue": "cms-direct",
+                    "value": "cms-direct",
+                    "parent": "c_0ba804",
+                    "dataType": "string",
+                    "nodeType": "constant",
+                    "attribute": null,
+                    "sourceType": null
+                  },
+                  "c_0ba804": {
+                    "operator": "eq",
+                    "rightNode": [
+                      "rhs_23eaf7"
+                    ],
+                    "parent": "g_711828",
+                    "dataType": "string",
+                    "leftNode": [
+                      "lhs_82eca1"
+                    ],
+                    "nodeType": "condition"
+                  },
+                  "g_156ef6": {
+                    "name": "ClaimThenCms",
+                    "children": [
+                      "c_81f2e2"
+                    ],
+                    "nodeType": "group",
+                    "operator": ""
+                  },
+                  "lhs_af382c": {
+                    "parent": "c_81f2e2",
+                    "dataType": "string",
+                    "nodeType": "params",
+                    "attribute": "output[0].taxonomyResolutionStrategy",
+                    "sourceType": "Taxonomy_Strategy",
+                    "value": null
+                  },
+                  "rhs_3b3b82": {
+                    "otherFields": {},
+                    "executedValue": "claim-then-cms",
+                    "value": "claim-then-cms",
+                    "parent": "c_81f2e2",
+                    "dataType": "string",
+                    "nodeType": "constant",
+                    "attribute": null,
+                    "sourceType": null
+                  },
+                  "c_81f2e2": {
+                    "operator": "eq",
+                    "rightNode": [
+                      "rhs_3b3b82"
+                    ],
+                    "parent": "g_156ef6",
+                    "dataType": "string",
+                    "leftNode": [
+                      "lhs_af382c"
+                    ],
+                    "nodeType": "condition"
+                  }
+                }
+              },
+              "blockName": "switchBlock"
+            }
+          },
+          {
+            "position": {
+              "x": 170,
+              "y": 745
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_abe837",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {},
+              "rootId": "n_8abd50"
+            }
+          },
+          {
+            "position": {
+              "x": 170,
+              "y": 820
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_614eec",
+            "type": "rule",
+            "data": {
+              "input": {
+                "renderingProviderTaxonomy": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "renderingProviderTaxonomy",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "renderingProviderTaxonomy"
+                },
+                "primaryNPI": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "primaryNPI",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "primaryNPI"
+                }
+              },
+              "executedValue": {},
+              "settings": {
+                "timeout": 10,
+                "runAction": false,
+                "actionInSync": false,
+                "timeoutAsync": 20,
+                "errorContinue": false
+              },
+              "nodeType": "dtNode",
+              "entity": "rule",
+              "entityId": "2876ba5a-f10c-4171-bd25-5deb25287922",
+              "name": "Taxonomy_Phase1_Routing",
+              "runInLoop": {},
+              "blockName": "decisionTable",
+              "rootId": "n_8abd50"
+            }
+          },
+          {
+            "position": {
+              "x": 170,
+              "y": 950
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_9e01db",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {},
+              "rootId": "n_8abd50"
+            }
+          },
+          {
+            "position": {
+              "x": 630,
+              "y": 745
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_38942a",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {},
+              "rootId": "n_8abd50"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 745
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_41b8dd",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {},
+              "rootId": "n_8abd50"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 1030
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_c2384d",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {},
+              "rootId": "n_8abd50",
+              "isMergeNode": true
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 1105
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_606041",
+            "type": "switchNode",
+            "data": {
+              "input": {
+                "defaultPath": {
+                  "value": true,
+                  "executedValue": null
+                }
+              },
+              "executedValue": {},
+              "nodeType": "switchNode",
+              "entity": "switch",
+              "entityId": "n_606041",
+              "name": "PrimaryNPIPresent",
+              "runInLoop": {},
+              "switcher": [
+                {
+                  "name": "Yes",
+                  "pathId": "g_be1d7f"
+                }
+              ],
+              "conditions": {
+                "nodes": {
+                  "g_be1d7f": {
+                    "name": "Yes",
+                    "children": [
+                      "c_3ad4f1"
+                    ],
+                    "nodeType": "group",
+                    "operator": ""
+                  },
+                  "lhs_99558b": {
+                    "parent": "c_3ad4f1",
+                    "dataType": "string",
+                    "nodeType": "params",
+                    "attribute": "output[0].primaryNPIField",
+                    "sourceType": "Primary_NPI_Selection",
+                    "value": null
+                  },
+                  "rhs_c8e7f7": {
+                    "otherFields": {},
+                    "executedValue": "",
+                    "value": "",
+                    "parent": "c_3ad4f1",
+                    "dataType": "string",
+                    "nodeType": "constant",
+                    "attribute": null,
+                    "sourceType": null
+                  },
+                  "c_3ad4f1": {
+                    "operator": "neq",
+                    "rightNode": [
+                      "rhs_c8e7f7"
+                    ],
+                    "parent": "g_be1d7f",
+                    "dataType": "string",
+                    "leftNode": [
+                      "lhs_99558b"
+                    ],
+                    "nodeType": "condition"
+                  }
+                }
+              },
+              "blockName": "switchBlock"
+            }
+          },
+          {
+            "position": {
+              "x": 170,
+              "y": 1235
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_05e63b",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {},
+              "rootId": "n_606041"
+            }
+          },
+          {
+            "position": {
+              "x": 170,
+              "y": 1310
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_8cbd68",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {},
+              "rootId": "n_606041"
+            }
+          },
+          {
+            "position": {
+              "x": 630,
+              "y": 1235
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_7bac52",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {},
+              "rootId": "n_606041"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 1430
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_55a53c",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {},
+              "rootId": "n_606041",
+              "isMergeNode": true
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 1505
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_4eee6f",
+            "type": "rule",
+            "data": {
+              "input": {
+                "partnerName": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "partnerName",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "partnerName",
+                  "schemaId": "ea78c113-1c9f-4bb7-93c0-cc4071921e21"
+                }
+              },
+              "executedValue": {},
+              "settings": {
+                "timeout": 10,
+                "runAction": false,
+                "actionInSync": false,
+                "timeoutAsync": 20,
+                "errorContinue": false
+              },
+              "nodeType": "dtNode",
+              "entity": "rule",
+              "entityId": "bf6e9cdb-a6c3-475d-a381-2dfbc61d408d",
+              "name": "Tiering_Rule1_Default",
+              "runInLoop": {},
+              "blockName": "decisionTable"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 1635
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_8fc9c8",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 1710
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_d0bd0b",
+            "type": "rule",
+            "data": {
+              "input": {
+                "performTiering": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "performTiering",
+                  "dataType": "boolean",
+                  "source": "Tiering_Rule1_Default",
+                  "attribute": "output[0].performTiering"
+                },
+                "networkProviderFlag": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "networkProviderFlag",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "networkProviderFlag"
+                },
+                "claimType": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "claimType",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "claimType"
+                },
+                "operatingProviderNPI": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "operatingProviderNPI",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "operatingProviderNPI"
+                },
+                "attendingProviderNPI": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "attendingProviderNPI",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "attendingProviderNPI"
+                },
+                "referringProviderNPI": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "referringProviderNPI",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "referringProviderNPI"
+                },
+                "renderingProviderNPI": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "renderingProviderNPI",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "renderingProviderNPI"
+                },
+                "billingProviderNPI": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "billingProviderNPI",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "billingProviderNPI"
+                }
+              },
+              "executedValue": {},
+              "settings": {
+                "timeout": 10,
+                "runAction": false,
+                "actionInSync": false,
+                "timeoutAsync": 20,
+                "errorContinue": false
+              },
+              "nodeType": "dtNode",
+              "entity": "rule",
+              "entityId": "52a72c33-f6ef-481c-b964-b5ca63b49e78",
+              "name": "Tiering_Rule2_Provider_Tiering_NPI",
+              "runInLoop": {},
+              "blockName": "decisionTable"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 1840
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_8f444c",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 1915
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_66968b",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          }
+        ],
+        "edges": [
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_4c2601",
+            "source": "1",
+            "target": "n_f20408",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_474497",
+            "source": "n_f20408",
+            "target": "n_aa3f1a",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_9e699d",
+            "source": "n_aa3f1a",
+            "target": "n_6d99d8",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_2e374f",
+            "source": "n_6d99d8",
+            "target": "n_20e6b1",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_4e70c7",
+            "source": "n_20e6b1",
+            "target": "n_cf0402",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_ca05ca",
+            "source": "n_cf0402",
+            "target": "n_8abd50",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_2d4e70",
+            "source": "n_8abd50",
+            "target": "n_abe837",
+            "data": {
+              "edgeType": "case",
+              "pathId": "g_156ef6"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_dc0cbd",
+            "source": "n_abe837",
+            "target": "n_614eec",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_9544ce",
+            "source": "n_614eec",
+            "target": "n_9e01db",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_40987a",
+            "source": "n_8abd50",
+            "target": "n_38942a",
+            "data": {
+              "edgeType": "case",
+              "pathId": "g_711828"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_8bb9e5",
+            "source": "n_8abd50",
+            "target": "n_41b8dd",
+            "data": {
+              "edgeType": "defaultCase"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_bf9ced",
+            "source": "n_9e01db",
+            "target": "n_c2384d",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_0ecad2",
+            "source": "n_38942a",
+            "target": "n_c2384d",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_330372",
+            "source": "n_41b8dd",
+            "target": "n_c2384d",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_2f22f1",
+            "source": "n_c2384d",
+            "target": "n_606041",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_78bbab",
+            "source": "n_606041",
+            "target": "n_05e63b",
+            "data": {
+              "edgeType": "case",
+              "pathId": "g_be1d7f"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_a4bbb0",
+            "source": "n_05e63b",
+            "target": "n_8cbd68",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_e9286e",
+            "source": "n_606041",
+            "target": "n_7bac52",
+            "data": {
+              "edgeType": "defaultCase"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_50d955",
+            "source": "n_8cbd68",
+            "target": "n_55a53c",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_f3abfb",
+            "source": "n_7bac52",
+            "target": "n_55a53c",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_204a68",
+            "source": "n_55a53c",
+            "target": "n_4eee6f",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_57c32e",
+            "source": "n_4eee6f",
+            "target": "n_8fc9c8",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_e7a60e",
+            "source": "n_8fc9c8",
+            "target": "n_d0bd0b",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_9cc3d0",
+            "source": "n_d0bd0b",
+            "target": "n_8f444c",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_28145a",
+            "source": "n_8f444c",
+            "target": "n_66968b",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          }
+        ],
+        "isEnabled": true,
+        "settings": {
+          "timezone": "America/Chicago",
+          "dateFormat": "us"
+        },
+        "isDemo": false
+      }
+    }
+  },
+  "timestamp": "2026-12-03T12:42:45.301980997Z"
+}
