@@ -1,0 +1,13 @@
+﻿name,group,,partnerName,financingType,copayModel,,rowId,defaultOutputData,accumulatorMaster,rxSource,medicalSource,rxIngestionMethod,medicalIngestionMethod,rxTrackedByCoupe,medicalTrackedByCoupe
+Test 1,,,bcbsal,financing,rating,,1,TRUE,COUPE,COUPE,COUPE,Coupe adjudicates and calculates,Coupe adjudicates and calculates,true,true
+Test 2,,,bcbsal,non-financed,rating,,2,TRUE,TPA,BCBSAL,BCBSAL,Finalized copay received from TPA,Finalized copay received from TPA,false,false
+Test 3,,,meritain,financing,rating,,3,TRUE,COUPE,COUPE,COUPE,Coupe adjudicates and calculates,Coupe adjudicates and calculates,true,true
+Test 4,,,meritain,non-financed,rating,,4,TRUE,COUPE,COUPE,COUPE,Coupe adjudicates and calculates,Coupe adjudicates and calculates,true,true
+Test 5,,,meritain,non-financed,common,,5,TRUE,TPA,MERITAIN,MERITAIN,Finalized copay received from TPA,Finalized copay received from TPA,false,false
+Test 6,,,ameriben,financing,rating,,6,TRUE,TPA,AMERIBEN,AMERIBEN,TPA pushes directly,TPA pushes directly,false,false
+Test 7,,,ameriben,non-financed,rating,,7,TRUE,TPA,AMERIBEN,AMERIBEN,TPA pushes directly,TPA pushes directly,false,false
+Test 8,,,luminare,financing,rating,,8,TRUE,TPA,LUMINARE,LUMINARE,Dedicated RX accumulator file,Medical paid claims file,false,false
+Test 9,,,luminare,non-financed,rating,,9,TRUE,TPA,LUMINARE,LUMINARE,Dedicated RX accumulator file,Medical paid claims file,false,false
+Test 10,,,national alliance,non-financed,rating,,10,TRUE,TPA,NATIONAL ALLIANCE,NATIONALALLIANCECE,No standalone file — derived from medical paid claims,Derived from medical paid claims,false,false
+Test 11,,,ibx,non-financed,rating,,11,TRUE,TPA,IBX,IBX,RX + Medical combined accumulator file,RX + Medical combined accumulator file,false,false
+Test 12,,,wgs,non-financed,rating,,12,TRUE,TPA,WGS,WGS,RX and Medical in same file (separate sections),Same file as RX,false,false
