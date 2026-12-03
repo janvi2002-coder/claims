@@ -1,0 +1,5 @@
+﻿name,group,,anyEmergencyRevenueLine,anyInpatientBenefitLine,,rowId,defaultOutputData,overrideApplies,providerTier,providerTierSource
+Test 1,,,true,true,,1,TRUE,true,1,ER-450 Revenue Override
+Test 2,,,true,false,,2,TRUE,false,,
+Test 3,,,false,true,,2,TRUE,false,,
+Test 4,,,false,false,,2,TRUE,false,,

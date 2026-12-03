@@ -1,0 +1,531 @@
+{
+  "entity": "rule",
+  "version": "draft",
+  "rootId": "8d7d0248-ac07-4150-815a-66acf9d1852d",
+  "ref": {
+    "8d7d0248-ac07-4150-815a-66acf9d1852d": {
+      "entity": "rule",
+      "version": "draft",
+      "category": "decisionTable",
+      "name": "Tier_Override_Line_Flags",
+      "dependencies": [],
+      "data": {
+        "name": "Tier_Override_Line_Flags",
+        "customInput": {
+          "claimType": {
+            "name": "claimType",
+            "dataType": "string",
+            "executedValue": "i",
+            "value": "",
+            "next": "billType"
+          },
+          "billType": {
+            "name": "billType",
+            "dataType": "string",
+            "executedValue": "111",
+            "value": "",
+            "next": "revenueCode",
+            "previous": "claimType"
+          },
+          "revenueCode": {
+            "name": "revenueCode",
+            "dataType": "string",
+            "executedValue": "0450",
+            "value": "",
+            "next": "outcomeBenefitCode",
+            "previous": "billType"
+          },
+          "outcomeBenefitCode": {
+            "name": "outcomeBenefitCode",
+            "dataType": "string",
+            "executedValue": "5",
+            "value": "",
+            "previous": "revenueCode"
+          }
+        },
+        "decisionTable": {
+          "rows": {
+            "group_1_0": {
+              "firstOutputData": "output_1_6",
+              "isEnabled": true,
+              "nextId": "group_2_0"
+            },
+            "group_2_0": {
+              "firstOutputData": "output_2_6",
+              "isEnabled": true,
+              "nextId": "group_3_0",
+              "prevId": "group_1_0"
+            },
+            "group_3_0": {
+              "firstOutputData": "output_3_6",
+              "isEnabled": true,
+              "nextId": "group_4_0",
+              "prevId": "group_2_0"
+            },
+            "group_4_0": {
+              "firstOutputData": "output_4_6",
+              "isEnabled": true,
+              "prevId": "group_3_0"
+            }
+          },
+          "properties": {
+            "props_0_1": {
+              "type": "simpleCondition",
+              "nextId": "props_0_2"
+            },
+            "props_0_2": {
+              "type": "simpleCondition",
+              "nextId": "props_0_3",
+              "prevId": "props_0_1"
+            },
+            "props_0_3": {
+              "type": "simpleCondition",
+              "nextId": "props_0_4",
+              "prevId": "props_0_2"
+            },
+            "props_0_4": {
+              "type": "simpleCondition",
+              "prevId": "props_0_3"
+            }
+          },
+          "results": {
+            "res_0_6": {
+              "dataType": "boolean",
+              "keyName": "emergencyRevenueLine",
+              "nextId": "res_0_7"
+            },
+            "res_0_7": {
+              "dataType": "boolean",
+              "keyName": "inpatientBenefitLine",
+              "prevId": "res_0_6"
+            }
+          },
+          "firstRow": "group_1_0",
+          "firstProperty": "props_0_1",
+          "firstResult": "res_0_6"
+        },
+        "action": {
+          "then": {
+            "outputData": {
+              "output_1_6": {
+                "name": "emergencyRevenueLine",
+                "dataType": "boolean",
+                "value": true,
+                "executedValue": true,
+                "next": "output_1_7"
+              },
+              "output_1_7": {
+                "name": "inpatientBenefitLine",
+                "dataType": "boolean",
+                "value": true,
+                "executedValue": true
+              },
+              "output_2_6": {
+                "name": "emergencyRevenueLine",
+                "dataType": "boolean",
+                "value": true,
+                "executedValue": true,
+                "next": "output_2_7"
+              },
+              "output_2_7": {
+                "name": "inpatientBenefitLine",
+                "dataType": "boolean",
+                "value": false,
+                "executedValue": false
+              },
+              "output_3_6": {
+                "name": "emergencyRevenueLine",
+                "dataType": "boolean",
+                "value": false,
+                "executedValue": false,
+                "next": "output_3_7"
+              },
+              "output_3_7": {
+                "name": "inpatientBenefitLine",
+                "dataType": "boolean",
+                "value": true,
+                "executedValue": true
+              },
+              "output_4_6": {
+                "name": "emergencyRevenueLine",
+                "dataType": "boolean",
+                "value": false,
+                "executedValue": false,
+                "next": "output_4_7"
+              },
+              "output_4_7": {
+                "name": "inpatientBenefitLine",
+                "dataType": "boolean",
+                "value": false,
+                "executedValue": false
+              }
+            }
+          },
+          "else": {}
+        },
+        "conditions": {
+          "nodes": {
+            "props_0_1": {
+              "sourceType": "customInput",
+              "dataType": "string",
+              "nodeType": "params",
+              "attribute": "claimType",
+              "siblingIndex": 1
+            },
+            "props_0_2": {
+              "sourceType": "customInput",
+              "dataType": "string",
+              "nodeType": "params",
+              "attribute": "billType",
+              "siblingIndex": 1
+            },
+            "props_0_3": {
+              "sourceType": "customInput",
+              "dataType": "string",
+              "nodeType": "params",
+              "attribute": "revenueCode",
+              "siblingIndex": 1
+            },
+            "props_0_4": {
+              "sourceType": "customInput",
+              "dataType": "string",
+              "nodeType": "params",
+              "attribute": "outcomeBenefitCode",
+              "siblingIndex": 1
+            },
+            "group_1_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_1_1",
+                "cond_1_2",
+                "cond_1_3",
+                "cond_1_4"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_1_1": {
+              "value": "i",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_1_1",
+              "siblingIndex": 1
+            },
+            "cond_1_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_1_1"
+              ]
+            },
+            "rhs_1_2": {
+              "value": "[\"110\", \"111\", \"112\", \"113\", \"114\", \"115\", \"116\", \"117\", \"118\", \"119\", \"120\", \"121\", \"122\", \"123\", \"124\", \"125\", \"126\", \"127\", \"128\", \"129\"]",
+              "dataType": "list",
+              "nodeType": "constant",
+              "parent": "cond_1_2",
+              "siblingIndex": 1
+            },
+            "cond_1_2": {
+              "operator": "in",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_1_2"
+              ]
+            },
+            "rhs_1_3": {
+              "value": "[\"0450\", \"0451\", \"0452\", \"0459\", \"0540\"]",
+              "dataType": "list",
+              "nodeType": "constant",
+              "parent": "cond_1_3",
+              "siblingIndex": 1
+            },
+            "cond_1_3": {
+              "operator": "in",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_3"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_1_3"
+              ]
+            },
+            "rhs_1_4": {
+              "value": "[\"5\", \"33\"]",
+              "dataType": "list",
+              "nodeType": "constant",
+              "parent": "cond_1_4",
+              "siblingIndex": 1
+            },
+            "cond_1_4": {
+              "operator": "in",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_4"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_1_4"
+              ]
+            },
+            "group_2_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_2_1",
+                "cond_2_2",
+                "cond_2_3",
+                "cond_2_4"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_2_1": {
+              "value": "i",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_2_1",
+              "siblingIndex": 1
+            },
+            "cond_2_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_2_1"
+              ]
+            },
+            "rhs_2_2": {
+              "value": "[\"110\", \"111\", \"112\", \"113\", \"114\", \"115\", \"116\", \"117\", \"118\", \"119\", \"120\", \"121\", \"122\", \"123\", \"124\", \"125\", \"126\", \"127\", \"128\", \"129\"]",
+              "dataType": "list",
+              "nodeType": "constant",
+              "parent": "cond_2_2",
+              "siblingIndex": 1
+            },
+            "cond_2_2": {
+              "operator": "in",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_2_2"
+              ]
+            },
+            "rhs_2_3": {
+              "value": "[\"0450\", \"0451\", \"0452\", \"0459\", \"0540\"]",
+              "dataType": "list",
+              "nodeType": "constant",
+              "parent": "cond_2_3",
+              "siblingIndex": 1
+            },
+            "cond_2_3": {
+              "operator": "in",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_3"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_2_3"
+              ]
+            },
+            "cond_2_4": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_4"
+              ],
+              "siblingIndex": 1
+            },
+            "group_3_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_3_1",
+                "cond_3_2",
+                "cond_3_3",
+                "cond_3_4"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_3_1": {
+              "value": "i",
+              "dataType": "string",
+              "nodeType": "constant",
+              "parent": "cond_3_1",
+              "siblingIndex": 1
+            },
+            "cond_3_1": {
+              "operator": "eq",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_3_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_3_1"
+              ]
+            },
+            "rhs_3_2": {
+              "value": "[\"110\", \"111\", \"112\", \"113\", \"114\", \"115\", \"116\", \"117\", \"118\", \"119\", \"120\", \"121\", \"122\", \"123\", \"124\", \"125\", \"126\", \"127\", \"128\", \"129\"]",
+              "dataType": "list",
+              "nodeType": "constant",
+              "parent": "cond_3_2",
+              "siblingIndex": 1
+            },
+            "cond_3_2": {
+              "operator": "in",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_3_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_3_2"
+              ]
+            },
+            "cond_3_3": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_3_0",
+              "leftNode": [
+                "props_0_3"
+              ],
+              "siblingIndex": 1
+            },
+            "rhs_3_4": {
+              "value": "[\"5\", \"33\"]",
+              "dataType": "list",
+              "nodeType": "constant",
+              "parent": "cond_3_4",
+              "siblingIndex": 1
+            },
+            "cond_3_4": {
+              "operator": "in",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_3_0",
+              "leftNode": [
+                "props_0_4"
+              ],
+              "siblingIndex": 1,
+              "rightNode": [
+                "rhs_3_4"
+              ]
+            },
+            "group_4_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_4_1",
+                "cond_4_2",
+                "cond_4_3",
+                "cond_4_4"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_4_1": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_4_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_4_2": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_4_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_4_3": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_4_0",
+              "leftNode": [
+                "props_0_3"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_4_4": {
+              "operator": "any",
+              "dataType": "string",
+              "nodeType": "condition",
+              "parent": "group_4_0",
+              "leftNode": [
+                "props_0_4"
+              ],
+              "siblingIndex": 1
+            }
+          }
+        },
+        "firstCustomInput": "claimType",
+        "description": "Confluence #10: per-line flags for ER-450 tier override (emergency revenue line / inpatient benefit line)",
+        "policy": "first",
+        "type": "decisionTable",
+        "dataSetId": "",
+        "settings": {
+          "startAt": "0001-01-01T00:00:00Z",
+          "endAt": "0001-01-01T00:00:00Z",
+          "api": {
+            "isEnabled": true,
+            "isPrivate": true
+          },
+          "isEnabled": true,
+          "cachingInfo": {
+            "Enabled": false,
+            "Duration": {
+              "Value": 0,
+              "Unit": ""
+            },
+            "CacheKeys": ""
+          },
+          "timezone": "America/Chicago",
+          "dateFormat": "us"
+        },
+        "schemaVersion": "0.1.1"
+      }
+    }
+  },
+  "timestamp": "2026-12-01T14:14:16.78054582Z"
+}

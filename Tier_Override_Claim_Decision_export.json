@@ -1,0 +1,229 @@
+{
+  "entity": "rule",
+  "version": "draft",
+  "rootId": "f0405f69-1604-43af-85e7-3022f63599ff",
+  "ref": {
+    "f0405f69-1604-43af-85e7-3022f63599ff": {
+      "entity": "rule",
+      "version": "draft",
+      "category": "decisionTable",
+      "name": "Tier_Override_Claim_Decision",
+      "dependencies": [],
+      "data": {
+        "name": "Tier_Override_Claim_Decision",
+        "customInput": {
+          "anyEmergencyRevenueLine": {
+            "name": "anyEmergencyRevenueLine",
+            "dataType": "boolean",
+            "executedValue": true,
+            "value": "",
+            "next": "anyInpatientBenefitLine"
+          },
+          "anyInpatientBenefitLine": {
+            "name": "anyInpatientBenefitLine",
+            "dataType": "boolean",
+            "executedValue": true,
+            "value": "",
+            "previous": "anyEmergencyRevenueLine"
+          }
+        },
+        "decisionTable": {
+          "rows": {
+            "group_1_0": {
+              "firstOutputData": "output_1_4",
+              "isEnabled": true,
+              "nextId": "group_2_0"
+            },
+            "group_2_0": {
+              "firstOutputData": "output_2_4",
+              "isEnabled": true,
+              "prevId": "group_1_0"
+            }
+          },
+          "properties": {
+            "props_0_1": {
+              "type": "simpleCondition",
+              "nextId": "props_0_2"
+            },
+            "props_0_2": {
+              "type": "simpleCondition",
+              "prevId": "props_0_1"
+            }
+          },
+          "results": {
+            "res_0_4": {
+              "dataType": "boolean",
+              "keyName": "overrideApplies",
+              "nextId": "res_0_5"
+            },
+            "res_0_5": {
+              "dataType": "string",
+              "keyName": "providerTier",
+              "nextId": "res_0_6",
+              "prevId": "res_0_4"
+            },
+            "res_0_6": {
+              "dataType": "string",
+              "keyName": "providerTierSource",
+              "prevId": "res_0_5"
+            }
+          },
+          "firstRow": "group_1_0",
+          "firstProperty": "props_0_1",
+          "firstResult": "res_0_4"
+        },
+        "action": {
+          "then": {
+            "outputData": {
+              "output_1_4": {
+                "name": "overrideApplies",
+                "dataType": "boolean",
+                "value": true,
+                "executedValue": true,
+                "next": "output_1_5"
+              },
+              "output_1_5": {
+                "name": "providerTier",
+                "dataType": "string",
+                "value": "1",
+                "executedValue": "1",
+                "next": "output_1_6"
+              },
+              "output_1_6": {
+                "name": "providerTierSource",
+                "dataType": "string",
+                "value": "ER-450 Revenue Override",
+                "executedValue": "ER-450 Revenue Override"
+              },
+              "output_2_4": {
+                "name": "overrideApplies",
+                "dataType": "boolean",
+                "value": false,
+                "executedValue": false,
+                "next": "output_2_5"
+              },
+              "output_2_5": {
+                "name": "providerTier",
+                "dataType": "string",
+                "value": "",
+                "executedValue": "",
+                "next": "output_2_6"
+              },
+              "output_2_6": {
+                "name": "providerTierSource",
+                "dataType": "string",
+                "value": "",
+                "executedValue": ""
+              }
+            }
+          },
+          "else": {}
+        },
+        "conditions": {
+          "nodes": {
+            "props_0_1": {
+              "sourceType": "customInput",
+              "dataType": "boolean",
+              "nodeType": "params",
+              "attribute": "anyEmergencyRevenueLine",
+              "siblingIndex": 1
+            },
+            "props_0_2": {
+              "sourceType": "customInput",
+              "dataType": "boolean",
+              "nodeType": "params",
+              "attribute": "anyInpatientBenefitLine",
+              "siblingIndex": 1
+            },
+            "group_1_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_1_1",
+                "cond_1_2"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_1_1": {
+              "operator": "t",
+              "dataType": "boolean",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1,
+              "rightNode": []
+            },
+            "cond_1_2": {
+              "operator": "t",
+              "dataType": "boolean",
+              "nodeType": "condition",
+              "parent": "group_1_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1,
+              "rightNode": []
+            },
+            "group_2_0": {
+              "operator": "and",
+              "nodeType": "group",
+              "children": [
+                "cond_2_1",
+                "cond_2_2"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_2_1": {
+              "operator": "any",
+              "dataType": "boolean",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_1"
+              ],
+              "siblingIndex": 1
+            },
+            "cond_2_2": {
+              "operator": "any",
+              "dataType": "boolean",
+              "nodeType": "condition",
+              "parent": "group_2_0",
+              "leftNode": [
+                "props_0_2"
+              ],
+              "siblingIndex": 1
+            }
+          }
+        },
+        "firstCustomInput": "anyEmergencyRevenueLine",
+        "description": "Confluence #10: claim-level decision. Both flags true -> providerTier 1 + source ER-450 Revenue Override",
+        "policy": "first",
+        "type": "decisionTable",
+        "dataSetId": "",
+        "settings": {
+          "startAt": "0001-01-01T00:00:00Z",
+          "endAt": "0001-01-01T00:00:00Z",
+          "api": {
+            "isEnabled": true,
+            "isPrivate": true
+          },
+          "isEnabled": true,
+          "cachingInfo": {
+            "Enabled": false,
+            "Duration": {
+              "Value": 0,
+              "Unit": ""
+            },
+            "CacheKeys": ""
+          },
+          "timezone": "America/Chicago",
+          "dateFormat": "us"
+        },
+        "schemaVersion": "0.1.1"
+      }
+    }
+  },
+  "timestamp": "2026-12-01T14:14:16.78054582Z"
+}

@@ -1,0 +1,11 @@
+﻿name,group,,claimType,billType,revenueCode,outcomeBenefitCode,,rowId,defaultOutputData,emergencyRevenueLine,inpatientBenefitLine
+Test 1,,,i,111,0450,5,,1,TRUE,true,true
+Test 2,,,i,121,0540,33,,1,TRUE,true,true
+Test 3,,,i,110,0452,33,,1,TRUE,true,true
+Test 4,,,i,111,0451,2,,2,TRUE,true,false
+Test 5,,,i,112,0459,,,2,TRUE,true,false
+Test 6,,,i,111,0110,5,,3,TRUE,false,true
+Test 7,,,i,121,0110,33,,3,TRUE,false,true
+Test 8,,,i,131,0450,5,,4,TRUE,false,false
+Test 9,,,p,111,0450,5,,4,TRUE,false,false
+Test 10,,,i,111,0110,2,,4,TRUE,false,false
