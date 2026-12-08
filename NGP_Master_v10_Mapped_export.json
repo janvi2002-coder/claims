@@ -1,0 +1,4697 @@
+{
+  "entity": "workflow",
+  "version": "draft",
+  "rootId": "11e245fb-a142-4a98-9aa3-82764e259e1e",
+  "ref": {
+    "11e245fb-a142-4a98-9aa3-82764e259e1e": {
+      "entity": "workflow",
+      "version": "draft",
+      "name": "NGP_Master_MultiEOB",
+      "dependencies": [
+        "e8658d19-2d6d-4fa9-9515-21390c1c4e5e"
+      ],
+      "data": {
+        "name": "NGP_Master_MultiEOB",
+        "startNode": "n_04b40f",
+        "description": "v10 p1 entry point. Flattens the family-batched EOB bundle, loops over each EOB and runs Single_EOB_Workflow. Assemble Response and Response still to be added (need loop output syntax).",
+        "trigger": {
+          "apiNode": "1"
+        },
+        "nodes": [
+          {
+            "position": {
+              "x": 400,
+              "y": 0
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "1",
+            "type": "trigger",
+            "data": {
+              "input": {
+                "bundle": {
+                  "executedValue": {
+                    "entry": [
+                      {
+                        "fullUrl": "urn:uuid:org-employer-001",
+                        "resource": {
+                          "active": true,
+                          "identifier": [
+                            {
+                              "type": {
+                                "coding": [
+                                  {
+                                    "code": "XX",
+                                    "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+                                  }
+                                ]
+                              },
+                              "value": "BIZ-ACME-001",
+                              "system": "https://coupe.health/fhir/identifier/coupe-business-code"
+                            },
+                            {
+                              "type": {
+                                "coding": [
+                                  {
+                                    "code": "TAX",
+                                    "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+                                  }
+                                ]
+                              },
+                              "value": "12-3456789",
+                              "system": "http://hl7.org/fhir/sid/us-ein"
+                            },
+                            {
+                              "type": {
+                                "coding": [
+                                  {
+                                    "code": "employer-partner",
+                                    "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type"
+                                  }
+                                ]
+                              },
+                              "value": "EMP-IBX-001",
+                              "system": "https://coupe.health/fhir/identifier/partner/ibx"
+                            }
+                          ],
+                          "resourceType": "Organization",
+                          "id": "org-employer-001",
+                          "meta": {
+                            "profile": [
+                              "https://coupe.health/fhir/StructureDefinition/coupe-employer-org-api"
+                            ]
+                          },
+                          "name": "Acme Corporation",
+                          "type": [
+                            {
+                              "coding": [
+                                {
+                                  "code": "employer",
+                                  "system": "https://coupe.health/fhir/CodeSystem/coupe-org-type",
+                                  "display": "Employer"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "resource": {
+                          "identifier": [
+                            {
+                              "type": {
+                                "coding": [
+                                  {
+                                    "code": "XX",
+                                    "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+                                  }
+                                ]
+                              },
+                              "value": "BIZ-IBX-001",
+                              "system": "https://coupe.health/fhir/identifier/coupe-business-code"
+                            },
+                            {
+                              "system": "https://coupe.health/fhir/identifier/coupe",
+                              "type": {
+                                "coding": [
+                                  {
+                                    "code": "coupe",
+                                    "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type"
+                                  }
+                                ]
+                              },
+                              "value": "PAYOR-001"
+                            }
+                          ],
+                          "resourceType": "Organization",
+                          "id": "org-insurer-001",
+                          "meta": {
+                            "profile": [
+                              "https://coupe.health/fhir/StructureDefinition/coupe-organization-api"
+                            ]
+                          },
+                          "name": "IBX Health",
+                          "type": [
+                            {
+                              "coding": [
+                                {
+                                  "display": "Payer",
+                                  "code": "pay",
+                                  "system": "https://coupe.health/fhir/CodeSystem/coupe-org-type"
+                                }
+                              ]
+                            }
+                          ],
+                          "active": true
+                        },
+                        "fullUrl": "urn:uuid:org-insurer-001"
+                      },
+                      {
+                        "fullUrl": "urn:uuid:patient-001",
+                        "resource": {
+                          "meta": {
+                            "profile": [
+                              "https://coupe.health/fhir/StructureDefinition/coupe-patient-api"
+                            ]
+                          },
+                          "name": [
+                            {
+                              "use": "official",
+                              "given": [
+                                "Jane"
+                              ],
+                              "family": "Doe"
+                            }
+                          ],
+                          "active": true,
+                          "gender": "female",
+                          "birthDate": "1985-04-15",
+                          "identifier": [
+                            {
+                              "type": {
+                                "coding": [
+                                  {
+                                    "code": "coupe",
+                                    "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type"
+                                  }
+                                ]
+                              },
+                              "value": "CPK-123456",
+                              "system": "https://coupe.health/fhir/identifier/coupe"
+                            },
+                            {
+                              "type": {
+                                "coding": [
+                                  {
+                                    "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                                    "display": "Member Number",
+                                    "code": "MB"
+                                  }
+                                ]
+                              },
+                              "value": "MBR-987654",
+                              "system": "https://coupe.health/fhir/identifier/partner/ibx"
+                            }
+                          ],
+                          "resourceType": "Patient",
+                          "id": "patient-001"
+                        }
+                      },
+                      {
+                        "fullUrl": "urn:uuid:coverage-001",
+                        "resource": {
+                          "resourceType": "Coverage",
+                          "id": "coverage-001",
+                          "meta": {
+                            "profile": [
+                              "https://coupe.health/fhir/StructureDefinition/coupe-coverage-api"
+                            ]
+                          },
+                          "type": {
+                            "coding": [
+                              {
+                                "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+                                "code": "HMO"
+                              }
+                            ]
+                          },
+                          "period": {
+                            "end": "2026-12-31",
+                            "start": "2026-01-01"
+                          },
+                          "status": "active",
+                          "dependent": "01",
+                          "identifier": [
+                            {
+                              "use": "official",
+                              "type": {
+                                "coding": [
+                                  {
+                                    "display": "Member Number",
+                                    "code": "MB",
+                                    "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+                                  }
+                                ]
+                              },
+                              "value": "MBR-00004567",
+                              "system": "https://coupe.health/fhir/identifier/partner/ibx"
+                            }
+                          ],
+                          "subscriber": {
+                            "reference": "urn:uuid:patient-001"
+                          },
+                          "class": [
+                            {
+                              "name": "Acme Corporation PPO",
+                              "type": {
+                                "coding": [
+                                  {
+                                    "code": "group",
+                                    "system": "http://terminology.hl7.org/CodeSystem/coverage-class"
+                                  }
+                                ]
+                              },
+                              "value": "GRP-20260001"
+                            },
+                            {
+                              "name": "PPO Gold",
+                              "type": {
+                                "coding": [
+                                  {
+                                    "code": "plan",
+                                    "system": "http://terminology.hl7.org/CodeSystem/coverage-class"
+                                  }
+                                ]
+                              },
+                              "value": "PLAN-PPO-GOLD"
+                            },
+                            {
+                              "name": "Acme Division A",
+                              "type": {
+                                "coding": [
+                                  {
+                                    "code": "subGroup",
+                                    "system": "http://terminology.hl7.org/CodeSystem/coverage-class"
+                                  }
+                                ]
+                              },
+                              "value": "SUBGRP-001"
+                            }
+                          ],
+                          "payor": [
+                            {
+                              "reference": "urn:uuid:org-insurer-001"
+                            }
+                          ],
+                          "beneficiary": {
+                            "reference": "urn:uuid:patient-001"
+                          },
+                          "policyHolder": {
+                            "reference": "urn:uuid:org-employer-001"
+                          },
+                          "relationship": {
+                            "coding": [
+                              {
+                                "code": "self",
+                                "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "fullUrl": "urn:uuid:eob-001",
+                        "resource": {
+                          "type": {
+                            "coding": [
+                              {
+                                "code": "institutional",
+                                "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+                                "display": "Institutional"
+                              }
+                            ]
+                          },
+                          "created": "2026-10-01",
+                          "insurer": {
+                            "display": "IBX",
+                            "reference": "urn:uuid:org-insurer-001"
+                          },
+                          "procedure": [
+                            {
+                              "procedureCodeableConcept": {
+                                "coding": [
+                                  {
+                                    "code": "0270346",
+                                    "system": "http://www.cms.gov/Medicare/Coding/ICD10",
+                                    "display": "Dilation of coronary artery, bifurcation, with drug-eluting intraluminal device"
+                                  }
+                                ]
+                              },
+                              "date": "2026-09-21",
+                              "type": [
+                                {
+                                  "coding": [
+                                    {
+                                      "code": "primary",
+                                      "system": "http://terminology.hl7.org/CodeSystem/ex-procedure-type"
+                                    }
+                                  ]
+                                }
+                              ],
+                              "sequence": 1
+                            }
+                          ],
+                          "billablePeriod": {
+                            "end": "2026-09-24",
+                            "start": "2026-09-20"
+                          },
+                          "extension": [
+                            {
+                              "url": "https://coupe.health/fhir/StructureDefinition/claim-disposition-extension",
+                              "valueCodeableConcept": {
+                                "coding": [
+                                  {
+                                    "code": "original",
+                                    "system": "https://coupe.health/fhir/CodeSystem/coupe-claim-disposition",
+                                    "display": "Original"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "valueString": "GRP-20260001",
+                              "url": "https://coupe.health/fhir/StructureDefinition/group-id-extension"
+                            },
+                            {
+                              "url": "https://coupe.health/fhir/StructureDefinition/liability-indicator-extension",
+                              "valueBoolean": false
+                            },
+                            {
+                              "url": "https://coupe.health/fhir/StructureDefinition/cob-indicator-extension",
+                              "valueCodeableConcept": {
+                                "coding": [
+                                  {
+                                    "code": "primary",
+                                    "system": "https://coupe.health/fhir/CodeSystem/cob-indicator"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "url": "https://coupe.health/fhir/StructureDefinition/accumulator-period-extension",
+                              "extension": [
+                                {
+                                  "url": "startDate",
+                                  "valueDate": "2026-01-01"
+                                },
+                                {
+                                  "url": "endDate",
+                                  "valueDate": "2026-12-31"
+                                }
+                              ]
+                            },
+                            {
+                              "url": "https://coupe.health/fhir/StructureDefinition/endorsement-date-extension",
+                              "valueDate": "2026-01-01"
+                            },
+                            {
+                              "url": "https://coupe.health/fhir/StructureDefinition/network-extension",
+                              "valueReference": {
+                                "display": "PPO Network"
+                              }
+                            }
+                          ],
+                          "identifier": [
+                            {
+                              "use": "official",
+                              "type": {
+                                "coding": [
+                                  {
+                                    "code": "claim-partner",
+                                    "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type"
+                                  }
+                                ]
+                              },
+                              "value": "CLM-2026-10001",
+                              "system": "https://coupe.health/fhir/identifier/partner/ibx"
+                            },
+                            {
+                              "type": {
+                                "coding": [
+                                  {
+                                    "code": "payer-partner",
+                                    "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type"
+                                  }
+                                ]
+                              },
+                              "value": "INV-2026-10001",
+                              "system": "https://coupe.health/fhir/identifier/partner/ibx"
+                            }
+                          ],
+                          "resourceType": "ExplanationOfBenefit",
+                          "careTeam": [
+                            {
+                              "qualification": {
+                                "coding": [
+                                  {
+                                    "code": "207T00000X",
+                                    "system": "http://nucc.info/providerTaxonomy",
+                                    "display": "Neurological Surgery"
+                                  }
+                                ]
+                              },
+                              "role": {
+                                "coding": [
+                                  {
+                                    "code": "rendering",
+                                    "system": "https://coupe.health/fhir/CodeSystem/coupe-care-team-role"
+                                  }
+                                ]
+                              },
+                              "provider": {
+                                "display": "Dr. Jordan Smith",
+                                "identifier": {
+                                  "value": "1234567890",
+                                  "system": "http://hl7.org/fhir/sid/us-npi"
+                                }
+                              },
+                              "sequence": 1
+                            },
+                            {
+                              "provider": {
+                                "display": "City General Hospital",
+                                "identifier": {
+                                  "value": "9876543210",
+                                  "system": "http://hl7.org/fhir/sid/us-npi"
+                                }
+                              },
+                              "sequence": 2,
+                              "role": {
+                                "coding": [
+                                  {
+                                    "code": "billing",
+                                    "system": "https://coupe.health/fhir/CodeSystem/coupe-care-team-role"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "qualification": {
+                                "coding": [
+                                  {
+                                    "code": "207Q00000X",
+                                    "system": "http://nucc.info/providerTaxonomy",
+                                    "display": "Family Medicine"
+                                  }
+                                ]
+                              },
+                              "role": {
+                                "coding": [
+                                  {
+                                    "code": "attending",
+                                    "system": "https://coupe.health/fhir/CodeSystem/coupe-care-team-role"
+                                  }
+                                ]
+                              },
+                              "provider": {
+                                "display": "Dr. Alex Rivera",
+                                "identifier": {
+                                  "value": "1122334455",
+                                  "system": "http://hl7.org/fhir/sid/us-npi"
+                                }
+                              },
+                              "sequence": 3
+                            },
+                            {
+                              "role": {
+                                "coding": [
+                                  {
+                                    "code": "operating",
+                                    "system": "https://coupe.health/fhir/CodeSystem/coupe-care-team-role"
+                                  }
+                                ]
+                              },
+                              "provider": {
+                                "display": "Dr. Morgan Lee",
+                                "identifier": {
+                                  "value": "2233445566",
+                                  "system": "http://hl7.org/fhir/sid/us-npi"
+                                }
+                              },
+                              "sequence": 4,
+                              "qualification": {
+                                "coding": [
+                                  {
+                                    "code": "208600000X",
+                                    "system": "http://nucc.info/providerTaxonomy",
+                                    "display": "Surgery"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "role": {
+                                "coding": [
+                                  {
+                                    "code": "referring",
+                                    "system": "https://coupe.health/fhir/CodeSystem/coupe-care-team-role"
+                                  }
+                                ]
+                              },
+                              "provider": {
+                                "display": "Dr. Sam Patel",
+                                "identifier": {
+                                  "value": "9988776655",
+                                  "system": "http://hl7.org/fhir/sid/us-npi"
+                                }
+                              },
+                              "sequence": 5
+                            }
+                          ],
+                          "facility": {
+                            "display": "City General Hospital - Inpatient",
+                            "identifier": {
+                              "value": "9876543210",
+                              "system": "http://hl7.org/fhir/sid/us-npi"
+                            }
+                          },
+                          "supportingInfo": [
+                            {
+                              "category": {
+                                "coding": [
+                                  {
+                                    "code": "sccf",
+                                    "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type"
+                                  }
+                                ]
+                              },
+                              "sequence": 1,
+                              "valueString": "SCCF-20261001"
+                            },
+                            {
+                              "sequence": 2,
+                              "timingPeriod": {
+                                "end": "2026-09-24",
+                                "start": "2026-09-20"
+                              },
+                              "category": {
+                                "coding": [
+                                  {
+                                    "code": "hospitalized",
+                                    "system": "http://terminology.hl7.org/CodeSystem/claiminformationcategory"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "category": {
+                                "coding": [
+                                  {
+                                    "code": "discharge",
+                                    "system": "http://terminology.hl7.org/CodeSystem/claiminformationcategory"
+                                  }
+                                ]
+                              },
+                              "sequence": 3,
+                              "timingDate": "2026-09-24"
+                            }
+                          ],
+                          "meta": {
+                            "profile": [
+                              "https://coupe.health/fhir/StructureDefinition/coupe-eob-api"
+                            ]
+                          },
+                          "status": "draft",
+                          "outcome": "queued",
+                          "patient": {
+                            "display": "Jane Doe",
+                            "reference": "urn:uuid:patient-001"
+                          },
+                          "subType": {
+                            "text": "11"
+                          },
+                          "provider": {
+                            "identifier": {
+                              "type": {
+                                "coding": [
+                                  {
+                                    "code": "NPI",
+                                    "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+                                  }
+                                ]
+                              },
+                              "value": "9876543210",
+                              "system": "http://hl7.org/fhir/sid/us-npi"
+                            },
+                            "display": "City General Hospital"
+                          },
+                          "diagnosis": [
+                            {
+                              "type": [
+                                {
+                                  "coding": [
+                                    {
+                                      "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+                                      "display": "Principal Diagnosis",
+                                      "code": "principal"
+                                    }
+                                  ]
+                                }
+                              ],
+                              "sequence": 1,
+                              "onAdmission": {
+                                "coding": [
+                                  {
+                                    "code": "Y",
+                                    "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding"
+                                  }
+                                ]
+                              },
+                              "diagnosisCodeableConcept": {
+                                "coding": [
+                                  {
+                                    "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                                    "display": "Acute myocardial infarction, unspecified",
+                                    "code": "I21.9"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "type": [
+                                {
+                                  "coding": [
+                                    {
+                                      "code": "secondary",
+                                      "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype"
+                                    }
+                                  ]
+                                }
+                              ],
+                              "sequence": 2,
+                              "onAdmission": {
+                                "coding": [
+                                  {
+                                    "code": "Y",
+                                    "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding"
+                                  }
+                                ]
+                              },
+                              "diagnosisCodeableConcept": {
+                                "coding": [
+                                  {
+                                    "code": "401.9",
+                                    "system": "http://hl7.org/fhir/sid/icd-9-cm",
+                                    "display": "Unspecified essential hypertension"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "diagnosisCodeableConcept": {
+                                "coding": [
+                                  {
+                                    "code": "280",
+                                    "system": "https://www.cms.gov/Medicare/Coding/DRGs",
+                                    "display": "Acute myocardial infarction with MCC"
+                                  }
+                                ]
+                              },
+                              "type": [
+                                {
+                                  "coding": [
+                                    {
+                                      "code": "drg",
+                                      "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+                                      "display": "DRG"
+                                    }
+                                  ]
+                                }
+                              ],
+                              "sequence": 3
+                            }
+                          ],
+                          "insurance": [
+                            {
+                              "coverage": {
+                                "display": "PPO Gold Coverage",
+                                "reference": "urn:uuid:coverage-001"
+                              },
+                              "focal": true
+                            }
+                          ],
+                          "id": "eob-001",
+                          "use": "claim",
+                          "item": [
+                            {
+                              "quantity": {
+                                "value": 4
+                              },
+                              "sequence": 1,
+                              "extension": [
+                                {
+                                  "valuePositiveInt": 4,
+                                  "url": "https://coupe.health/fhir/StructureDefinition/days-of-service-extension"
+                                },
+                                {
+                                  "url": "https://coupe.health/fhir/StructureDefinition/preventative-indicator-extension",
+                                  "valueBoolean": false
+                                },
+                                {
+                                  "url": "https://coupe.health/fhir/StructureDefinition/claim-line-status-extension",
+                                  "valueCodeableConcept": {
+                                    "coding": [
+                                      {
+                                        "code": "active",
+                                        "system": "https://coupe.health/fhir/CodeSystem/coupe-claim-line-status"
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "url": "https://coupe.health/fhir/StructureDefinition/network-provider-flag-extension",
+                                  "valueCodeableConcept": {
+                                    "coding": [
+                                      {
+                                        "system": "https://coupe.health/fhir/CodeSystem/coupe-network-status",
+                                        "code": "in-network"
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "url": "https://coupe.health/fhir/StructureDefinition/tpa-claim-line-number-extension",
+                                  "valueString": "0001"
+                                }
+                              ],
+                              "adjudication": [
+                                {
+                                  "amount": {
+                                    "value": 15200,
+                                    "currency": "USD"
+                                  },
+                                  "category": {
+                                    "coding": [
+                                      {
+                                        "code": "submitted",
+                                        "system": "http://terminology.hl7.org/CodeSystem/adjudication"
+                                      }
+                                    ]
+                                  }
+                                }
+                              ],
+                              "servicedPeriod": {
+                                "end": "2026-09-24",
+                                "start": "2026-09-20"
+                              },
+                              "careTeamSequence": [
+                                1,
+                                2,
+                                3
+                              ],
+                              "unitPrice": {
+                                "value": 3800,
+                                "currency": "USD"
+                              },
+                              "productOrService": {
+                                "coding": [
+                                  {
+                                    "code": "99232",
+                                    "system": "http://www.ama-assn.org/go/cpt",
+                                    "display": "Subsequent hospital care, moderate complexity"
+                                  }
+                                ]
+                              },
+                              "diagnosisSequence": [
+                                1,
+                                2
+                              ],
+                              "locationCodeableConcept": {
+                                "coding": [
+                                  {
+                                    "code": "21",
+                                    "system": "https://www.cms.gov/Medicare/Coding/place-of-service-codes",
+                                    "display": "Inpatient Hospital"
+                                  }
+                                ]
+                              },
+                              "net": {
+                                "value": 15200,
+                                "currency": "USD"
+                              },
+                              "revenue": {
+                                "coding": [
+                                  {
+                                    "system": "https://www.nubc.org/CodeSystem/RevenueCodes",
+                                    "display": "Room & Board \u2014 Private",
+                                    "code": "0110"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "modifier": [
+                                {
+                                  "coding": [
+                                    {
+                                      "code": "26",
+                                      "system": "http://www.ama-assn.org/go/cpt",
+                                      "display": "Professional component"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "coding": [
+                                    {
+                                      "code": "RT",
+                                      "system": "http://www.ama-assn.org/go/cpt",
+                                      "display": "Right side"
+                                    }
+                                  ]
+                                }
+                              ],
+                              "sequence": 2,
+                              "unitPrice": {
+                                "value": 9500,
+                                "currency": "USD"
+                              },
+                              "careTeamSequence": [
+                                1,
+                                2,
+                                4
+                              ],
+                              "locationCodeableConcept": {
+                                "coding": [
+                                  {
+                                    "system": "https://www.cms.gov/Medicare/Coding/place-of-service-codes",
+                                    "display": "Inpatient Hospital",
+                                    "code": "21"
+                                  }
+                                ]
+                              },
+                              "revenue": {
+                                "coding": [
+                                  {
+                                    "system": "https://www.nubc.org/CodeSystem/RevenueCodes",
+                                    "display": "Cardiology",
+                                    "code": "0481"
+                                  }
+                                ]
+                              },
+                              "quantity": {
+                                "value": 1
+                              },
+                              "extension": [
+                                {
+                                  "url": "https://coupe.health/fhir/StructureDefinition/days-of-service-extension",
+                                  "valuePositiveInt": 1
+                                },
+                                {
+                                  "url": "https://coupe.health/fhir/StructureDefinition/preventative-indicator-extension",
+                                  "valueBoolean": false
+                                },
+                                {
+                                  "url": "https://coupe.health/fhir/StructureDefinition/claim-line-status-extension",
+                                  "valueCodeableConcept": {
+                                    "coding": [
+                                      {
+                                        "code": "active",
+                                        "system": "https://coupe.health/fhir/CodeSystem/coupe-claim-line-status"
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "url": "https://coupe.health/fhir/StructureDefinition/network-provider-flag-extension",
+                                  "valueCodeableConcept": {
+                                    "coding": [
+                                      {
+                                        "code": "in-network",
+                                        "system": "https://coupe.health/fhir/CodeSystem/coupe-network-status"
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "url": "https://coupe.health/fhir/StructureDefinition/tpa-claim-line-number-extension",
+                                  "valueString": "0002"
+                                }
+                              ],
+                              "adjudication": [
+                                {
+                                  "amount": {
+                                    "value": 9500,
+                                    "currency": "USD"
+                                  },
+                                  "category": {
+                                    "coding": [
+                                      {
+                                        "code": "submitted",
+                                        "system": "http://terminology.hl7.org/CodeSystem/adjudication"
+                                      }
+                                    ]
+                                  }
+                                }
+                              ],
+                              "servicedDate": "2026-09-21",
+                              "productOrService": {
+                                "coding": [
+                                  {
+                                    "system": "http://www.ama-assn.org/go/cpt",
+                                    "display": "Left heart catheterization including coronary angiography",
+                                    "code": "93458"
+                                  }
+                                ]
+                              },
+                              "diagnosisSequence": [
+                                1
+                              ],
+                              "procedureSequence": [
+                                1
+                              ],
+                              "net": {
+                                "value": 9500,
+                                "currency": "USD"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "timestamp": "2026-10-20T08:00:00Z",
+                    "resourceType": "Bundle",
+                    "id": "bundle-eob-full-sample-001",
+                    "type": "collection"
+                  },
+                  "name": "bundle",
+                  "dataType": "json"
+                },
+                "planType": {
+                  "executedValue": "NF",
+                  "name": "planType",
+                  "dataType": "string"
+                }
+              },
+              "executedValue": {
+                "planType": "NF",
+                "bundle": {
+                  "id": "bundle-eob-full-sample-001",
+                  "type": "collection",
+                  "entry": [
+                    {
+                      "fullUrl": "urn:uuid:org-employer-001",
+                      "resource": {
+                        "name": "Acme Corporation",
+                        "type": [
+                          {
+                            "coding": [
+                              {
+                                "code": "employer",
+                                "system": "https://coupe.health/fhir/CodeSystem/coupe-org-type",
+                                "display": "Employer"
+                              }
+                            ]
+                          }
+                        ],
+                        "active": true,
+                        "identifier": [
+                          {
+                            "system": "https://coupe.health/fhir/identifier/coupe-business-code",
+                            "type": {
+                              "coding": [
+                                {
+                                  "code": "XX",
+                                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+                                }
+                              ]
+                            },
+                            "value": "BIZ-ACME-001"
+                          },
+                          {
+                            "value": "12-3456789",
+                            "system": "http://hl7.org/fhir/sid/us-ein",
+                            "type": {
+                              "coding": [
+                                {
+                                  "code": "TAX",
+                                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "value": "EMP-IBX-001",
+                            "system": "https://coupe.health/fhir/identifier/partner/ibx",
+                            "type": {
+                              "coding": [
+                                {
+                                  "code": "employer-partner",
+                                  "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type"
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "resourceType": "Organization",
+                        "id": "org-employer-001",
+                        "meta": {
+                          "profile": [
+                            "https://coupe.health/fhir/StructureDefinition/coupe-employer-org-api"
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "fullUrl": "urn:uuid:org-insurer-001",
+                      "resource": {
+                        "id": "org-insurer-001",
+                        "meta": {
+                          "profile": [
+                            "https://coupe.health/fhir/StructureDefinition/coupe-organization-api"
+                          ]
+                        },
+                        "name": "IBX Health",
+                        "type": [
+                          {
+                            "coding": [
+                              {
+                                "code": "pay",
+                                "system": "https://coupe.health/fhir/CodeSystem/coupe-org-type",
+                                "display": "Payer"
+                              }
+                            ]
+                          }
+                        ],
+                        "active": true,
+                        "identifier": [
+                          {
+                            "type": {
+                              "coding": [
+                                {
+                                  "code": "XX",
+                                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+                                }
+                              ]
+                            },
+                            "value": "BIZ-IBX-001",
+                            "system": "https://coupe.health/fhir/identifier/coupe-business-code"
+                          },
+                          {
+                            "type": {
+                              "coding": [
+                                {
+                                  "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type",
+                                  "code": "coupe"
+                                }
+                              ]
+                            },
+                            "value": "PAYOR-001",
+                            "system": "https://coupe.health/fhir/identifier/coupe"
+                          }
+                        ],
+                        "resourceType": "Organization"
+                      }
+                    },
+                    {
+                      "fullUrl": "urn:uuid:patient-001",
+                      "resource": {
+                        "gender": "female",
+                        "birthDate": "1985-04-15",
+                        "identifier": [
+                          {
+                            "type": {
+                              "coding": [
+                                {
+                                  "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type",
+                                  "code": "coupe"
+                                }
+                              ]
+                            },
+                            "value": "CPK-123456",
+                            "system": "https://coupe.health/fhir/identifier/coupe"
+                          },
+                          {
+                            "type": {
+                              "coding": [
+                                {
+                                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                                  "display": "Member Number",
+                                  "code": "MB"
+                                }
+                              ]
+                            },
+                            "value": "MBR-987654",
+                            "system": "https://coupe.health/fhir/identifier/partner/ibx"
+                          }
+                        ],
+                        "resourceType": "Patient",
+                        "id": "patient-001",
+                        "meta": {
+                          "profile": [
+                            "https://coupe.health/fhir/StructureDefinition/coupe-patient-api"
+                          ]
+                        },
+                        "name": [
+                          {
+                            "use": "official",
+                            "given": [
+                              "Jane"
+                            ],
+                            "family": "Doe"
+                          }
+                        ],
+                        "active": true
+                      }
+                    },
+                    {
+                      "fullUrl": "urn:uuid:coverage-001",
+                      "resource": {
+                        "meta": {
+                          "profile": [
+                            "https://coupe.health/fhir/StructureDefinition/coupe-coverage-api"
+                          ]
+                        },
+                        "class": [
+                          {
+                            "value": "GRP-20260001",
+                            "name": "Acme Corporation PPO",
+                            "type": {
+                              "coding": [
+                                {
+                                  "code": "group",
+                                  "system": "http://terminology.hl7.org/CodeSystem/coverage-class"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "name": "PPO Gold",
+                            "type": {
+                              "coding": [
+                                {
+                                  "system": "http://terminology.hl7.org/CodeSystem/coverage-class",
+                                  "code": "plan"
+                                }
+                              ]
+                            },
+                            "value": "PLAN-PPO-GOLD"
+                          },
+                          {
+                            "name": "Acme Division A",
+                            "type": {
+                              "coding": [
+                                {
+                                  "code": "subGroup",
+                                  "system": "http://terminology.hl7.org/CodeSystem/coverage-class"
+                                }
+                              ]
+                            },
+                            "value": "SUBGRP-001"
+                          }
+                        ],
+                        "identifier": [
+                          {
+                            "use": "official",
+                            "type": {
+                              "coding": [
+                                {
+                                  "display": "Member Number",
+                                  "code": "MB",
+                                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+                                }
+                              ]
+                            },
+                            "value": "MBR-00004567",
+                            "system": "https://coupe.health/fhir/identifier/partner/ibx"
+                          }
+                        ],
+                        "beneficiary": {
+                          "reference": "urn:uuid:patient-001"
+                        },
+                        "policyHolder": {
+                          "reference": "urn:uuid:org-employer-001"
+                        },
+                        "relationship": {
+                          "coding": [
+                            {
+                              "code": "self",
+                              "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship"
+                            }
+                          ]
+                        },
+                        "resourceType": "Coverage",
+                        "id": "coverage-001",
+                        "type": {
+                          "coding": [
+                            {
+                              "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+                              "code": "HMO"
+                            }
+                          ]
+                        },
+                        "payor": [
+                          {
+                            "reference": "urn:uuid:org-insurer-001"
+                          }
+                        ],
+                        "period": {
+                          "end": "2026-12-31",
+                          "start": "2026-01-01"
+                        },
+                        "status": "active",
+                        "dependent": "01",
+                        "subscriber": {
+                          "reference": "urn:uuid:patient-001"
+                        }
+                      }
+                    },
+                    {
+                      "fullUrl": "urn:uuid:eob-001",
+                      "resource": {
+                        "item": [
+                          {
+                            "net": {
+                              "currency": "USD",
+                              "value": 15200
+                            },
+                            "sequence": 1,
+                            "unitPrice": {
+                              "value": 3800,
+                              "currency": "USD"
+                            },
+                            "adjudication": [
+                              {
+                                "amount": {
+                                  "value": 15200,
+                                  "currency": "USD"
+                                },
+                                "category": {
+                                  "coding": [
+                                    {
+                                      "code": "submitted",
+                                      "system": "http://terminology.hl7.org/CodeSystem/adjudication"
+                                    }
+                                  ]
+                                }
+                              }
+                            ],
+                            "servicedPeriod": {
+                              "end": "2026-09-24",
+                              "start": "2026-09-20"
+                            },
+                            "careTeamSequence": [
+                              1,
+                              2,
+                              3
+                            ],
+                            "productOrService": {
+                              "coding": [
+                                {
+                                  "display": "Subsequent hospital care, moderate complexity",
+                                  "code": "99232",
+                                  "system": "http://www.ama-assn.org/go/cpt"
+                                }
+                              ]
+                            },
+                            "locationCodeableConcept": {
+                              "coding": [
+                                {
+                                  "code": "21",
+                                  "system": "https://www.cms.gov/Medicare/Coding/place-of-service-codes",
+                                  "display": "Inpatient Hospital"
+                                }
+                              ]
+                            },
+                            "revenue": {
+                              "coding": [
+                                {
+                                  "code": "0110",
+                                  "system": "https://www.nubc.org/CodeSystem/RevenueCodes",
+                                  "display": "Room & Board \u2014 Private"
+                                }
+                              ]
+                            },
+                            "quantity": {
+                              "value": 4
+                            },
+                            "extension": [
+                              {
+                                "url": "https://coupe.health/fhir/StructureDefinition/days-of-service-extension",
+                                "valuePositiveInt": 4
+                              },
+                              {
+                                "url": "https://coupe.health/fhir/StructureDefinition/preventative-indicator-extension",
+                                "valueBoolean": false
+                              },
+                              {
+                                "url": "https://coupe.health/fhir/StructureDefinition/claim-line-status-extension",
+                                "valueCodeableConcept": {
+                                  "coding": [
+                                    {
+                                      "code": "active",
+                                      "system": "https://coupe.health/fhir/CodeSystem/coupe-claim-line-status"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "url": "https://coupe.health/fhir/StructureDefinition/network-provider-flag-extension",
+                                "valueCodeableConcept": {
+                                  "coding": [
+                                    {
+                                      "code": "in-network",
+                                      "system": "https://coupe.health/fhir/CodeSystem/coupe-network-status"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "valueString": "0001",
+                                "url": "https://coupe.health/fhir/StructureDefinition/tpa-claim-line-number-extension"
+                              }
+                            ],
+                            "diagnosisSequence": [
+                              1,
+                              2
+                            ]
+                          },
+                          {
+                            "productOrService": {
+                              "coding": [
+                                {
+                                  "code": "93458",
+                                  "system": "http://www.ama-assn.org/go/cpt",
+                                  "display": "Left heart catheterization including coronary angiography"
+                                }
+                              ]
+                            },
+                            "locationCodeableConcept": {
+                              "coding": [
+                                {
+                                  "code": "21",
+                                  "system": "https://www.cms.gov/Medicare/Coding/place-of-service-codes",
+                                  "display": "Inpatient Hospital"
+                                }
+                              ]
+                            },
+                            "net": {
+                              "value": 9500,
+                              "currency": "USD"
+                            },
+                            "revenue": {
+                              "coding": [
+                                {
+                                  "code": "0481",
+                                  "system": "https://www.nubc.org/CodeSystem/RevenueCodes",
+                                  "display": "Cardiology"
+                                }
+                              ]
+                            },
+                            "quantity": {
+                              "value": 1
+                            },
+                            "extension": [
+                              {
+                                "url": "https://coupe.health/fhir/StructureDefinition/days-of-service-extension",
+                                "valuePositiveInt": 1
+                              },
+                              {
+                                "url": "https://coupe.health/fhir/StructureDefinition/preventative-indicator-extension",
+                                "valueBoolean": false
+                              },
+                              {
+                                "url": "https://coupe.health/fhir/StructureDefinition/claim-line-status-extension",
+                                "valueCodeableConcept": {
+                                  "coding": [
+                                    {
+                                      "system": "https://coupe.health/fhir/CodeSystem/coupe-claim-line-status",
+                                      "code": "active"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "valueCodeableConcept": {
+                                  "coding": [
+                                    {
+                                      "code": "in-network",
+                                      "system": "https://coupe.health/fhir/CodeSystem/coupe-network-status"
+                                    }
+                                  ]
+                                },
+                                "url": "https://coupe.health/fhir/StructureDefinition/network-provider-flag-extension"
+                              },
+                              {
+                                "url": "https://coupe.health/fhir/StructureDefinition/tpa-claim-line-number-extension",
+                                "valueString": "0002"
+                              }
+                            ],
+                            "adjudication": [
+                              {
+                                "amount": {
+                                  "value": 9500,
+                                  "currency": "USD"
+                                },
+                                "category": {
+                                  "coding": [
+                                    {
+                                      "code": "submitted",
+                                      "system": "http://terminology.hl7.org/CodeSystem/adjudication"
+                                    }
+                                  ]
+                                }
+                              }
+                            ],
+                            "servicedDate": "2026-09-21",
+                            "diagnosisSequence": [
+                              1
+                            ],
+                            "procedureSequence": [
+                              1
+                            ],
+                            "modifier": [
+                              {
+                                "coding": [
+                                  {
+                                    "system": "http://www.ama-assn.org/go/cpt",
+                                    "display": "Professional component",
+                                    "code": "26"
+                                  }
+                                ]
+                              },
+                              {
+                                "coding": [
+                                  {
+                                    "display": "Right side",
+                                    "code": "RT",
+                                    "system": "http://www.ama-assn.org/go/cpt"
+                                  }
+                                ]
+                              }
+                            ],
+                            "sequence": 2,
+                            "unitPrice": {
+                              "value": 9500,
+                              "currency": "USD"
+                            },
+                            "careTeamSequence": [
+                              1,
+                              2,
+                              4
+                            ]
+                          }
+                        ],
+                        "outcome": "queued",
+                        "patient": {
+                          "display": "Jane Doe",
+                          "reference": "urn:uuid:patient-001"
+                        },
+                        "subType": {
+                          "text": "11"
+                        },
+                        "diagnosis": [
+                          {
+                            "diagnosisCodeableConcept": {
+                              "coding": [
+                                {
+                                  "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                                  "display": "Acute myocardial infarction, unspecified",
+                                  "code": "I21.9"
+                                }
+                              ]
+                            },
+                            "type": [
+                              {
+                                "coding": [
+                                  {
+                                    "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+                                    "display": "Principal Diagnosis",
+                                    "code": "principal"
+                                  }
+                                ]
+                              }
+                            ],
+                            "sequence": 1,
+                            "onAdmission": {
+                              "coding": [
+                                {
+                                  "code": "Y",
+                                  "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "onAdmission": {
+                              "coding": [
+                                {
+                                  "code": "Y",
+                                  "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding"
+                                }
+                              ]
+                            },
+                            "diagnosisCodeableConcept": {
+                              "coding": [
+                                {
+                                  "code": "401.9",
+                                  "system": "http://hl7.org/fhir/sid/icd-9-cm",
+                                  "display": "Unspecified essential hypertension"
+                                }
+                              ]
+                            },
+                            "type": [
+                              {
+                                "coding": [
+                                  {
+                                    "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+                                    "code": "secondary"
+                                  }
+                                ]
+                              }
+                            ],
+                            "sequence": 2
+                          },
+                          {
+                            "type": [
+                              {
+                                "coding": [
+                                  {
+                                    "code": "drg",
+                                    "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+                                    "display": "DRG"
+                                  }
+                                ]
+                              }
+                            ],
+                            "sequence": 3,
+                            "diagnosisCodeableConcept": {
+                              "coding": [
+                                {
+                                  "code": "280",
+                                  "system": "https://www.cms.gov/Medicare/Coding/DRGs",
+                                  "display": "Acute myocardial infarction with MCC"
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "supportingInfo": [
+                          {
+                            "category": {
+                              "coding": [
+                                {
+                                  "code": "sccf",
+                                  "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type"
+                                }
+                              ]
+                            },
+                            "sequence": 1,
+                            "valueString": "SCCF-20261001"
+                          },
+                          {
+                            "category": {
+                              "coding": [
+                                {
+                                  "code": "hospitalized",
+                                  "system": "http://terminology.hl7.org/CodeSystem/claiminformationcategory"
+                                }
+                              ]
+                            },
+                            "sequence": 2,
+                            "timingPeriod": {
+                              "end": "2026-09-24",
+                              "start": "2026-09-20"
+                            }
+                          },
+                          {
+                            "category": {
+                              "coding": [
+                                {
+                                  "code": "discharge",
+                                  "system": "http://terminology.hl7.org/CodeSystem/claiminformationcategory"
+                                }
+                              ]
+                            },
+                            "sequence": 3,
+                            "timingDate": "2026-09-24"
+                          }
+                        ],
+                        "type": {
+                          "coding": [
+                            {
+                              "display": "Institutional",
+                              "code": "institutional",
+                              "system": "http://terminology.hl7.org/CodeSystem/claim-type"
+                            }
+                          ]
+                        },
+                        "status": "draft",
+                        "extension": [
+                          {
+                            "url": "https://coupe.health/fhir/StructureDefinition/claim-disposition-extension",
+                            "valueCodeableConcept": {
+                              "coding": [
+                                {
+                                  "code": "original",
+                                  "system": "https://coupe.health/fhir/CodeSystem/coupe-claim-disposition",
+                                  "display": "Original"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "url": "https://coupe.health/fhir/StructureDefinition/group-id-extension",
+                            "valueString": "GRP-20260001"
+                          },
+                          {
+                            "url": "https://coupe.health/fhir/StructureDefinition/liability-indicator-extension",
+                            "valueBoolean": false
+                          },
+                          {
+                            "url": "https://coupe.health/fhir/StructureDefinition/cob-indicator-extension",
+                            "valueCodeableConcept": {
+                              "coding": [
+                                {
+                                  "code": "primary",
+                                  "system": "https://coupe.health/fhir/CodeSystem/cob-indicator"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "url": "https://coupe.health/fhir/StructureDefinition/accumulator-period-extension",
+                            "extension": [
+                              {
+                                "valueDate": "2026-01-01",
+                                "url": "startDate"
+                              },
+                              {
+                                "url": "endDate",
+                                "valueDate": "2026-12-31"
+                              }
+                            ]
+                          },
+                          {
+                            "url": "https://coupe.health/fhir/StructureDefinition/endorsement-date-extension",
+                            "valueDate": "2026-01-01"
+                          },
+                          {
+                            "url": "https://coupe.health/fhir/StructureDefinition/network-extension",
+                            "valueReference": {
+                              "display": "PPO Network"
+                            }
+                          }
+                        ],
+                        "insurance": [
+                          {
+                            "focal": true,
+                            "coverage": {
+                              "display": "PPO Gold Coverage",
+                              "reference": "urn:uuid:coverage-001"
+                            }
+                          }
+                        ],
+                        "identifier": [
+                          {
+                            "use": "official",
+                            "type": {
+                              "coding": [
+                                {
+                                  "code": "claim-partner",
+                                  "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type"
+                                }
+                              ]
+                            },
+                            "value": "CLM-2026-10001",
+                            "system": "https://coupe.health/fhir/identifier/partner/ibx"
+                          },
+                          {
+                            "type": {
+                              "coding": [
+                                {
+                                  "code": "payer-partner",
+                                  "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type"
+                                }
+                              ]
+                            },
+                            "value": "INV-2026-10001",
+                            "system": "https://coupe.health/fhir/identifier/partner/ibx"
+                          }
+                        ],
+                        "resourceType": "ExplanationOfBenefit",
+                        "billablePeriod": {
+                          "end": "2026-09-24",
+                          "start": "2026-09-20"
+                        },
+                        "created": "2026-10-01",
+                        "insurer": {
+                          "display": "IBX",
+                          "reference": "urn:uuid:org-insurer-001"
+                        },
+                        "provider": {
+                          "display": "City General Hospital",
+                          "identifier": {
+                            "type": {
+                              "coding": [
+                                {
+                                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                                  "code": "NPI"
+                                }
+                              ]
+                            },
+                            "value": "9876543210",
+                            "system": "http://hl7.org/fhir/sid/us-npi"
+                          }
+                        },
+                        "procedure": [
+                          {
+                            "sequence": 1,
+                            "procedureCodeableConcept": {
+                              "coding": [
+                                {
+                                  "code": "0270346",
+                                  "system": "http://www.cms.gov/Medicare/Coding/ICD10",
+                                  "display": "Dilation of coronary artery, bifurcation, with drug-eluting intraluminal device"
+                                }
+                              ]
+                            },
+                            "date": "2026-09-21",
+                            "type": [
+                              {
+                                "coding": [
+                                  {
+                                    "code": "primary",
+                                    "system": "http://terminology.hl7.org/CodeSystem/ex-procedure-type"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ],
+                        "id": "eob-001",
+                        "meta": {
+                          "profile": [
+                            "https://coupe.health/fhir/StructureDefinition/coupe-eob-api"
+                          ]
+                        },
+                        "careTeam": [
+                          {
+                            "role": {
+                              "coding": [
+                                {
+                                  "code": "rendering",
+                                  "system": "https://coupe.health/fhir/CodeSystem/coupe-care-team-role"
+                                }
+                              ]
+                            },
+                            "provider": {
+                              "display": "Dr. Jordan Smith",
+                              "identifier": {
+                                "value": "1234567890",
+                                "system": "http://hl7.org/fhir/sid/us-npi"
+                              }
+                            },
+                            "sequence": 1,
+                            "qualification": {
+                              "coding": [
+                                {
+                                  "code": "207T00000X",
+                                  "system": "http://nucc.info/providerTaxonomy",
+                                  "display": "Neurological Surgery"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "provider": {
+                              "display": "City General Hospital",
+                              "identifier": {
+                                "value": "9876543210",
+                                "system": "http://hl7.org/fhir/sid/us-npi"
+                              }
+                            },
+                            "sequence": 2,
+                            "role": {
+                              "coding": [
+                                {
+                                  "code": "billing",
+                                  "system": "https://coupe.health/fhir/CodeSystem/coupe-care-team-role"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "sequence": 3,
+                            "qualification": {
+                              "coding": [
+                                {
+                                  "code": "207Q00000X",
+                                  "system": "http://nucc.info/providerTaxonomy",
+                                  "display": "Family Medicine"
+                                }
+                              ]
+                            },
+                            "role": {
+                              "coding": [
+                                {
+                                  "code": "attending",
+                                  "system": "https://coupe.health/fhir/CodeSystem/coupe-care-team-role"
+                                }
+                              ]
+                            },
+                            "provider": {
+                              "display": "Dr. Alex Rivera",
+                              "identifier": {
+                                "value": "1122334455",
+                                "system": "http://hl7.org/fhir/sid/us-npi"
+                              }
+                            }
+                          },
+                          {
+                            "role": {
+                              "coding": [
+                                {
+                                  "code": "operating",
+                                  "system": "https://coupe.health/fhir/CodeSystem/coupe-care-team-role"
+                                }
+                              ]
+                            },
+                            "provider": {
+                              "display": "Dr. Morgan Lee",
+                              "identifier": {
+                                "value": "2233445566",
+                                "system": "http://hl7.org/fhir/sid/us-npi"
+                              }
+                            },
+                            "sequence": 4,
+                            "qualification": {
+                              "coding": [
+                                {
+                                  "code": "208600000X",
+                                  "system": "http://nucc.info/providerTaxonomy",
+                                  "display": "Surgery"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "role": {
+                              "coding": [
+                                {
+                                  "code": "referring",
+                                  "system": "https://coupe.health/fhir/CodeSystem/coupe-care-team-role"
+                                }
+                              ]
+                            },
+                            "provider": {
+                              "display": "Dr. Sam Patel",
+                              "identifier": {
+                                "value": "9988776655",
+                                "system": "http://hl7.org/fhir/sid/us-npi"
+                              }
+                            },
+                            "sequence": 5
+                          }
+                        ],
+                        "facility": {
+                          "display": "City General Hospital - Inpatient",
+                          "identifier": {
+                            "value": "9876543210",
+                            "system": "http://hl7.org/fhir/sid/us-npi"
+                          }
+                        },
+                        "use": "claim"
+                      }
+                    }
+                  ],
+                  "timestamp": "2026-10-20T08:00:00Z",
+                  "resourceType": "Bundle"
+                }
+              },
+              "settings": {
+                "isEnabled": true,
+                "cacheEnabled": false,
+                "durationUnit": "d",
+                "durationValue": 0,
+                "authType": "private",
+                "cacheKeys": ""
+              },
+              "nodeType": "apiTrigger",
+              "name": "Trigger",
+              "runInLoop": {},
+              "blockName": "trigger"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 130
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_446aa7",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 260
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_04b40f",
+            "type": "codeNode",
+            "data": {
+              "input": {
+                "snippet": {
+                  "value": "var payload ={{.Trigger.bundle}}\n\n// ---------------------------- helpers --------------------------------\nfunction toObj(x) {\n  if (typeof x === \"string\") {\n    try {\n      return JSON.parse(x)\n    } catch (e) {\n      return null\n    }\n  }\n  return x\n}\nfunction codeOf(cc) {\n  // CodeableConcept -> code (fallback: text)\n  if (!cc) return \"\"\n  if (cc.coding && cc.coding.length && cc.coding[0].code != null)\n    return String(cc.coding[0].code)\n  if (cc.text != null) return String(cc.text)\n  return \"\"\n}\nfunction displayOf(cc) {\n  // CodeableConcept -> display (fallback: code)\n  if (!cc || !cc.coding || !cc.coding.length) return \"\"\n  var c = cc.coding[0]\n  return String(c.display != null ? c.display : c.code != null ? c.code : \"\")\n}\nfunction noSpace(s) {\n  return String(s || \"\").replace(/\\s+/g, \"\")\n}\nfunction stripDots(s) {\n  return String(s || \"\").replace(/\\./g, \"\")\n}\nfunction endsWith(str, suffix) {\n  str = String(str || \"\")\n  return (\n    str.length >= suffix.length &&\n    str.indexOf(suffix, str.length - suffix.length) !== -1\n  )\n}\nfunction findExt(list, suffix) {\n  // extension[] -> entry whose url ends with suffix\n  var arr = list || []\n  for (var i = 0; i < arr.length; i++) {\n    if (endsWith(arr[i].url, suffix)) return arr[i]\n  }\n  return null\n}\nfunction identifierByTypeCode(identifiers, typeCode) {\n  var arr = identifiers || []\n  for (var i = 0; i < arr.length; i++) {\n    var t = arr[i].type && arr[i].type.coding ? arr[i].type.coding : []\n    for (var j = 0; j < t.length; j++) {\n      if (t[j].code === typeCode)\n        return arr[i].value != null ? String(arr[i].value) : \"\"\n    }\n  }\n  return \"\"\n}\nfunction parseDate(s) {\n  // \"YYYY-MM-DD\" -> {y,m,d} (no timezone issues)\n  var m = /^(\\d{4})-(\\d{2})-(\\d{2})/.exec(String(s || \"\"))\n  return m ? { y: +m[1], m: +m[2], d: +m[3] } : null\n}\nfunction ageOn(birth, onDate) {\n  var b = parseDate(birth),\n    d = parseDate(onDate)\n  if (!b || !d) return null\n  var age = d.y - b.y\n  if (d.m < b.m || (d.m === b.m && d.d < b.d)) age--\n  return age\n}\nfunction roleCode(ct) {\n  return ct && ct.role ? codeOf(ct.role) : \"\"\n}\nfunction identifierEntryByTypeCode(identifiers, typeCode) {\n  var arr = identifiers || []\n  for (var i = 0; i < arr.length; i++) {\n    var t = arr[i].type && arr[i].type.coding ? arr[i].type.coding : []\n    for (var j = 0; j < t.length; j++) {\n      if (t[j].code === typeCode) return arr[i]\n    }\n  }\n  return null\n}\nfunction partnerFromSystem(sys) {\n  // \".../identifier/partner/ibx\" -> \"ibx\"\n  var m = /\\/partner\\/([^\\/\\s]+)\\s*$/.exec(String(sys || \"\"))\n  return m ? m[1].toLowerCase() : \"\"\n}\n\n// ------------------------ resource lookup ----------------------------\nvar input = toObj(payload) || {}\nif (input instanceof Array) {\n  // payload array mein aaye to unwrap\n  if (input.length === 1) input = toObj(input[0]) || {}\n  else input = { entry: input }\n}\nvar bundle =\n  input.params && input.params.bundle\n    ? input.params.bundle\n    : input.bundle\n    ? input.bundle\n    : input\nvar entries = bundle.entry || []\n\nvar byRef = {}\nvar eobs = []\nfor (var e = 0; e < entries.length; e++) {\n  var r = entries[e].resource\n  if (!r) continue\n  if (entries[e].fullUrl) byRef[entries[e].fullUrl] = r\n  if (r.resourceType && r.id) byRef[r.resourceType + \"/\" + r.id] = r\n  if (r.resourceType === \"ExplanationOfBenefit\") eobs.push(r)\n}\nfunction resolve(ref) {\n  return ref && ref.reference && byRef[ref.reference]\n    ? byRef[ref.reference]\n    : null\n}\n\n// --------------------------- one EOB ---------------------------------\nfunction flattenEob(eob) {\n  var typeRaw = codeOf(eob.type).toLowerCase()\n  var claimType =\n    typeRaw === \"institutional\" ? \"i\" : typeRaw === \"professional\" ? \"p\" : \"\"\n\n  // linked resources\n  var patient = resolve(eob.patient)\n  var coverage = null\n  var ins = eob.insurance || []\n  for (var a = 0; a < ins.length; a++) {\n    if (ins[a].focal !== false) {\n      coverage = resolve(ins[a].coverage)\n      break\n    }\n  }\n  var employer = coverage ? resolve(coverage.policyHolder) : null\n\n  // Employer ID  -> EIN (as per mapping sheet)\n  var employerId = \"\"\n  if (employer && employer.identifier) {\n    for (var q = 0; q < employer.identifier.length; q++) {\n      var idn = employer.identifier[q]\n      if (\n        String(idn.system || \"\").indexOf(\"us-ein\") !== -1 ||\n        identifierByTypeCode([idn], \"TAX\")\n      ) {\n        employerId = String(idn.value)\n        break\n      }\n    }\n  }\n  // Group ID (extension first, then Coverage.class[group])\n  var groupExt = findExt(eob.extension, \"group-id-extension\")\n  var groupId = groupExt && groupExt.valueString ? groupExt.valueString : \"\"\n  if (!groupId && coverage && coverage[\"class\"]) {\n    for (var g = 0; g < coverage[\"class\"].length; g++) {\n      if (codeOf(coverage[\"class\"][g].type) === \"group\") {\n        groupId = String(coverage[\"class\"][g].value)\n        break\n      }\n    }\n  }\n\n  // diagnosis map (by sequence) + DRG\n  var dxBySeq = {}\n  var drgCode = \"\"\n  var dxList = eob.diagnosis || []\n  for (var d = 0; d < dxList.length; d++) {\n    var dx = dxList[d]\n    var isDrg = false\n    var types = dx.type || []\n    for (var t = 0; t < types.length; t++) {\n      if (codeOf(types[t]).toLowerCase() === \"drg\") isDrg = true\n    }\n    var dcode = codeOf(dx.diagnosisCodeableConcept)\n    dxBySeq[dx.sequence] = { code: dcode, isDrg: isDrg }\n    if (isDrg && !drgCode) drgCode = dcode\n  }\n\n  // claim-level rendering provider (fallback for provider block)\n  function pickRendering(item) {\n    var team = eob.careTeam || []\n    var seqs = item && item.careTeamSequence ? item.careTeamSequence : []\n    var i, ct\n    for (i = 0; i < team.length; i++) {\n      // 1) rendering listed on this line\n      ct = team[i]\n      if (\n        seqs.indexOf(ct.sequence) !== -1 &&\n        roleCode(ct) === \"rendering\" &&\n        ct.qualification\n      )\n        return ct\n    }\n    for (i = 0; i < team.length; i++) {\n      // 2) any rendering on the claim\n      ct = team[i]\n      if (roleCode(ct) === \"rendering\" && ct.qualification) return ct\n    }\n    return null\n  }\n  var claimRendering = pickRendering(null)\n\n  // TPA claim id / partner name\n  var claimIdent = identifierEntryByTypeCode(eob.identifier, \"claim-partner\")\n  var tpaClaimId =\n    claimIdent && claimIdent.value != null ? String(claimIdent.value) : \"\"\n  var partnerName = claimIdent ? partnerFromSystem(claimIdent.system) : \"\"\n  if (!partnerName) {\n    // fallback: any identifier carrying .../partner/<x>\n    var eIds = eob.identifier || []\n    for (var pi = 0; pi < eIds.length && !partnerName; pi++)\n      partnerName = partnerFromSystem(eIds[pi].system)\n  }\n\n  // member\n  var name =\n    patient && patient.name && patient.name.length ? patient.name[0] : {}\n  var gender =\n    patient && patient.gender ? String(patient.gender).toLowerCase() : \"\"\n  var memberId = patient\n    ? identifierByTypeCode(patient.identifier, \"MB\") ||\n      identifierByTypeCode(patient.identifier, \"coupe\")\n    : \"\"\n\n  // lines\n  var items = eob.item || []\n  var claimLines = []\n  var total = 0\n  var currency = \"USD\"\n  var firstServiceDate = \"\"\n\n  for (var n = 0; n < items.length; n++) {\n    var it = items[n]\n\n    var serviceDate =\n      it.servicedDate ||\n      (it.servicedPeriod && it.servicedPeriod.start\n        ? it.servicedPeriod.start\n        : \"\")\n    if (!firstServiceDate && serviceDate) firstServiceDate = serviceDate\n\n    // modifiers (can be many) -> \"26|RT\"\n    var mods = []\n    var mArr = it.modifier || []\n    for (var m = 0; m < mArr.length; m++) {\n      var mc = codeOf(mArr[m])\n      if (mc) mods.push(mc)\n    }\n\n    // diagnosis codes for this line (no DRG, dots removed) -> \"I219|4019\"\n    var dxCodes = []\n    var dSeq = it.diagnosisSequence || []\n    for (var s = 0; s < dSeq.length; s++) {\n      var hit = dxBySeq[dSeq[s]]\n      if (hit && !hit.isDrg && hit.code) dxCodes.push(stripDots(hit.code))\n    }\n\n    // rendering provider taxonomy for this line (no spaces)\n    var rend = pickRendering(it)\n    var taxonomy = rend ? noSpace(displayOf(rend.qualification)) : \"\"\n\n    // line id (TPA line number) / preventive flag / amounts\n    var tpa = findExt(it.extension, \"tpa-claim-line-number-extension\")\n    var lineItemId =\n      tpa && tpa.valueString != null\n        ? isNaN(parseInt(tpa.valueString, 10))\n          ? tpa.valueString\n          : parseInt(tpa.valueString, 10)\n        : it.sequence\n    var prev = findExt(it.extension, \"preventative-indicator-extension\")\n    var isPreventive = prev && prev.valueBoolean === true ? true : false // missing => false\n\n    var submitted = null,\n      allowed = null\n    var adj = it.adjudication || []\n    for (var j = 0; j < adj.length; j++) {\n      var ac = codeOf(adj[j].category)\n      if (ac === \"submitted\")\n        submitted = adj[j].amount ? adj[j].amount.value : null\n      if (ac === \"eligible\")\n        allowed = adj[j].amount ? adj[j].amount.value : null\n    }\n    var charge =\n      it.net && it.net.value != null\n        ? it.net.value\n        : submitted != null\n        ? submitted\n        : 0\n    if (it.net && it.net.currency) currency = it.net.currency\n    total += Number(charge) || 0\n\n    claimLines.push({\n      lineNumber: it.sequence,\n      lineItemId: lineItemId,\n      serviceDate: serviceDate,\n      billType: claimType === \"i\" ? codeOf(eob.subType) : \"\",\n      revenueCode: it.revenue ? codeOf(it.revenue) : \"\",\n      placeOfService: codeOf(it.locationCodeableConcept),\n      taxonomySpecialty: taxonomy,\n      cptHcpcsCode: codeOf(it.productOrService),\n      modifierCode: mods.join(\"|\"),\n      diagnosisCode: dxCodes.join(\"|\"),\n      drgCode: claimType === \"i\" ? drgCode : \"\",\n      specialtyId: \"\", // NOT in payload (open question with team)\n      units: it.quantity && it.quantity.value != null ? it.quantity.value : 1,\n      chargeAmount: Number(charge) || 0,\n      // --- extra keys needed by preventive / $0-allowed logic ---\n      isPreventive: isPreventive,\n      allowedAmount: allowed,\n    })\n  }\n\n  var outcome = String(eob.outcome || \"\").toLowerCase()\n  var claimStatus = outcome === \"queued\" ? \"PENDING\" : outcome.toUpperCase()\n\n  return {\n    claimId: eob.id || \"\",\n    claimNumber:\n      identifierByTypeCode(eob.identifier, \"claim-partner\") ||\n      (eob.identifier && eob.identifier.length\n        ? String(eob.identifier[0].value)\n        : \"\"),\n    tpaClaimId: tpaClaimId, // identifier type \"claim-partner\"\n    partnerName: partnerName, // from identifier system URL .../partner/<name> (lowercase)\n    claimType: claimType,\n    claimStatus: claimStatus,\n    employerId: employerId, // EIN (confirm format with team)\n    groupId: groupId,\n    member: {\n      memberId: memberId,\n      firstName: name.given && name.given.length ? name.given[0] : \"\",\n      lastName: name.family || \"\",\n      dateOfBirth: patient && patient.birthDate ? patient.birthDate : \"\",\n      gender:\n        gender === \"female\"\n          ? \"F\"\n          : gender === \"male\"\n          ? \"M\"\n          : gender\n          ? gender.charAt(0).toUpperCase()\n          : \"\",\n      age: ageOn(\n        patient ? patient.birthDate : \"\",\n        firstServiceDate || (eob.billablePeriod ? eob.billablePeriod.start : \"\")\n      ),\n    },\n    provider: {\n      npi:\n        eob.provider && eob.provider.identifier\n          ? String(eob.provider.identifier.value)\n          : \"\",\n      providerName:\n        eob.provider && eob.provider.display ? eob.provider.display : \"\",\n      taxonomySpecialty: claimRendering\n        ? noSpace(displayOf(claimRendering.qualification))\n        : \"\",\n      specialtyId: \"\", // NOT in payload\n    },\n    claimLines: claimLines,\n    financials: {\n      totalChargeAmount: total,\n      currency: currency,\n    },\n  }\n}\n\n// ----------------------------- output --------------------------------\nvar result = []\nfor (var k = 0; k < eobs.length; k++) result.push(flattenEob(eobs[k]))\nresult",
+                  "executedValue": null
+                },
+                "language": {
+                  "value": "JS",
+                  "executedValue": null
+                }
+              },
+              "executedValue": {},
+              "settings": {
+                "timeout": 10,
+                "timeoutAsync": 20,
+                "errorContinue": false
+              },
+              "nodeType": "codeNode",
+              "entity": "codeNode",
+              "entityId": "n_04b40f",
+              "name": "FIHIR2FLATTEN",
+              "runInLoop": {},
+              "blockName": "code"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 335
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_521693",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 465
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_522f03",
+            "type": "loopNode",
+            "data": {
+              "input": {
+                "loopType": {
+                  "value": "listLoop",
+                  "executedValue": null,
+                  "dataType": "string"
+                },
+                "chunkSize": {
+                  "value": 1,
+                  "executedValue": null,
+                  "dataType": "numeric"
+                },
+                "inputValue": {
+                  "executedValue": [],
+                  "dataType": "list",
+                  "source": "FIHIR2FLATTEN",
+                  "attribute": "output"
+                },
+                "concurrency": {
+                  "value": 1,
+                  "executedValue": null,
+                  "dataType": "numeric"
+                }
+              },
+              "executedValue": {},
+              "settings": {
+                "errorContinue": false
+              },
+              "nodeType": "loopNode",
+              "entity": "loop",
+              "entityId": "n_522f03",
+              "name": "LoopEachEOB",
+              "runInLoop": {},
+              "blockName": "loopBlock"
+            }
+          },
+          {
+            "position": {
+              "x": 300,
+              "y": 540
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_0bf6fa",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "rootId": "n_522f03",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 300,
+              "y": 670
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_37101f",
+            "type": "workflowNode",
+            "data": {
+              "input": {
+                "claim": {
+                  "value": {},
+                  "executedValue": null,
+                  "name": "claim",
+                  "dataType": "json",
+                  "source": "LoopEachEOB",
+                  "attribute": "currentItem[0]"
+                },
+                "partnerName": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "partnerName",
+                  "dataType": "string",
+                  "source": "LoopEachEOB",
+                  "attribute": "currentItem[0].partnerName"
+                },
+                "outcome": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "outcome",
+                  "dataType": "string",
+                  "source": "LoopEachEOB",
+                  "attribute": "currentItem[0].outcome"
+                },
+                "planType": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "planType",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "planType"
+                },
+                "claimId": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "claimId",
+                  "dataType": "string",
+                  "source": "LoopEachEOB",
+                  "attribute": "currentItem[0].claimId"
+                }
+              },
+              "executedValue": {},
+              "settings": {
+                "timeout": 10,
+                "timeoutAsync": 20,
+                "errorContinue": false
+              },
+              "nodeType": "workflowNode",
+              "entity": "workflow",
+              "entityId": "e8658d19-2d6d-4fa9-9515-21390c1c4e5e",
+              "name": "Single_EOB_Workflow",
+              "runInLoop": {},
+              "blockName": "workflow",
+              "rootId": "n_522f03"
+            }
+          },
+          {
+            "position": {
+              "x": 300,
+              "y": 745
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_e45a0a",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "rootId": "n_522f03",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 875
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_666731",
+            "type": "addNode",
+            "data": {
+              "nodeType": "loopDoneNode",
+              "name": "loopDoneNode",
+              "rootId": "n_522f03",
+              "isMergeNode": true,
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 520,
+              "y": 745
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_e0cb15",
+            "type": "arrowNode",
+            "data": {
+              "nodeType": "reverseArrowNode",
+              "rootId": "n_522f03",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 1005
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_4e1239",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          }
+        ],
+        "edges": [
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_638de6",
+            "source": "1",
+            "target": "n_446aa7",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_ada53b",
+            "source": "n_446aa7",
+            "target": "n_04b40f",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_b2d6b9",
+            "source": "n_04b40f",
+            "target": "n_521693",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_49c3a2",
+            "source": "n_521693",
+            "target": "n_522f03",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_b74179",
+            "source": "n_522f03",
+            "target": "n_0bf6fa",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_3eadb7",
+            "source": "n_0bf6fa",
+            "target": "n_37101f",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_a6b68a",
+            "source": "n_37101f",
+            "target": "n_e45a0a",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_be71f9",
+            "source": "n_e45a0a",
+            "target": "n_666731",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_97ceed",
+            "source": "n_522f03",
+            "target": "n_e0cb15",
+            "data": {
+              "edgeType": "ignore"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_7db2a7",
+            "source": "n_e0cb15",
+            "target": "n_666731",
+            "data": {
+              "edgeType": "ignore"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_20eb83",
+            "source": "n_666731",
+            "target": "n_4e1239",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          }
+        ],
+        "isEnabled": true,
+        "settings": {
+          "timezone": "America/Chicago",
+          "dateFormat": "us"
+        },
+        "isDemo": false
+      }
+    },
+    "e8658d19-2d6d-4fa9-9515-21390c1c4e5e": {
+      "entity": "workflow",
+      "version": "draft",
+      "name": "Single_EOB_Workflow",
+      "dependencies": [
+        "670aa921-8e29-454f-9a09-e96459aa4c21",
+        "17444a2c-92bf-4c13-ac4a-10cfe7442c08",
+        "02fefde5-fa3e-40a0-a692-ef0e3b86e620"
+      ],
+      "data": {
+        "name": "Single_EOB_Workflow",
+        "startNode": "n_4687ec",
+        "description": "v10 p1 core for one flattened EOB: Init Context -> TPA Routing Matrix DT -> Switch (QUEUED / COMPLETE / default error). Routing uses the EOB outcome, as in the existing Master Routing Flow. CI model 3 rule not added.",
+        "trigger": {
+          "apiNode": "1"
+        },
+        "nodes": [
+          {
+            "position": {
+              "x": 400,
+              "y": 0
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "1",
+            "type": "trigger",
+            "data": {
+              "input": {
+                "claim": {
+                  "executedValue": {},
+                  "name": "claim",
+                  "dataType": "json"
+                },
+                "partnerName": {
+                  "executedValue": "ibx",
+                  "name": "partnerName",
+                  "dataType": "string"
+                },
+                "outcome": {
+                  "executedValue": "queued",
+                  "name": "outcome",
+                  "dataType": "string"
+                },
+                "planType": {
+                  "executedValue": "NF",
+                  "name": "planType",
+                  "dataType": "string"
+                },
+                "claimId": {
+                  "executedValue": "eob-001",
+                  "name": "claimId",
+                  "dataType": "string"
+                },
+                "financingType": {
+                  "executedValue": "",
+                  "name": "financingType",
+                  "dataType": "string"
+                },
+                "copayModel": {
+                  "executedValue": "",
+                  "name": "copayModel",
+                  "dataType": "string"
+                }
+              },
+              "executedValue": {
+                "claim": {},
+                "partnerName": "ibx",
+                "outcome": "queued",
+                "planType": "NF",
+                "claimId": "eob-001",
+                "financingType": "",
+                "copayModel": ""
+              },
+              "settings": {
+                "isEnabled": true,
+                "cacheEnabled": false,
+                "durationUnit": "d",
+                "durationValue": 0,
+                "authType": "private",
+                "cacheKeys": ""
+              },
+              "nodeType": "apiTrigger",
+              "name": "Trigger",
+              "runInLoop": {},
+              "blockName": "trigger"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 130
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_a6d7fb",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 260
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_4687ec",
+            "type": "setVarNode",
+            "data": {
+              "input": {
+                "tpa_id": {
+                  "value": "\"{{.Trigger.partnerName}}\"",
+                  "executedValue": null,
+                  "name": "tpa_id",
+                  "dataType": "excelFormula",
+                  "order": 1
+                },
+                "eob_outcome": {
+                  "value": "\"{{.Trigger.outcome}}\"",
+                  "executedValue": null,
+                  "name": "eob_outcome",
+                  "dataType": "excelFormula",
+                  "order": 2
+                },
+                "request_id": {
+                  "value": "\"{{.Trigger.claimId}}\"",
+                  "executedValue": null,
+                  "name": "request_id",
+                  "dataType": "excelFormula",
+                  "order": 3
+                }
+              },
+              "executedValue": {},
+              "settings": {
+                "errorContinue": false
+              },
+              "nodeType": "setVarNode",
+              "entity": "setVariableNode",
+              "entityId": "n_4687ec",
+              "name": "Init_Context",
+              "runInLoop": {},
+              "blockName": "setVariable"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 335
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_a18037",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 465
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_e15958",
+            "type": "rule",
+            "data": {
+              "input": {
+                "partnerName": {
+                  "value": "",
+                  "executedValue": "",
+                  "name": "partnerName",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "partnerName",
+                  "schemaId": "95b7896a-84f7-4ac7-b197-945a64527bc9"
+                },
+                "outcome": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "outcome",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "outcome"
+                },
+                "planType": {
+                  "value": "",
+                  "executedValue": "",
+                  "name": "planType",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "planType",
+                  "schemaId": "3d42ac0f-5090-41f5-9e50-cdd321858686"
+                }
+              },
+              "executedValue": {},
+              "settings": {
+                "runAction": false,
+                "actionInSync": false,
+                "timeoutAsync": 20,
+                "errorContinue": false,
+                "timeout": 10
+              },
+              "nodeType": "dtNode",
+              "entity": "rule",
+              "entityId": "670aa921-8e29-454f-9a09-e96459aa4c21",
+              "name": "TPA_Routing_Matrix",
+              "runInLoop": {},
+              "blockName": "decisionTable"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 540
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_f5e0a3",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 670
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_b6928f",
+            "type": "switchNode",
+            "data": {
+              "input": {
+                "defaultPath": {
+                  "value": true,
+                  "executedValue": null
+                }
+              },
+              "executedValue": {},
+              "nodeType": "switchNode",
+              "entity": "switch",
+              "entityId": "n_b6928f",
+              "name": "ProcessingPath",
+              "runInLoop": {},
+              "switcher": [
+                {
+                  "name": "QUEUED",
+                  "pathId": "g_67d3fe"
+                },
+                {
+                  "name": "COMPLETE",
+                  "pathId": "g_c45fe3"
+                }
+              ],
+              "conditions": {
+                "nodes": {
+                  "g_67d3fe": {
+                    "name": "QUEUED",
+                    "children": [
+                      "c_77a644"
+                    ],
+                    "nodeType": "group",
+                    "operator": ""
+                  },
+                  "lhs_27c2a3": {
+                    "sourceType": "Trigger",
+                    "value": null,
+                    "parent": "c_77a644",
+                    "dataType": "string",
+                    "nodeType": "params",
+                    "attribute": "outcome"
+                  },
+                  "rhs_467035": {
+                    "otherFields": {},
+                    "executedValue": "queued",
+                    "value": "queued",
+                    "parent": "c_77a644",
+                    "dataType": "string",
+                    "nodeType": "constant",
+                    "attribute": null,
+                    "sourceType": null
+                  },
+                  "c_77a644": {
+                    "nodeType": "condition",
+                    "operator": "eq",
+                    "rightNode": [
+                      "rhs_467035"
+                    ],
+                    "parent": "g_67d3fe",
+                    "dataType": "string",
+                    "leftNode": [
+                      "lhs_27c2a3"
+                    ]
+                  },
+                  "g_c45fe3": {
+                    "name": "COMPLETE",
+                    "children": [
+                      "c_f03ccd"
+                    ],
+                    "nodeType": "group",
+                    "operator": ""
+                  },
+                  "lhs_abc5d5": {
+                    "sourceType": "Trigger",
+                    "value": null,
+                    "parent": "c_f03ccd",
+                    "dataType": "string",
+                    "nodeType": "params",
+                    "attribute": "outcome"
+                  },
+                  "rhs_70301e": {
+                    "otherFields": {},
+                    "executedValue": "complete",
+                    "value": "complete",
+                    "parent": "c_f03ccd",
+                    "dataType": "string",
+                    "nodeType": "constant",
+                    "attribute": null,
+                    "sourceType": null
+                  },
+                  "c_f03ccd": {
+                    "nodeType": "condition",
+                    "operator": "eq",
+                    "rightNode": [
+                      "rhs_70301e"
+                    ],
+                    "parent": "g_c45fe3",
+                    "dataType": "string",
+                    "leftNode": [
+                      "lhs_abc5d5"
+                    ]
+                  }
+                }
+              },
+              "blockName": "switchBlock"
+            }
+          },
+          {
+            "position": {
+              "x": 150,
+              "y": 745
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_fb606b",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "rootId": "n_b6928f",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 150,
+              "y": 875
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_2c4ba2",
+            "type": "workflowNode",
+            "data": {
+              "input": {
+                "claim": {
+                  "value": {},
+                  "executedValue": null,
+                  "name": "claim",
+                  "dataType": "json",
+                  "source": "Trigger",
+                  "attribute": "claim"
+                },
+                "partnerName": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "partnerName",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "partnerName"
+                },
+                "financingType": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "financingType",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "financingType"
+                },
+                "copayModel": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "copayModel",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "copayModel"
+                }
+              },
+              "executedValue": {},
+              "settings": {
+                "timeout": 10,
+                "timeoutAsync": 20,
+                "errorContinue": false
+              },
+              "nodeType": "workflowNode",
+              "entity": "workflow",
+              "entityId": "17444a2c-92bf-4c13-ac4a-10cfe7442c08",
+              "name": "Queued_Claim_Adjudication",
+              "runInLoop": {},
+              "blockName": "workflow",
+              "rootId": "n_b6928f"
+            }
+          },
+          {
+            "position": {
+              "x": 150,
+              "y": 950
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_7fcb45",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "rootId": "n_b6928f",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 650,
+              "y": 745
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_de3369",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "rootId": "n_b6928f",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 650,
+              "y": 875
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_0a6e75",
+            "type": "workflowNode",
+            "data": {
+              "input": {
+                "claim": {
+                  "value": {},
+                  "executedValue": null,
+                  "name": "claim",
+                  "dataType": "json",
+                  "source": "Trigger",
+                  "attribute": "claim"
+                },
+                "partnerName": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "partnerName",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "partnerName"
+                },
+                "financingType": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "financingType",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "financingType"
+                },
+                "copayModel": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "copayModel",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "copayModel"
+                }
+              },
+              "executedValue": {},
+              "settings": {
+                "timeout": 10,
+                "timeoutAsync": 20,
+                "errorContinue": false
+              },
+              "nodeType": "workflowNode",
+              "entity": "workflow",
+              "entityId": "02fefde5-fa3e-40a0-a692-ef0e3b86e620",
+              "name": "Complete_Claim_Finalization",
+              "runInLoop": {},
+              "blockName": "workflow",
+              "rootId": "n_b6928f"
+            }
+          },
+          {
+            "position": {
+              "x": 650,
+              "y": 950
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_38a2c1",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "rootId": "n_b6928f",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 745
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_44ad80",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "rootId": "n_b6928f",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 875
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_df0e51",
+            "type": "responseNode",
+            "data": {
+              "input": {
+                "error": {
+                  "value": "TPA not configured / unknown path",
+                  "executedValue": null,
+                  "name": "error",
+                  "dataType": "string"
+                }
+              },
+              "executedValue": {},
+              "settings": {
+                "timeout": 10,
+                "timeoutAsync": 20,
+                "errorContinue": false
+              },
+              "nodeType": "responseNode",
+              "entity": "responseNode",
+              "entityId": "n_df0e51",
+              "name": "Response_Error",
+              "runInLoop": {},
+              "blockName": "response",
+              "rootId": "n_b6928f"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 950
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_2c6dc1",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "rootId": "n_b6928f",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 1180
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_b5eb40",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "rootId": "n_b6928f",
+              "isMergeNode": true,
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 1310
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_781dad",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          }
+        ],
+        "edges": [
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_647512",
+            "source": "1",
+            "target": "n_a6d7fb",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_9991b8",
+            "source": "n_a6d7fb",
+            "target": "n_4687ec",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_ad95c6",
+            "source": "n_4687ec",
+            "target": "n_a18037",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_abf596",
+            "source": "n_a18037",
+            "target": "n_e15958",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_ee2ba1",
+            "source": "n_e15958",
+            "target": "n_f5e0a3",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_3a2a5a",
+            "source": "n_f5e0a3",
+            "target": "n_b6928f",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_ed7f3e",
+            "source": "n_b6928f",
+            "target": "n_fb606b",
+            "data": {
+              "edgeType": "case",
+              "pathId": "g_67d3fe"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_c30f1a",
+            "source": "n_fb606b",
+            "target": "n_2c4ba2",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_acb171",
+            "source": "n_2c4ba2",
+            "target": "n_7fcb45",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_6e0eaf",
+            "source": "n_b6928f",
+            "target": "n_de3369",
+            "data": {
+              "edgeType": "case",
+              "pathId": "g_c45fe3"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_a773cc",
+            "source": "n_de3369",
+            "target": "n_0a6e75",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_16691d",
+            "source": "n_0a6e75",
+            "target": "n_38a2c1",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_4dd46e",
+            "source": "n_b6928f",
+            "target": "n_44ad80",
+            "data": {
+              "edgeType": "defaultCase"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_1396a4",
+            "source": "n_44ad80",
+            "target": "n_df0e51",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_d86255",
+            "source": "n_df0e51",
+            "target": "n_2c6dc1",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_d491a2",
+            "source": "n_7fcb45",
+            "target": "n_b5eb40",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_662b2c",
+            "source": "n_38a2c1",
+            "target": "n_b5eb40",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_ea2083",
+            "source": "n_2c6dc1",
+            "target": "n_b5eb40",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_c6c0e1",
+            "source": "n_b5eb40",
+            "target": "n_781dad",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          }
+        ],
+        "isEnabled": true,
+        "settings": {
+          "timezone": "America/Chicago",
+          "dateFormat": "us"
+        },
+        "isDemo": false
+      }
+    },
+    "17444a2c-92bf-4c13-ac4a-10cfe7442c08": {
+      "entity": "workflow",
+      "version": "draft",
+      "name": "Queued_Claim_Adjudication",
+      "dependencies": [
+        "6889af89-0998-4975-84b1-8765f6fef992",
+        "7e456899-9eae-4ff0-babe-e837318bfff5",
+        "57478e0c-be8e-42d6-8e4c-212ec7782925",
+        "6a33613c-1d8f-4a7b-96da-d075f3969365",
+        "f61dfc82-8511-4d3d-b7e3-9990cf9ee20a",
+        "3dd0f7f9-1f6a-4d85-9afb-068847c93f80"
+      ],
+      "data": {
+        "name": "Queued_Claim_Adjudication",
+        "startNode": "n_6caa92",
+        "description": "SW Path A (v10 p2): CI model 1/2 with outcome queued. Conditions in v10 (any adjudicable lines, full_claim_preventive = true, Accumulated) are not wired yet: they need sub-workflow outputs.",
+        "trigger": {
+          "apiNode": "1"
+        },
+        "nodes": [
+          {
+            "position": {
+              "x": 400,
+              "y": 0
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "1",
+            "type": "trigger",
+            "data": {
+              "input": {
+                "claim": {
+                  "executedValue": {},
+                  "name": "claim",
+                  "dataType": "json"
+                },
+                "partnerName": {
+                  "executedValue": "",
+                  "name": "partnerName",
+                  "dataType": "string"
+                },
+                "financingType": {
+                  "executedValue": "",
+                  "name": "financingType",
+                  "dataType": "string"
+                },
+                "copayModel": {
+                  "executedValue": "",
+                  "name": "copayModel",
+                  "dataType": "string"
+                }
+              },
+              "executedValue": {
+                "claim": {},
+                "partnerName": "",
+                "financingType": "",
+                "copayModel": ""
+              },
+              "settings": {
+                "isEnabled": true,
+                "cacheEnabled": false,
+                "durationUnit": "d",
+                "durationValue": 0,
+                "authType": "private",
+                "cacheKeys": ""
+              },
+              "nodeType": "apiTrigger",
+              "name": "Trigger",
+              "runInLoop": {},
+              "blockName": "trigger"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 130
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_522cd9",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 260
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_6caa92",
+            "type": "workflowNode",
+            "data": {
+              "input": {
+                "claim": {
+                  "value": {},
+                  "executedValue": null,
+                  "name": "claim",
+                  "dataType": "json",
+                  "source": "Trigger",
+                  "attribute": "claim"
+                },
+                "mode": {
+                  "value": "QUEUED",
+                  "executedValue": null,
+                  "name": "mode",
+                  "dataType": "string"
+                }
+              },
+              "executedValue": {},
+              "settings": {
+                "timeout": 10,
+                "timeoutAsync": 20,
+                "errorContinue": false
+              },
+              "nodeType": "workflowNode",
+              "entity": "workflow",
+              "entityId": "6889af89-0998-4975-84b1-8765f6fef992",
+              "name": "CDS_Claim_Preparation",
+              "runInLoop": {},
+              "blockName": "workflow"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 335
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_75fa81",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 465
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_55ec0d",
+            "type": "workflowNode",
+            "data": {
+              "input": {
+                "claim": {
+                  "value": {},
+                  "executedValue": null,
+                  "name": "claim",
+                  "dataType": "json",
+                  "source": "Trigger",
+                  "attribute": "claim"
+                }
+              },
+              "executedValue": {},
+              "settings": {
+                "timeout": 10,
+                "timeoutAsync": 20,
+                "errorContinue": false
+              },
+              "nodeType": "workflowNode",
+              "entity": "workflow",
+              "entityId": "7e456899-9eae-4ff0-babe-e837318bfff5",
+              "name": "Provider_Enrichment",
+              "runInLoop": {},
+              "blockName": "workflow"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 540
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_2644be",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 670
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_b64f6b",
+            "type": "workflowNode",
+            "data": {
+              "input": {
+                "claim": {
+                  "value": {},
+                  "executedValue": null,
+                  "name": "claim",
+                  "dataType": "json",
+                  "source": "Trigger",
+                  "attribute": "claim"
+                }
+              },
+              "executedValue": {},
+              "settings": {
+                "timeout": 10,
+                "timeoutAsync": 20,
+                "errorContinue": false
+              },
+              "nodeType": "workflowNode",
+              "entity": "workflow",
+              "entityId": "57478e0c-be8e-42d6-8e4c-212ec7782925",
+              "name": "Preventive_Determination",
+              "runInLoop": {},
+              "blockName": "workflow"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 745
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_81cd8f",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 875
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_82747b",
+            "type": "workflowNode",
+            "data": {
+              "input": {
+                "claim": {
+                  "value": {},
+                  "executedValue": null,
+                  "name": "claim",
+                  "dataType": "json",
+                  "source": "Trigger",
+                  "attribute": "claim"
+                }
+              },
+              "executedValue": {},
+              "settings": {
+                "timeout": 10,
+                "timeoutAsync": 20,
+                "errorContinue": false
+              },
+              "nodeType": "workflowNode",
+              "entity": "workflow",
+              "entityId": "6a33613c-1d8f-4a7b-96da-d075f3969365",
+              "name": "Non_Preventive_Adjudication",
+              "runInLoop": {},
+              "blockName": "workflow"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 950
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_3f2d21",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 1080
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_6e792f",
+            "type": "workflowNode",
+            "data": {
+              "input": {
+                "partnerName": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "partnerName",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "partnerName"
+                },
+                "financingType": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "financingType",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "financingType"
+                },
+                "copayModel": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "copayModel",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "copayModel"
+                },
+                "mode": {
+                  "value": "ADJUDICATION",
+                  "executedValue": null,
+                  "name": "mode",
+                  "dataType": "string"
+                }
+              },
+              "executedValue": {},
+              "settings": {
+                "timeout": 10,
+                "timeoutAsync": 20,
+                "errorContinue": false
+              },
+              "nodeType": "workflowNode",
+              "entity": "workflow",
+              "entityId": "f61dfc82-8511-4d3d-b7e3-9990cf9ee20a",
+              "name": "Accumulator_ADJUDICATION",
+              "runInLoop": {},
+              "blockName": "workflow"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 1155
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_ab3d8f",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 1285
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_7dc27e",
+            "type": "workflowNode",
+            "data": {
+              "input": {
+                "claim": {
+                  "value": {},
+                  "executedValue": null,
+                  "name": "claim",
+                  "dataType": "json",
+                  "source": "Trigger",
+                  "attribute": "claim"
+                }
+              },
+              "executedValue": {},
+              "settings": {
+                "timeout": 10,
+                "timeoutAsync": 20,
+                "errorContinue": false
+              },
+              "nodeType": "workflowNode",
+              "entity": "workflow",
+              "entityId": "3dd0f7f9-1f6a-4d85-9afb-068847c93f80",
+              "name": "Member_Responsibility",
+              "runInLoop": {},
+              "blockName": "workflow"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 1360
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_4f1c2f",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          }
+        ],
+        "edges": [
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_97c033",
+            "source": "1",
+            "target": "n_522cd9",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_88931b",
+            "source": "n_522cd9",
+            "target": "n_6caa92",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_637382",
+            "source": "n_6caa92",
+            "target": "n_75fa81",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_eab70d",
+            "source": "n_75fa81",
+            "target": "n_55ec0d",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_166b65",
+            "source": "n_55ec0d",
+            "target": "n_2644be",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_e8a2d4",
+            "source": "n_2644be",
+            "target": "n_b64f6b",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_d8fc3b",
+            "source": "n_b64f6b",
+            "target": "n_81cd8f",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_87ce05",
+            "source": "n_81cd8f",
+            "target": "n_82747b",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_7f6fe2",
+            "source": "n_82747b",
+            "target": "n_3f2d21",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_949a18",
+            "source": "n_3f2d21",
+            "target": "n_6e792f",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_232f61",
+            "source": "n_6e792f",
+            "target": "n_ab3d8f",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_2612ed",
+            "source": "n_ab3d8f",
+            "target": "n_7dc27e",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_e04de7",
+            "source": "n_7dc27e",
+            "target": "n_4f1c2f",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          }
+        ],
+        "isEnabled": true,
+        "settings": {
+          "timezone": "America/Chicago",
+          "dateFormat": "us"
+        },
+        "isDemo": false
+      }
+    },
+    "02fefde5-fa3e-40a0-a692-ef0e3b86e620": {
+      "entity": "workflow",
+      "version": "draft",
+      "name": "Complete_Claim_Finalization",
+      "dependencies": [
+        "f61dfc82-8511-4d3d-b7e3-9990cf9ee20a",
+        "6889af89-0998-4975-84b1-8765f6fef992"
+      ],
+      "data": {
+        "name": "Complete_Claim_Finalization",
+        "startNode": "n_25b01e",
+        "description": "SW Path B (v10 p3): CI model 3, or outcome complete. Condition Standardization required is not wired yet.",
+        "trigger": {
+          "apiNode": "1"
+        },
+        "nodes": [
+          {
+            "position": {
+              "x": 400,
+              "y": 0
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "1",
+            "type": "trigger",
+            "data": {
+              "input": {
+                "claim": {
+                  "executedValue": {},
+                  "name": "claim",
+                  "dataType": "json"
+                },
+                "partnerName": {
+                  "executedValue": "",
+                  "name": "partnerName",
+                  "dataType": "string"
+                },
+                "financingType": {
+                  "executedValue": "",
+                  "name": "financingType",
+                  "dataType": "string"
+                },
+                "copayModel": {
+                  "executedValue": "",
+                  "name": "copayModel",
+                  "dataType": "string"
+                }
+              },
+              "executedValue": {
+                "claim": {},
+                "partnerName": "",
+                "financingType": "",
+                "copayModel": ""
+              },
+              "settings": {
+                "isEnabled": true,
+                "cacheEnabled": false,
+                "durationUnit": "d",
+                "durationValue": 0,
+                "authType": "private",
+                "cacheKeys": ""
+              },
+              "nodeType": "apiTrigger",
+              "name": "Trigger",
+              "runInLoop": {},
+              "blockName": "trigger"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 130
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_558d00",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 260
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_25b01e",
+            "type": "workflowNode",
+            "data": {
+              "input": {
+                "partnerName": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "partnerName",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "partnerName"
+                },
+                "financingType": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "financingType",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "financingType"
+                },
+                "copayModel": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "copayModel",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "copayModel"
+                },
+                "mode": {
+                  "value": "FINALIZED",
+                  "executedValue": null,
+                  "name": "mode",
+                  "dataType": "string"
+                }
+              },
+              "executedValue": {},
+              "settings": {
+                "timeout": 10,
+                "timeoutAsync": 20,
+                "errorContinue": false
+              },
+              "nodeType": "workflowNode",
+              "entity": "workflow",
+              "entityId": "f61dfc82-8511-4d3d-b7e3-9990cf9ee20a",
+              "name": "Accumulator_FINALIZED",
+              "runInLoop": {},
+              "blockName": "workflow"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 335
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_1ac18f",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 465
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_308e41",
+            "type": "workflowNode",
+            "data": {
+              "input": {
+                "claim": {
+                  "value": {},
+                  "executedValue": null,
+                  "name": "claim",
+                  "dataType": "json",
+                  "source": "Trigger",
+                  "attribute": "claim"
+                },
+                "mode": {
+                  "value": "COMPLETE",
+                  "executedValue": null,
+                  "name": "mode",
+                  "dataType": "string"
+                }
+              },
+              "executedValue": {},
+              "settings": {
+                "timeout": 10,
+                "timeoutAsync": 20,
+                "errorContinue": false
+              },
+              "nodeType": "workflowNode",
+              "entity": "workflow",
+              "entityId": "6889af89-0998-4975-84b1-8765f6fef992",
+              "name": "CDS_Claim_Preparation",
+              "runInLoop": {},
+              "blockName": "workflow"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 540
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_448e9c",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          }
+        ],
+        "edges": [
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_631ca8",
+            "source": "1",
+            "target": "n_558d00",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_80ee83",
+            "source": "n_558d00",
+            "target": "n_25b01e",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_5f1752",
+            "source": "n_25b01e",
+            "target": "n_1ac18f",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_72f2c3",
+            "source": "n_1ac18f",
+            "target": "n_308e41",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_6cb913",
+            "source": "n_308e41",
+            "target": "n_448e9c",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          }
+        ],
+        "isEnabled": true,
+        "settings": {
+          "timezone": "America/Chicago",
+          "dateFormat": "us"
+        },
+        "isDemo": false
+      }
+    },
+    "f61dfc82-8511-4d3d-b7e3-9990cf9ee20a": {
+      "entity": "workflow",
+      "version": "draft",
+      "name": "Accumulator",
+      "dependencies": [
+        "342d2476-8ebb-4673-a98a-28324b7989c8"
+      ],
+      "data": {
+        "name": "Accumulator",
+        "startNode": "n_6298f9",
+        "description": "Accumulator routing. mode ADJUDICATION or FINALIZED. Runs Accumulator_Routing_Gateway DT.",
+        "trigger": {
+          "apiNode": "1"
+        },
+        "nodes": [
+          {
+            "position": {
+              "x": 400,
+              "y": 0
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "1",
+            "type": "trigger",
+            "data": {
+              "input": {
+                "partnerName": {
+                  "executedValue": "bcbsal",
+                  "name": "partnerName",
+                  "dataType": "string"
+                },
+                "financingType": {
+                  "executedValue": "financing",
+                  "name": "financingType",
+                  "dataType": "string"
+                },
+                "copayModel": {
+                  "executedValue": "rating",
+                  "name": "copayModel",
+                  "dataType": "string"
+                },
+                "mode": {
+                  "executedValue": "ADJUDICATION",
+                  "name": "mode",
+                  "dataType": "string"
+                }
+              },
+              "executedValue": {
+                "partnerName": "bcbsal",
+                "financingType": "financing",
+                "copayModel": "rating",
+                "mode": "ADJUDICATION"
+              },
+              "settings": {
+                "isEnabled": true,
+                "cacheEnabled": false,
+                "durationUnit": "d",
+                "durationValue": 0,
+                "authType": "private",
+                "cacheKeys": ""
+              },
+              "nodeType": "apiTrigger",
+              "name": "Trigger",
+              "runInLoop": {},
+              "blockName": "trigger"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 130
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_279b5f",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 260
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_6298f9",
+            "type": "rule",
+            "data": {
+              "input": {
+                "partnerName": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "partnerName",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "partnerName"
+                },
+                "financingType": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "financingType",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "financingType"
+                },
+                "copayModel": {
+                  "value": "",
+                  "executedValue": null,
+                  "name": "copayModel",
+                  "dataType": "string",
+                  "source": "Trigger",
+                  "attribute": "copayModel"
+                }
+              },
+              "executedValue": {},
+              "settings": {
+                "timeout": 10,
+                "runAction": false,
+                "actionInSync": false,
+                "timeoutAsync": 20,
+                "errorContinue": false
+              },
+              "nodeType": "dtNode",
+              "entity": "rule",
+              "entityId": "342d2476-8ebb-4673-a98a-28324b7989c8",
+              "name": "Accumulator_Routing_Gateway",
+              "runInLoop": {},
+              "blockName": "decisionTable"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 335
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_6ec291",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          }
+        ],
+        "edges": [
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_193212",
+            "source": "1",
+            "target": "n_279b5f",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_6b1344",
+            "source": "n_279b5f",
+            "target": "n_6298f9",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          },
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_072f78",
+            "source": "n_6298f9",
+            "target": "n_6ec291",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          }
+        ],
+        "isEnabled": true,
+        "settings": {
+          "timezone": "America/Chicago",
+          "dateFormat": "us"
+        },
+        "isDemo": false
+      }
+    },
+    "6889af89-0998-4975-84b1-8765f6fef992": {
+      "entity": "workflow",
+      "version": "draft",
+      "name": "CDS_Claim_Preparation",
+      "dependencies": [],
+      "data": {
+        "name": "CDS_Claim_Preparation",
+        "startNode": null,
+        "description": "Placeholder. Claim key -> checklist -> CDS call (Claims Domain Service: identity-manager, HealthLake, reference-data). mode QUEUED or COMPLETE. Contract pending (Confluence Claims APIs $prepare).",
+        "trigger": {
+          "apiNode": "1"
+        },
+        "nodes": [
+          {
+            "position": {
+              "x": 400,
+              "y": 0
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "1",
+            "type": "trigger",
+            "data": {
+              "input": {
+                "claim": {
+                  "executedValue": {},
+                  "name": "claim",
+                  "dataType": "json"
+                },
+                "mode": {
+                  "executedValue": "QUEUED",
+                  "name": "mode",
+                  "dataType": "string"
+                }
+              },
+              "executedValue": {
+                "claim": {},
+                "mode": "QUEUED"
+              },
+              "settings": {
+                "isEnabled": true,
+                "cacheEnabled": false,
+                "durationUnit": "d",
+                "durationValue": 0,
+                "authType": "private",
+                "cacheKeys": ""
+              },
+              "nodeType": "apiTrigger",
+              "name": "Trigger",
+              "runInLoop": {},
+              "blockName": "trigger"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 130
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_2318b1",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          }
+        ],
+        "edges": [
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_6e4172",
+            "source": "1",
+            "target": "n_2318b1",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          }
+        ],
+        "isEnabled": true,
+        "settings": {
+          "timezone": "America/Chicago",
+          "dateFormat": "us"
+        },
+        "isDemo": false
+      }
+    },
+    "7e456899-9eae-4ff0-babe-e837318bfff5": {
+      "entity": "workflow",
+      "version": "draft",
+      "name": "Provider_Enrichment",
+      "dependencies": [],
+      "data": {
+        "name": "Provider_Enrichment",
+        "startNode": null,
+        "description": "Placeholder. primary NPI -> taxonomy || tiering. Wire NPI_Enrichment_Workflow DTs here after flatten exposes the care team NPIs.",
+        "trigger": {
+          "apiNode": "1"
+        },
+        "nodes": [
+          {
+            "position": {
+              "x": 400,
+              "y": 0
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "1",
+            "type": "trigger",
+            "data": {
+              "input": {
+                "claim": {
+                  "executedValue": {},
+                  "name": "claim",
+                  "dataType": "json"
+                }
+              },
+              "executedValue": {
+                "claim": {}
+              },
+              "settings": {
+                "isEnabled": true,
+                "cacheEnabled": false,
+                "durationUnit": "d",
+                "durationValue": 0,
+                "authType": "private",
+                "cacheKeys": ""
+              },
+              "nodeType": "apiTrigger",
+              "name": "Trigger",
+              "runInLoop": {},
+              "blockName": "trigger"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 130
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_ba195b",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          }
+        ],
+        "edges": [
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_df4008",
+            "source": "1",
+            "target": "n_ba195b",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          }
+        ],
+        "isEnabled": true,
+        "settings": {
+          "timezone": "America/Chicago",
+          "dateFormat": "us"
+        },
+        "isDemo": false
+      }
+    },
+    "57478e0c-be8e-42d6-8e4c-212ec7782925": {
+      "entity": "workflow",
+      "version": "draft",
+      "name": "Preventive_Determination",
+      "dependencies": [],
+      "data": {
+        "name": "Preventive_Determination",
+        "startNode": null,
+        "description": "Placeholder. Returns full_claim_preventive. DTs Preventive_rules and Preventive_Rule_Master already exist in the workspace.",
+        "trigger": {
+          "apiNode": "1"
+        },
+        "nodes": [
+          {
+            "position": {
+              "x": 400,
+              "y": 0
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "1",
+            "type": "trigger",
+            "data": {
+              "input": {
+                "claim": {
+                  "executedValue": {},
+                  "name": "claim",
+                  "dataType": "json"
+                }
+              },
+              "executedValue": {
+                "claim": {}
+              },
+              "settings": {
+                "isEnabled": true,
+                "cacheEnabled": false,
+                "durationUnit": "d",
+                "durationValue": 0,
+                "authType": "private",
+                "cacheKeys": ""
+              },
+              "nodeType": "apiTrigger",
+              "name": "Trigger",
+              "runInLoop": {},
+              "blockName": "trigger"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 130
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_39cd7b",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          }
+        ],
+        "edges": [
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_7c7baa",
+            "source": "1",
+            "target": "n_39cd7b",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          }
+        ],
+        "isEnabled": true,
+        "settings": {
+          "timezone": "America/Chicago",
+          "dateFormat": "us"
+        },
+        "isDemo": false
+      }
+    },
+    "6a33613c-1d8f-4a7b-96da-d075f3969365": {
+      "entity": "workflow",
+      "version": "draft",
+      "name": "Non_Preventive_Adjudication",
+      "dependencies": [],
+      "data": {
+        "name": "Non_Preventive_Adjudication",
+        "startNode": null,
+        "description": "Placeholder. I/P rules (CoupeClaimsWorkflow) -> final values (#7) -> pricing -> tier override -> bundling.",
+        "trigger": {
+          "apiNode": "1"
+        },
+        "nodes": [
+          {
+            "position": {
+              "x": 400,
+              "y": 0
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "1",
+            "type": "trigger",
+            "data": {
+              "input": {
+                "claim": {
+                  "executedValue": {},
+                  "name": "claim",
+                  "dataType": "json"
+                }
+              },
+              "executedValue": {
+                "claim": {}
+              },
+              "settings": {
+                "isEnabled": true,
+                "cacheEnabled": false,
+                "durationUnit": "d",
+                "durationValue": 0,
+                "authType": "private",
+                "cacheKeys": ""
+              },
+              "nodeType": "apiTrigger",
+              "name": "Trigger",
+              "runInLoop": {},
+              "blockName": "trigger"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 130
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_bed74a",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          }
+        ],
+        "edges": [
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_0733fa",
+            "source": "1",
+            "target": "n_bed74a",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          }
+        ],
+        "isEnabled": true,
+        "settings": {
+          "timezone": "America/Chicago",
+          "dateFormat": "us"
+        },
+        "isDemo": false
+      }
+    },
+    "3dd0f7f9-1f6a-4d85-9afb-068847c93f80": {
+      "entity": "workflow",
+      "version": "draft",
+      "name": "Member_Responsibility",
+      "dependencies": [],
+      "data": {
+        "name": "Member_Responsibility",
+        "startNode": null,
+        "description": "Placeholder. deductible -> copay -> coinsurance -> OOP. Spec pending (ACC-2/3/4).",
+        "trigger": {
+          "apiNode": "1"
+        },
+        "nodes": [
+          {
+            "position": {
+              "x": 400,
+              "y": 0
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "1",
+            "type": "trigger",
+            "data": {
+              "input": {
+                "claim": {
+                  "executedValue": {},
+                  "name": "claim",
+                  "dataType": "json"
+                }
+              },
+              "executedValue": {
+                "claim": {}
+              },
+              "settings": {
+                "isEnabled": true,
+                "cacheEnabled": false,
+                "durationUnit": "d",
+                "durationValue": 0,
+                "authType": "private",
+                "cacheKeys": ""
+              },
+              "nodeType": "apiTrigger",
+              "name": "Trigger",
+              "runInLoop": {},
+              "blockName": "trigger"
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 130
+            },
+            "sourcePosition": "bottom",
+            "targetPosition": "top",
+            "id": "n_cdc6c4",
+            "type": "addNode",
+            "data": {
+              "nodeType": "addNodeMd",
+              "runInLoop": {}
+            }
+          }
+        ],
+        "edges": [
+          {
+            "style": {
+              "stroke": "gray",
+              "strokeWidth": 1
+            },
+            "id": "e_c3d69c",
+            "source": "1",
+            "target": "n_cdc6c4",
+            "data": {
+              "edgeType": "then"
+            },
+            "type": "smoothEdge"
+          }
+        ],
+        "isEnabled": true,
+        "settings": {
+          "timezone": "America/Chicago",
+          "dateFormat": "us"
+        },
+        "isDemo": false
+      }
+    }
+  },
+  "timestamp": "2026-11-19T07:14:27.033034097Z"
+}
