@@ -1,0 +1,1421 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "bundle",
+      "resource": {
+        "resourceType": "Bundle",
+        "type": "collection",
+        "entry": [
+          {
+            "fullUrl": "urn:uuid:eob-ibx-family-batch-sam-becky-001",
+            "resource": {
+              "resourceType": "ExplanationOfBenefit",
+              "meta": {
+                "profile": [
+                  "https://coupe.health/fhir/StructureDefinition/coupe-eob-api"
+                ]
+              },
+              "status": "draft",
+              "use": "claim",
+              "outcome": "queued",
+              "type": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+                    "code": "professional",
+                    "display": "Professional"
+                  }
+                ]
+              },
+              "identifier": [
+                {
+                  "use": "official",
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type",
+                        "code": "claim-partner",
+                        "display": "Claim Partner Identifier"
+                      }
+                    ]
+                  },
+                  "system": "https://coupe.health/fhir/identifier/partner/ibx",
+                  "value": "2027922000555x-SAM-ibx-001"
+                },
+                {
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type",
+                        "code": "claim-key",
+                        "display": "Claim Key"
+                      }
+                    ]
+                  },
+                  "system": "https://coupe.health/fhir/identifier/claim-domain",
+                  "value": "2027222000555SAM001"
+                },
+                {
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type",
+                        "code": "coupe",
+                        "display": "Coupe Identifier"
+                      }
+                    ]
+                  },
+                  "system": "https://coupe.health/fhir/identifier/coupe",
+                  "value": "dummycoupeid-NGP-FamilyBatch-SAM-001"
+                }
+              ],
+              "extension": [
+                {
+                  "url": "https://coupe.health/fhir/StructureDefinition/claim-disposition-extension",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "https://coupe.health/fhir/CodeSystem/claim-disposition",
+                        "code": "original",
+                        "display": "Original"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "url": "https://coupe.health/fhir/StructureDefinition/group-id-extension",
+                  "valueString": "00IBXQA"
+                },
+                {
+                  "url": "https://coupe.health/fhir/StructureDefinition/accumulator-period-extension",
+                  "valuePeriod": {
+                    "start": "2027-01-01",
+                    "end": "2027-12-31"
+                  }
+                }
+              ],
+              "patient": {
+                "reference": "Patient/f8723362-98fc-4d6f-8025-3b1b640cf182",
+                "identifier": {
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                        "code": "MB",
+                        "display": "Member Number"
+                      }
+                    ]
+                  },
+                  "system": "https://coupe.health/fhir/identifier/partner/ibx",
+                  "value": "2512415500"
+                }
+              },
+              "insurer": {
+                "reference": "Organization/49f0ec3e-8c06-4b74-9487-59481142ed06",
+                "identifier": {
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type",
+                        "code": "coupe-business-code"
+                      }
+                    ]
+                  },
+                  "system": "https://coupe.health/fhir/identifier/coupe-business-code",
+                  "value": "IBXIA"
+                }
+              },
+              "provider": {
+                "reference": "Organization/49f0ec3e-8c06-4b74-9487-59481142ed06",
+                "display": "Test Medical Associates PC",
+                "identifier": {
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                        "code": "NPI",
+                        "display": "National provider identifier"
+                      }
+                    ]
+                  },
+                  "system": "http://hl7.org/fhir/sid/us-npi",
+                  "value": "1154449452"
+                }
+              },
+              "created": "2027-10-15",
+              "billablePeriod": {
+                "start": "2027-10-15",
+                "end": "2027-10-15"
+              },
+              "insurance": [
+                {
+                  "focal": true,
+                  "coverage": {
+                    "reference": "Coverage/4a9ff521-026f-4e5f-af92-c5adaa0a937d"
+                  }
+                }
+              ],
+              "diagnosis": [
+                {
+                  "sequence": 1,
+                  "diagnosisCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                        "code": "R41.840",
+                        "display": "Other age-related cognitive decline"
+                      }
+                    ]
+                  },
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+                          "code": "principal",
+                          "display": "Principal Diagnosis"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "sequence": 2,
+                  "diagnosisCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                        "code": "F41.1",
+                        "display": "Generalized anxiety disorder"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "sequence": 3,
+                  "diagnosisCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                        "code": "F40.10",
+                        "display": "Social phobia, unspecified"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "sequence": 4,
+                  "diagnosisCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                        "code": "Z23",
+                        "display": "Encounter for immunization"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "sequence": 5,
+                  "diagnosisCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                        "code": "Z13.89",
+                        "display": "Encounter for screening for other disorder"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "careTeam": [
+                {
+                  "sequence": 1,
+                  "role": {
+                    "coding": [
+                      {
+                        "system": "https://coupe.health/fhir/CodeSystem/coupe-care-team-role",
+                        "code": "billing"
+                      }
+                    ]
+                  },
+                  "provider": {
+                    "reference": "Practitioner/dummy-billing-provider-001",
+                    "display": "Test Medical Associates PC",
+                    "identifier": {
+                      "type": {
+                        "coding": [
+                          {
+                            "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                            "code": "NPI",
+                            "display": "National provider identifier"
+                          }
+                        ]
+                      },
+                      "system": "http://hl7.org/fhir/sid/us-npi",
+                      "value": "1154449452"
+                    }
+                  }
+                },
+                {
+                  "sequence": 2,
+                  "role": {
+                    "coding": [
+                      {
+                        "system": "https://coupe.health/fhir/CodeSystem/coupe-care-team-role",
+                        "code": "rendering"
+                      }
+                    ]
+                  },
+                  "provider": {
+                    "reference": "Practitioner/dummy-rendering-provider-001",
+                    "identifier": {
+                      "system": "http://hl7.org/fhir/sid/us-npi",
+                      "value": "1231231212"
+                    }
+                  }
+                },
+                {
+                  "sequence": 3,
+                  "role": {
+                    "coding": [
+                      {
+                        "system": "https://coupe.health/fhir/CodeSystem/coupe-care-team-role",
+                        "code": "referring"
+                      }
+                    ]
+                  },
+                  "provider": {
+                    "reference": "Practitioner/dummy-referring-provider-001",
+                    "identifier": {
+                      "system": "http://hl7.org/fhir/sid/us-npi",
+                      "value": "1231231212"
+                    }
+                  }
+                }
+              ],
+              "item": [
+                {
+                  "sequence": 1,
+                  "extension": [
+                    {
+                      "url": "https://coupe.health/fhir/StructureDefinition/tpa-claim-line-number-extension",
+                      "valueString": "1"
+                    },
+                    {
+                      "url": "https://coupe.health/fhir/StructureDefinition/days-of-service-extension",
+                      "valuePositiveInt": 1
+                    },
+                    {
+                      "url": "https://coupe.health/fhir/StructureDefinition/claim-line-status-extension",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "https://coupe.health/fhir/CodeSystem/claim-line-status",
+                            "code": "active",
+                            "display": "Active"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "url": "https://coupe.health/fhir/StructureDefinition/network-provider-flag-extension",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "https://coupe.health/fhir/CodeSystem/network-status",
+                            "code": "in-network",
+                            "display": "In-Network"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "productOrService": {
+                    "coding": [
+                      {
+                        "system": "http://www.ama-assn.org/go/cpt",
+                        "code": "99214"
+                      }
+                    ]
+                  },
+                  "modifier": [
+                    {
+                      "coding": [
+                        {
+                          "system": "http://www.ama-assn.org/go/cpt",
+                          "code": "25"
+                        }
+                      ]
+                    }
+                  ],
+                  "locationCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "https://www.cms.gov/Medicare/Coding/place-of-service-codes",
+                        "code": "11",
+                        "display": "Office"
+                      }
+                    ]
+                  },
+                  "servicedPeriod": {
+                    "start": "2027-10-15",
+                    "end": "2027-10-15"
+                  },
+                  "quantity": {
+                    "value": 1
+                  },
+                  "adjudication": [
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+                            "code": "submitted",
+                            "display": "Submitted Amount"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 250,
+                        "currency": "USD"
+                      }
+                    },
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+                            "code": "benefit",
+                            "display": "Benefit Amount"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 120,
+                        "currency": "USD"
+                      }
+                    },
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "https://coupe.health/fhir/CodeSystem/coupe-adjudication",
+                            "code": "netpayment",
+                            "display": "Net Payment"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 124.71,
+                        "currency": "USD"
+                      }
+                    },
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+                            "code": "deductible",
+                            "display": "Deductible"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 0,
+                        "currency": "USD"
+                      }
+                    },
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "https://coupe.health/fhir/CodeSystem/coupe-adjudication",
+                            "code": "discount",
+                            "display": "Discount"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 0,
+                        "currency": "USD"
+                      }
+                    },
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "https://coupe.health/fhir/CodeSystem/coupe-adjudication",
+                            "code": "ineligible",
+                            "display": "Ineligible"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 0,
+                        "currency": "USD"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "sequence": 2,
+                  "extension": [
+                    {
+                      "url": "https://coupe.health/fhir/StructureDefinition/tpa-claim-line-number-extension",
+                      "valueString": "2"
+                    },
+                    {
+                      "url": "https://coupe.health/fhir/StructureDefinition/days-of-service-extension",
+                      "valuePositiveInt": 1
+                    },
+                    {
+                      "url": "https://coupe.health/fhir/StructureDefinition/claim-line-status-extension",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "https://coupe.health/fhir/CodeSystem/claim-line-status",
+                            "code": "active",
+                            "display": "Active"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "url": "https://coupe.health/fhir/StructureDefinition/network-provider-flag-extension",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "https://coupe.health/fhir/CodeSystem/network-status",
+                            "code": "in-network",
+                            "display": "In-Network"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "productOrService": {
+                    "coding": [
+                      {
+                        "system": "http://www.ama-assn.org/go/cpt",
+                        "code": "90673"
+                      }
+                    ]
+                  },
+                  "locationCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "https://www.cms.gov/Medicare/Coding/place-of-service-codes",
+                        "code": "11",
+                        "display": "Office"
+                      }
+                    ]
+                  },
+                  "servicedPeriod": {
+                    "start": "2027-10-15",
+                    "end": "2027-10-15"
+                  },
+                  "quantity": {
+                    "value": 1
+                  },
+                  "adjudication": [
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+                            "code": "submitted",
+                            "display": "Submitted Amount"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 100,
+                        "currency": "USD"
+                      }
+                    },
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+                            "code": "benefit",
+                            "display": "Benefit Amount"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 100,
+                        "currency": "USD"
+                      }
+                    },
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "https://coupe.health/fhir/CodeSystem/coupe-adjudication",
+                            "code": "netpayment",
+                            "display": "Net Payment"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 100,
+                        "currency": "USD"
+                      }
+                    },
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+                            "code": "deductible",
+                            "display": "Deductible"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 0,
+                        "currency": "USD"
+                      }
+                    },
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "https://coupe.health/fhir/CodeSystem/coupe-adjudication",
+                            "code": "discount",
+                            "display": "Discount"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 0,
+                        "currency": "USD"
+                      }
+                    },
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "https://coupe.health/fhir/CodeSystem/coupe-adjudication",
+                            "code": "ineligible",
+                            "display": "Ineligible"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 0,
+                        "currency": "USD"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "sequence": 3,
+                  "extension": [
+                    {
+                      "url": "https://coupe.health/fhir/StructureDefinition/tpa-claim-line-number-extension",
+                      "valueString": "3"
+                    },
+                    {
+                      "url": "https://coupe.health/fhir/StructureDefinition/days-of-service-extension",
+                      "valuePositiveInt": 1
+                    },
+                    {
+                      "url": "https://coupe.health/fhir/StructureDefinition/claim-line-status-extension",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "https://coupe.health/fhir/CodeSystem/claim-line-status",
+                            "code": "active",
+                            "display": "Active"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "url": "https://coupe.health/fhir/StructureDefinition/network-provider-flag-extension",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "https://coupe.health/fhir/CodeSystem/network-status",
+                            "code": "in-network",
+                            "display": "In-Network"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "productOrService": {
+                    "coding": [
+                      {
+                        "system": "http://www.ama-assn.org/go/cpt",
+                        "code": "90471"
+                      }
+                    ]
+                  },
+                  "locationCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "https://www.cms.gov/Medicare/Coding/place-of-service-codes",
+                        "code": "11",
+                        "display": "Office"
+                      }
+                    ]
+                  },
+                  "servicedPeriod": {
+                    "start": "2027-10-15",
+                    "end": "2027-10-15"
+                  },
+                  "quantity": {
+                    "value": 1
+                  },
+                  "adjudication": [
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+                            "code": "submitted",
+                            "display": "Submitted Amount"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 200,
+                        "currency": "USD"
+                      }
+                    },
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+                            "code": "benefit",
+                            "display": "Benefit Amount"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 50,
+                        "currency": "USD"
+                      }
+                    },
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "https://coupe.health/fhir/CodeSystem/coupe-adjudication",
+                            "code": "netpayment",
+                            "display": "Net Payment"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 50,
+                        "currency": "USD"
+                      }
+                    },
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+                            "code": "deductible",
+                            "display": "Deductible"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 0,
+                        "currency": "USD"
+                      }
+                    },
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "https://coupe.health/fhir/CodeSystem/coupe-adjudication",
+                            "code": "discount",
+                            "display": "Discount"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 0,
+                        "currency": "USD"
+                      }
+                    },
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "https://coupe.health/fhir/CodeSystem/coupe-adjudication",
+                            "code": "ineligible",
+                            "display": "Ineligible"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 0,
+                        "currency": "USD"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "sequence": 4,
+                  "extension": [
+                    {
+                      "url": "https://coupe.health/fhir/StructureDefinition/tpa-claim-line-number-extension",
+                      "valueString": "4"
+                    },
+                    {
+                      "url": "https://coupe.health/fhir/StructureDefinition/days-of-service-extension",
+                      "valuePositiveInt": 1
+                    },
+                    {
+                      "url": "https://coupe.health/fhir/StructureDefinition/claim-line-status-extension",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "https://coupe.health/fhir/CodeSystem/claim-line-status",
+                            "code": "active",
+                            "display": "Active"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "url": "https://coupe.health/fhir/StructureDefinition/network-provider-flag-extension",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "https://coupe.health/fhir/CodeSystem/network-status",
+                            "code": "in-network",
+                            "display": "In-Network"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "productOrService": {
+                    "coding": [
+                      {
+                        "system": "http://www.ama-assn.org/go/cpt",
+                        "code": "96127"
+                      }
+                    ]
+                  },
+                  "locationCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "https://www.cms.gov/Medicare/Coding/place-of-service-codes",
+                        "code": "11",
+                        "display": "Office"
+                      }
+                    ]
+                  },
+                  "servicedPeriod": {
+                    "start": "2027-10-15",
+                    "end": "2027-10-15"
+                  },
+                  "quantity": {
+                    "value": 2
+                  },
+                  "adjudication": [
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+                            "code": "submitted",
+                            "display": "Submitted Amount"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 20,
+                        "currency": "USD"
+                      }
+                    },
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+                            "code": "benefit",
+                            "display": "Benefit Amount"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 10,
+                        "currency": "USD"
+                      }
+                    },
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "https://coupe.health/fhir/CodeSystem/coupe-adjudication",
+                            "code": "netpayment",
+                            "display": "Net Payment"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 10,
+                        "currency": "USD"
+                      }
+                    },
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+                            "code": "deductible",
+                            "display": "Deductible"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 0,
+                        "currency": "USD"
+                      }
+                    },
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "https://coupe.health/fhir/CodeSystem/coupe-adjudication",
+                            "code": "discount",
+                            "display": "Discount"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 0,
+                        "currency": "USD"
+                      }
+                    },
+                    {
+                      "category": {
+                        "coding": [
+                          {
+                            "system": "https://coupe.health/fhir/CodeSystem/coupe-adjudication",
+                            "code": "ineligible",
+                            "display": "Ineligible"
+                          }
+                        ]
+                      },
+                      "amount": {
+                        "value": 0,
+                        "currency": "USD"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "fullUrl": "Patient/f8723362-98fc-4d6f-8025-3b1b640cf182",
+            "resource": {
+              "resourceType": "Patient",
+              "id": "f8723362-98fc-4d6f-8025-3b1b640cf182",
+              "meta": {
+                "profile": [
+                  "https://coupe.health/fhir/StructureDefinition/coupe-patient-api",
+                  "https://coupe.health/fhir/StructureDefinition/coupe-patient-persist"
+                ],
+                "lastUpdated": "2026-12-08T12:50:12.844015374Z",
+                "versionId": "77"
+              },
+              "identifier": [
+                {
+                  "system": "https://coupe.health/fhir/identifier/coupe",
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type",
+                        "code": "coupe",
+                        "display": "Coupe Identifier"
+                      }
+                    ]
+                  },
+                  "value": "68258696-9f2a-4201-9ce0-3bb06165a197"
+                },
+                {
+                  "use": "official",
+                  "system": "http://hl7.org/fhir/sid/us-ssn",
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                        "code": "SS",
+                        "display": "Social Security Number"
+                      }
+                    ]
+                  },
+                  "value": "912345678"
+                }
+              ],
+              "name": [
+                {
+                  "use": "usual",
+                  "family": "ELELDGJBCDEFGHI",
+                  "given": [
+                    "SUB"
+                  ]
+                }
+              ],
+              "gender": "female",
+              "birthDate": "1985-05-15",
+              "address": [
+                {
+                  "use": "home",
+                  "type": "physical",
+                  "line": [
+                    "1420 Walnut Street",
+                    "Apt 5B"
+                  ],
+                  "city": "Philadelphia",
+                  "state": "PA",
+                  "postalCode": "19102",
+                  "country": "US"
+                },
+                {
+                  "use": "temp",
+                  "type": "postal",
+                  "line": [
+                    "PO Box 4410"
+                  ],
+                  "city": "Philadelphia",
+                  "state": "PA",
+                  "postalCode": "19101",
+                  "country": "US",
+                  "extension": [
+                    {
+                      "url": "https://coupe.health/fhir/StructureDefinition/confidential-communication-indicator-extension",
+                      "valueBoolean": true
+                    }
+                  ]
+                }
+              ],
+              "telecom": [
+                {
+                  "system": "phone",
+                  "value": "3203601462",
+                  "rank": 1
+                }
+              ]
+            }
+          },
+          {
+            "fullUrl": "Coverage/4a9ff521-026f-4e5f-af92-c5adaa0a937d",
+            "resource": {
+              "resourceType": "Coverage",
+              "id": "4a9ff521-026f-4e5f-af92-c5adaa0a937d",
+              "meta": {
+                "profile": [
+                  "https://coupe.health/fhir/StructureDefinition/coupe-coverage-api",
+                  "https://coupe.health/fhir/StructureDefinition/coupe-coverage-persist"
+                ],
+                "lastUpdated": "2026-11-30T10:59:34.668561784Z",
+                "versionId": "34"
+              },
+              "identifier": [
+                {
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                        "code": "MB",
+                        "display": "Member Number"
+                      }
+                    ]
+                  },
+                  "system": "https://coupe.health/fhir/identifier/partner/ibx",
+                  "value": "2512415500"
+                },
+                {
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type",
+                        "code": "card-partner",
+                        "display": "Card Partner Identifier"
+                      }
+                    ]
+                  },
+                  "system": "https://coupe.health/fhir/identifier/partner/ibx",
+                  "value": "25124155"
+                }
+              ],
+              "status": "active",
+              "type": {
+                "coding": [
+                  {
+                    "system": "urn:oid:2.16.840.1.114222.4.11.3591",
+                    "code": "5",
+                    "display": "Private Health Insurance"
+                  }
+                ],
+                "text": "Medical"
+              },
+              "subscriber": {
+                "reference": "Patient/f8723362-98fc-4d6f-8025-3b1b640cf182",
+                "display": "SAM BECKY"
+              },
+              "beneficiary": {
+                "reference": "Patient/f8723362-98fc-4d6f-8025-3b1b640cf182",
+                "display": "SAM BECKY"
+              },
+              "dependent": "00",
+              "relationship": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship",
+                    "code": "self",
+                    "display": "Self"
+                  }
+                ],
+                "text": "Self or Employee"
+              },
+              "period": {
+                "start": "2027-09-01",
+                "end": "2027-12-31"
+              },
+              "payor": [
+                {
+                  "reference": "Organization/d038da47-d293-4544-9948-118ec9984fa3",
+                  "display": "Independent Blue Cross"
+                }
+              ],
+              "class": [
+                {
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/coverage-class",
+                        "code": "group"
+                      }
+                    ]
+                  },
+                  "value": "3000292",
+                  "name": "3000292"
+                },
+                {
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/coverage-class",
+                        "code": "subgroup",
+                        "display": "SubGroup"
+                      }
+                    ]
+                  },
+                  "value": "3307988",
+                  "name": "IBC FOC Coupe Active"
+                },
+                {
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/coverage-class",
+                        "code": "plan",
+                        "display": "Plan"
+                      }
+                    ]
+                  },
+                  "value": "ef98708a-370b-4117-9d8f-18d4c479f1c4",
+                  "extension": [
+                    {
+                      "url": "https://coupe.health/fhir/StructureDefinition/class-insurance-plan-extension",
+                      "valueReference": {
+                        "reference": "InsurancePlan/ef98708a-370b-4117-9d8f-18d4c479f1c4"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "subscriberId": "2512415500",
+              "extension": [
+                {
+                  "url": "https://coupe.health/fhir/StructureDefinition/accumulator-period-extension",
+                  "valuePeriod": {
+                    "start": "2027-01-01",
+                    "end": "2027-12-31"
+                  }
+                },
+                {
+                  "url": "https://coupe.health/fhir/StructureDefinition/coverage-network-extension",
+                  "valueReference": {
+                    "reference": "Organization/adac71e1-5e38-48a8-9021-0148d7f2da4f"
+                  }
+                },
+                {
+                  "url": "https://coupe.health/fhir/StructureDefinition/pbm-extension",
+                  "extension": [
+                    {
+                      "url": "pbm-org",
+                      "valueReference": {
+                        "reference": "Organization/831d5642-3f29-4a80-8f5c-d4ed1d2c99f8",
+                        "display": "Independence Rx"
+                      }
+                    },
+                    {
+                      "url": "carve-out-indicator",
+                      "valueBoolean": true
+                    }
+                  ]
+                },
+                {
+                  "url": "https://coupe.health/fhir/StructureDefinition/financing-extension",
+                  "extension": [
+                    {
+                      "url": "financing-type",
+                      "valueCoding": {
+                        "system": "https://coupe.health/fhir/CodeSystem/financing-type",
+                        "code": "non-financed"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "url": "https://coupe.health/fhir/StructureDefinition/plan-type-extension",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "https://coupe.health/fhir/CodeSystem/insurance-plan-type",
+                        "code": "copay",
+                        "display": "Copay"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "policyHolder": {
+                "reference": "Organization/d038da47-d293-4544-9948-118ec9984fa3"
+              },
+              "costToBeneficiary": [
+                {
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "https://coupe.health/fhir/CodeSystem/coupe-benefit-limit-dimension",
+                        "code": "max-oop-individual-in-network"
+                      }
+                    ]
+                  },
+                  "valueMoney": {
+                    "value": 5500,
+                    "currency": "USD"
+                  }
+                },
+                {
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "https://coupe.health/fhir/CodeSystem/coupe-benefit-limit-dimension",
+                        "code": "max-oop-individual-out-of-network"
+                      }
+                    ]
+                  },
+                  "valueMoney": {
+                    "value": 11000,
+                    "currency": "USD"
+                  }
+                },
+                {
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "https://coupe.health/fhir/CodeSystem/coupe-benefit-limit-dimension",
+                        "code": "max-oop-family-in-network"
+                      }
+                    ]
+                  },
+                  "valueMoney": {
+                    "value": 10100,
+                    "currency": "USD"
+                  }
+                },
+                {
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "https://coupe.health/fhir/CodeSystem/coupe-benefit-limit-dimension",
+                        "code": "max-oop-family-out-of-network"
+                      }
+                    ]
+                  },
+                  "valueMoney": {
+                    "value": 22000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "fullUrl": "Organization/49f0ec3e-8c06-4b74-9487-59481142ed06",
+            "resource": {
+              "resourceType": "Organization",
+              "id": "49f0ec3e-8c06-4b74-9487-59481142ed06",
+              "meta": {
+                "profile": [
+                  "https://coupe.health/fhir/StructureDefinition/coupe-payer-org-api",
+                  "https://coupe.health/fhir/StructureDefinition/coupe-payer-org-persist"
+                ],
+                "lastUpdated": "2026-11-04T08:43:12.512136584Z",
+                "versionId": "4"
+              },
+              "active": true,
+              "type": [
+                {
+                  "coding": [
+                    {
+                      "system": "https://coupe.health/fhir/CodeSystem/coupe-organization-type",
+                      "code": "payer",
+                      "display": "Payer"
+                    }
+                  ]
+                }
+              ],
+              "name": "Independence Administrators",
+              "identifier": [
+                {
+                  "system": "https://coupe.health/fhir/identifier/admin-console",
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type",
+                        "code": "payer"
+                      }
+                    ]
+                  },
+                  "value": "6e28048d-8ff4-44d4-8d2c-58bcdd276d76"
+                },
+                {
+                  "system": "https://coupe.health/fhir/identifier/coupe-business-code",
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type",
+                        "code": "coupe-business-code"
+                      }
+                    ]
+                  },
+                  "value": "IBXIA"
+                },
+                {
+                  "system": "https://coupe.health/fhir/identifier/coupe",
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type",
+                        "code": "coupe"
+                      }
+                    ]
+                  },
+                  "value": "4c53deb6-b88b-4bc4-8535-9659e87287dd"
+                },
+                {
+                  "system": "http://hl7.org/fhir/sid/us-ein",
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                        "code": "TAX",
+                        "display": "Employer Identification Number"
+                      }
+                    ]
+                  },
+                  "value": "IA1234567"
+                },
+                {
+                  "system": "https://coupe.health/fhir/identifier/legacy/ibx",
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type",
+                        "code": "payer-legacy"
+                      }
+                    ]
+                  },
+                  "value": "145"
+                },
+                {
+                  "system": "https://coupe.health/fhir/identifier/portal",
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type",
+                        "code": "payer"
+                      }
+                    ]
+                  },
+                  "value": "DBA20"
+                },
+                {
+                  "system": "https://coupe.health/fhir/identifier/legacy/coupe",
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type",
+                        "code": "payer-legacy",
+                        "display": "Payer Legacy Identifier"
+                      }
+                    ]
+                  },
+                  "value": "145"
+                },
+                {
+                  "system": "https://coupe.health/fhir/identifier/legacy/coupe",
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "https://coupe.health/fhir/CodeSystem/coupe-identifier-type",
+                        "code": "payer-legacy",
+                        "display": "Payer Legacy Identifier"
+                      }
+                    ]
+                  },
+                  "value": "PY_1"
+                }
+              ],
+              "extension": [
+                {
+                  "url": "https://coupe.health/fhir/StructureDefinition/period-extension",
+                  "valuePeriod": {
+                    "start": "2026-01-01"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "checklist",
+      "resource": {
+        "resourceType": "Task",
+        "status": "requested",
+        "intent": "order",
+        "input": [
+          {
+            "type": {
+              "text": "step"
+            },
+            "valueString": "standardize"
+          }
+        ]
+      }
+    }
+  ]
+}
